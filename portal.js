@@ -22,7 +22,14 @@
   const missing = () => tr("Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.");
   const textFor = (entry, release, key) => {
     const v = verified(entry, lang(), release);
-    return typeof v?.[key] === "string" && v[key].trim() ? v[key] : missing();
+    if(typeof v?.[key] === "string" && v[key].trim())return v[key];
+    // Use only an explicitly verified Slovak record for the same public release.
+    const sk = verified(entry,"sk",release);
+    if(lang()!=="sk" && typeof sk?.[key] === "string" && sk[key].trim()){
+      const labels={cs:"Obsah je dostupný pouze ve slovenštině.",en:"Content available in Slovak only.",de:"Inhalt nur auf Slowakisch verfügbar.",pl:"Treść dostępna tylko w języku słowackim.",hu:"A tartalom csak szlovákul érhető el."};
+      return labels[lang()]+"\n\n"+sk[key];
+    }
+    return missing();
   };
   const date = value => {const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang(),{dateStyle:"medium",timeZone:"UTC"}).format(d):"";};
   const label = r => [tr("Verzia")+" "+r.data.version,date(r.data.date),r.actual!==lang()?tr("Údaje z iného obchodu App Store")+" ("+storefronts[r.actual]+")":""].filter(Boolean).join(" · ");

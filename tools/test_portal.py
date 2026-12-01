@@ -44,6 +44,23 @@ class Tests(unittest.TestCase):
             for data in app["locales"].values():
                 for path in data["images"]:
                     self.assertTrue((ROOT/path).is_file(),path)
+    def test_verified_catalog_records(self):
+        cache=json.loads((ROOT/"assets/appstore/catalog.json").read_text())
+        for slug, app in cache["apps"].items():
+            for lang, versions in app.get("verifiedLocalizations",{}).items():
+                self.assertIn(lang,LANGUAGES)
+                for version, record in versions.items():
+                    self.assertEqual(set(record),{"source","language","version","date","notes","description"})
+                    self.assertEqual((record["source"],record["language"],record["version"]),("app-store-connect",lang,version))
+                    for key in ("notes","description"):
+                        self.assertTrue(record[key].strip())
+                        self.assertLessEqual(len(record[key]),4000)
+        # Public lookup updates only storefront data, not verified language records.
+        app=cache["apps"]["jurajcalc"]
+        verified=json.dumps(app["verifiedLocalizations"],sort_keys=True)
+        old=app["locales"]["sk"]
+        app["locales"]["sk"]=entry_from({"version":old["version"],"currentVersionReleaseDate":old["date"],"releaseNotes":"unverified storefront text"},old,[])
+        self.assertEqual(json.dumps(app["verifiedLocalizations"],sort_keys=True),verified)
     def test_history(self):
         first=entry_from({"version":"1.0","currentVersionReleaseDate":"2026-01-01T00:00:00Z","releaseNotes":"First"},{},[])
         second=entry_from({"version":"1.1","currentVersionReleaseDate":"2026-02-01T00:00:00Z","releaseNotes":"Second"},first,[])

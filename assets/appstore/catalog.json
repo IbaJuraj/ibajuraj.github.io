@@ -94,7 +94,69 @@
           "version": "1.14.0"
         }
       },
-      "name": "Kalkulačka 2v1"
+      "name": "Kalkulačka 2v1",
+      "verifiedLocalizations": {
+        "cs": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulačka 2v1 spojuje klasickou kalkulačku a praktické procentuální výpočty v jedné jednoduché aplikaci.\nAť už potřebujete rychle spočítat běžný příklad, vypočítat procenta, slevu nebo rozdíl ceny, vše máte na jednom místě.\nKlasická kalkulačka\n• základní matematické operace\n• procenta\n• přehledné zobrazení výpočtu a výsledku\n• historie výpočtů\n• čitelné formátování velkých čísel\nProcenta\n• rychlý výpočet procent z ceny nebo hodnoty\n• okamžité zobrazení výsledné hodnoty a rozdílu\n• vlastní rychlá procenta\n• praktické použití při slevách, cenách a každodenních výpočtech\nPřizpůsobení vzhledu\n• několik barevných motivů včetně tmavých variant\n• vlastní barva tlačítek\n• alternativní ikony aplikace\n• světlý, tmavý nebo automatický vzhled\n• možnost obnovit výchozí vzhled\nKalkulačka 2v1 je navržena tak, aby byla rychlá, přehledná a pohodlná pro každodenní používání.",
+            "language": "cs",
+            "notes": "Novinky ve verzi 1.14.0\n• Srozumitelnější vysvětlení výpočtů u procent a kombinovaných operací.\n• Původní zadaný výraz zůstává viditelný i při použití procent.\n• Vylepšené zobrazování závorek a pořadí matematických operací.\n• Jednotnější formátování velkých a desetinných čísel.\n• Vylepšená Historie výpočtů.\n• Téma „Výchozí“ byla přejmenována na „Ledová“.\n• Další drobné úpravy uživatelského rozhraní a stability.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "de": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulačka 2v1 vereint einen klassischen Taschenrechner mit praktischen Prozentberechnungen in einer einfachen App.\nEgal, ob Sie schnell eine alltägliche Rechnung durchführen, Prozente berechnen, einen Rabatt ermitteln oder einen Preisunterschied feststellen möchten – alles finden Sie an einem Ort.\nKlassischer Taschenrechner\n• grundlegende Rechenoperationen\n• Prozentberechnungen\n• übersichtliche Darstellung von Rechenweg und Ergebnis\n• Berechnungsverlauf\n• gut lesbare Formatierung großer Zahlen\nProzentberechnungen\n• schnelle Berechnung von Prozenten aus einem Preis oder Wert\n• sofortige Anzeige des Endwerts und der Differenz\n• eigene Schnellprozentwerte\n• praktisch für Rabatte, Preise und alltägliche Berechnungen\nAnpassung des Erscheinungsbilds\n• mehrere Farbthemen einschließlich dunkler Varianten\n• eigene Tastenfarbe\n• alternative App-Symbole\n• heller, dunkler oder automatischer Darstellungsmodus\n• Möglichkeit, das Standarddesign wiederherzustellen\nKalkulačka 2v1 wurde so entwickelt, dass sie schnell, übersichtlich und bequem im Alltag zu verwenden ist.",
+            "language": "de",
+            "notes": "Neu in Version 1.14.0\n• Verständlichere Erklärungen bei Prozentrechnungen und kombinierten Rechenoperationen.\n• Der ursprünglich eingegebene Ausdruck bleibt auch bei Verwendung von Prozenten sichtbar.\n• Verbesserte Darstellung von Klammern und der Reihenfolge der Rechenoperationen.\n• Einheitlichere Formatierung großer Zahlen und Dezimalzahlen.\n• Verbesserter Berechnungsverlauf.\n• Das Design „Standard“ wurde in „Eisblau“ umbenannt.\n• Weitere kleinere Verbesserungen an Benutzeroberfläche und Stabilität.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "en": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Calculator 2-in-1 combines a classic calculator with practical percentage calculations in one simple app.\nWhether you need to solve a quick calculation, work out a percentage, calculate a discount, or compare values, everything is available in one place.\nClassic Calculator\n• basic arithmetic operations\n• percentage calculations\n• clear display of expressions and results\n• calculation history\n• easy-to-read formatting for large numbers\nPercentages\n• quickly calculate a percentage of any value\n• instantly see the final value and the difference\n• create your own quick percentage presets\n• useful for discounts, prices, and everyday calculations\nPersonalization\n• multiple color themes, including dark options\n• customizable button colors\n• alternative app icons\n• Light, Dark, or Automatic appearance\n• restore the default appearance at any time\nCalculator 2-in-1 is designed to be fast, clear, and comfortable to use every day.",
+            "language": "en",
+            "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "hu": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "A Számológép 2 az 1-ben egy klasszikus számológépet és praktikus százalékszámítást egyesít egy egyszerű alkalmazásban.\nAkár gyors számítást szeretnél végezni, százalékot számolni, kedvezményt meghatározni vagy értékeket összehasonlítani, mindent egy helyen megtalálsz.\nKlasszikus számológép\n• alapvető matematikai műveletek\n• százalékszámítás\n• a művelet és az eredmény áttekinthető megjelenítése\n• számítási előzmények\n• nagy számok jól olvasható formázása\nSzázalékok\n• bármilyen érték százalékának gyors kiszámítása\n• a végső érték és a különbség azonnali megjelenítése\n• saját gyors százalékértékek létrehozása\n• praktikus kedvezményekhez, árakhoz és mindennapi számításokhoz\nSzemélyre szabás\n• többféle színtéma, sötét változatokkal együtt\n• testreszabható gombszínek\n• alternatív alkalmazásikonok\n• világos, sötét vagy automatikus megjelenés\n• az alapértelmezett megjelenés bármikor visszaállítható\nA Számológép 2 az 1-ben gyors, átlátható és kényelmes mindennapi használatra készült.\n",
+            "language": "hu",
+            "notes": "Újdonságok az 1.14.0 verzióban\n• Érthetőbb magyarázatok a százalékos számításokhoz és az összetett műveletekhez.\n• A százalék használatakor az eredetileg megadott kifejezés továbbra is látható marad.\n• Javított zárójel-megjelenítés és műveleti sorrend.\n• Egységesebb nagy szám- és tizedesszám-formázás.\n• Továbbfejlesztett számítási előzmények.\n• Az „Alapértelmezett” téma neve „Jeges” lett.\n• További kisebb felhasználói felület- és stabilitási fejlesztések.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "pl": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulator 2w1 łączy klasyczny kalkulator z praktycznymi obliczeniami procentowymi w jednej prostej aplikacji.\nNiezależnie od tego, czy chcesz szybko wykonać zwykłe obliczenie, policzyć procent, rabat czy porównać wartości, wszystko znajdziesz w jednym miejscu.\nKlasyczny kalkulator\n• podstawowe działania matematyczne\n• obliczenia procentowe\n• czytelne wyświetlanie działania i wyniku\n• historia obliczeń\n• przejrzyste formatowanie dużych liczb\nProcenty\n• szybkie obliczanie procentu dowolnej wartości\n• natychmiastowe wyświetlanie wartości końcowej i różnicy\n• własne szybkie wartości procentowe\n• praktyczne zastosowanie przy rabatach, cenach i codziennych obliczeniach\nPersonalizacja\n• wiele motywów kolorystycznych, w tym warianty ciemne\n• możliwość zmiany koloru przycisków\n• alternatywne ikony aplikacji\n• jasny, ciemny lub automatyczny wygląd\n• możliwość przywrócenia domyślnego wyglądu\nKalkulator 2w1 został zaprojektowany tak, aby był szybki, czytelny i wygodny w codziennym użyciu.",
+            "language": "pl",
+            "notes": "Nowości w wersji 1.14.0\n• Czytelniejsze wyjaśnienia obliczeń procentowych i złożonych działań.\n• Pierwotnie wprowadzone wyrażenie pozostaje widoczne także przy użyciu procentów.\n• Ulepszone wyświetlanie nawiasów i kolejności wykonywania działań.\n• Bardziej spójne formatowanie dużych liczb i liczb dziesiętnych.\n• Ulepszona historia obliczeń.\n• Motyw „Domyślna” został przemianowany na „Lodowa”.\n• Dodatkowe drobne usprawnienia interfejsu i stabilności.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "sk": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulačka 2v1 spája klasickú kalkulačku a praktické percentuálne výpočty v jednej jednoduchej aplikácii.\nČi už potrebujete rýchlo spočítať bežný príklad, vypočítať percentá, zľavu alebo rozdiel ceny, všetko máte na jednom mieste.\nKlasická kalkulačka\n• základné matematické operácie\n• percentá\n• prehľadné zobrazenie výpočtu a výsledku\n• história výpočtov\n• čitateľné formátovanie veľkých čísel\nPercentá\n• rýchly výpočet percent z ceny alebo hodnoty\n• okamžité zobrazenie výslednej hodnoty a rozdielu\n• vlastné rýchle percentá\n• praktické použitie pri zľavách, cenách a každodenných výpočtoch\nPrispôsobenie vzhľadu\n• viacero farebných tém vrátane tmavých variantov\n• vlastná farba tlačidiel\n• alternatívne ikony aplikácie\n• svetlý, tmavý alebo automatický vzhľad\n• možnosť obnoviť predvolený vzhľad\nKalkulačka 2v1 je navrhnutá tak, aby bola rýchla, prehľadná a pohodlná na každodenné používanie.",
+            "language": "sk",
+            "notes": "Novinky vo verzii 1.14.0\n• Zrozumiteľnejšie vysvetlenie výpočtov pri percentách a kombinovaných operáciách.\n• Pôvodný zadaný výraz zostáva viditeľný aj pri použití percent.\n• Vylepšené zobrazovanie zátvoriek a poradia matematických operácií.\n• Jednotnejšie formátovanie veľkých a desatinných čísel.\n• Vylepšená História výpočtov.\n• Téma „Predvolená“ bola premenovaná na „Ľadová“.\n• Ďalšie drobné úpravy používateľského rozhrania a stability.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        }
+      }
     },
     "lexdrive": {
       "id": 6794546464,
@@ -130,7 +192,19 @@
           "version": "1.25.0"
         }
       },
-      "name": "Lex Drive"
+      "name": "Lex Drive",
+      "verifiedLocalizations": {
+        "sk": {
+          "1.25.0": {
+            "date": "2026-11-15T20:48:14Z",
+            "description": "Lex Drive – dopravné priestupky, právne predpisy a praktické situácie prehľadne na jednom mieste.\n\nPotrebujete rýchlo zistiť, aké pravidlá platia v konkrétnej dopravnej situácii, aké povinnosti má vodič alebo ktoré právne ustanovenie sa vzťahuje na daný priestupok?\n\nLex Drive vám pomôže zorientovať sa v dopravných predpisoch, vyhľadávať právne informácie a porozumieť ich praktickému významu.\n\nČO V APLIKÁCII NÁJDETE\n\n• Dopravné priestupky a správne delikty s právnou kvalifikáciou.\n• Pravidlá cestnej premávky a povinnosti vodičov.\n• Povinnosti držiteľov a prevádzkovateľov vozidiel.\n• Taxislužbu, cestnú dopravu a súvisiace predpisy.\n• Pobyt cudzincov a súvisiace priestupky.\n• Diaľničné známky, mýto, PZP a technické kontroly.\n• Právne ustanovenia, sankcie a súvisiace zákony.\n• Praktické vysvetlenia a prepojenia medzi jednotlivými právnymi informáciami.\n\nRÝCHLE VYHĽADÁVANIE\n\nVyhľadávajte podľa bežných výrazov, názvov priestupkov, konkrétnych situácií, paragrafov alebo odborných skratiek, napríklad ADR a OBU.\n\nNemusíte vždy poznať presné číslo zákona alebo ustanovenia.\n\nPREHĽADNÉ USPORIADANIE\n\nAplikácia obsahuje štyri hlavné časti:\n\n• Domov – rýchly prístup k vyhľadávaniu a najdôležitejším funkciám.\n• Situácie – praktické dopravné situácie a ich vysvetlenia.\n• Priestupky – prehľad priestupkov, právnych kvalifikácií a sankcií.\n• Knižnica – právne predpisy a súvisiace ustanovenia.\n\nHISTÓRIA A OBĽÚBENÉ\n\nČasto používané informácie si môžete uložiť medzi Obľúbené. História vám umožní vrátiť sa k predtým otvoreným výsledkom.\n\nVYBRANÉ INFORMÁCIE AJ OFFLINE\n\nČasť právneho obsahu je dostupná aj bez internetového pripojenia. Užitočné informácie tak môžete mať poruke aj v teréne.\n\nDÔLEŽITÉ UPOZORNENIE\n\nLex Drive je nezávislá informačná pomôcka. Nenahrádza oficiálne znenie právnych predpisov, právne poradenstvo ani rozhodnutie príslušného orgánu.\n\nPri posudzovaní konkrétneho prípadu je rozhodujúce znenie právnych predpisov účinné k príslušnému dátumu.",
+            "language": "sk",
+            "notes": "Verzia 1.25.0 prináša prehľadnejšie používateľské prostredie a jednoduchší prístup k dopravným predpisom.\n\n**Novinky a vylepšenia:**\n- Nové rozbaľovacie karty pre PZP, technickú a emisnú kontrolu.\n- Prehľadnejšie spracovanie zadržania vodičského preukazu, osvedčenia o evidencii a tabuliek s evidenčným číslom.\n- Rýchlejšie prechody medzi súvisiacimi priestupkami a právnymi ustanoveniami.\n- Zrozumiteľnejšie rozlíšenie policajných pokút a sankcií okresného úradu.\n- Nová možnosť nahlásiť problém priamo z vybraných kariet s automatickým uvedením identifikátora karty.\n- Vylepšené vyhľadávanie, navigácia a používateľská prehľadnosť.\n- Opravy chýb a zvýšenie stability aplikácie.\n\nĎakujeme, že používate Lex Drive.",
+            "source": "app-store-connect",
+            "version": "1.25.0"
+          }
+        }
+      }
     },
     "penazenka-kariet": {
       "id": 6779166726,
@@ -166,7 +240,69 @@
           "version": "1.5.4"
         }
       },
-      "name": "Peňaženka Kariet"
+      "name": "Peňaženka Kariet",
+      "verifiedLocalizations": {
+        "cs": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Mějte své věrnostní a zákaznické karty vždy po ruce v jedné přehledné aplikaci.\n\nPeněženka Karet vám umožňuje uložit karty, které běžně nosíte v peněžence, a mít je pohodlně dostupné přímo v iPhonu. Karty si můžete jednoduše uspořádat, zobrazit potřebný čárový nebo QR kód a rychle najít tu, kterou právě potřebujete.\n\nSdílejte vybrané karty s rodinou nebo přáteli pomocí odkazu a přijaté karty si jednoduše přidejte do své Peněženky Karet.\n\nDíky společným peněženkám můžete vybrané karty sdílet také dlouhodobě. Vaše osobní karty přitom zůstávají oddělené a pod vaší kontrolou.\n\nSynchronizace přes iCloud pomáhá udržovat vaše údaje dostupné a aktuální na vašich zařízeních.\n\nPeněženka Karet podporuje slovenštinu, češtinu, angličtinu, němčinu, polštinu a maďarštinu. Jazyk si můžete zvolit přímo v aplikaci nebo ponechat automatické nastavení podle systému.\n\nHlavní funkce:\n• ukládání věrnostních a zákaznických karet,\n• čárové a QR kódy připravené k použití,\n• jednoduchá organizace karet,\n• sdílení jednotlivých karet,\n• společné peněženky,\n• synchronizace přes iCloud,\n• podpora šesti jazyků,\n• důraz na soukromí a jednoduché používání.\n\nMějte své karty vždy tam, kde je potřebujete – ve svém iPhonu.\n",
+            "language": "cs",
+            "notes": "Verze 1.5.4 přináší především vylepšení stability, sdílení a lokalizace.\nVylepšili jsme:\nsdílení karet a sdílených peněženek,\npřijímání pozvánek a práci s kódy pozvánek,\nsynchronizaci přes iCloud a související chování aplikace,\npřeklady a konzistenci textů v podporovaných jazycích,\nrozpoznávání karet, včetně opravy pro Terranova,\ntechnickou stabilitu aplikace a interní testy.\nSoučástí verze je také několik menších úprav uživatelského rozhraní a navigace.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "de": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Bewahren Sie Ihre Kunden- und Treuekarten übersichtlich in einer einzigen App auf und haben Sie sie jederzeit griffbereit.\n\nMit Card Wallet können Sie die Karten speichern, die Sie normalerweise in Ihrer Geldbörse mitführen, und bequem direkt auf Ihrem iPhone darauf zugreifen. Organisieren Sie Ihre Karten, zeigen Sie den benötigten Barcode oder QR-Code an und finden Sie schnell die Karte, die Sie gerade brauchen.\n\nTeilen Sie ausgewählte Karten per Link mit Familie oder Freunden und fügen Sie empfangene Karten ganz einfach direkt zu Card Wallet hinzu.\n\nMit gemeinsamen Wallets können Sie ausgewählte Karten auch dauerhaft teilen. Ihre persönlichen Karten bleiben dabei getrennt und unter Ihrer Kontrolle.\n\nDie iCloud-Synchronisierung hilft dabei, Ihre Daten auf Ihren Geräten verfügbar und aktuell zu halten.\n\nCard Wallet unterstützt Slowakisch, Tschechisch, Englisch, Deutsch, Polnisch und Ungarisch. Sie können die Sprache direkt in der App auswählen oder die automatische Einstellung entsprechend Ihren Systemeinstellungen verwenden.\n\nHauptfunktionen:\n• Speichern von Kunden- und Treuekarten,\n• Barcodes und QR-Codes sofort einsatzbereit,\n• einfache Organisation Ihrer Karten,\n• Teilen einzelner Karten,\n• gemeinsame Wallets,\n• iCloud-Synchronisierung,\n• Unterstützung für sechs Sprachen,\n• Fokus auf Datenschutz und einfache Bedienung.\n\nIhre Karten immer dort, wo Sie sie brauchen – auf Ihrem iPhone.\n",
+            "language": "de",
+            "notes": "Version 1.5.4 bringt Verbesserungen bei Stabilität, Teilen und Lokalisierung.\nVerbessert wurden:\ndas Teilen von Karten und gemeinsamen Wallets,\ndas Annehmen von Einladungen und die Verarbeitung von Einladungscodes,\ndie iCloud-Synchronisierung und das damit verbundene Verhalten,\nÜbersetzungen und die Konsistenz der Texte in den unterstützten Sprachen,\ndie Kartenerkennung, einschließlich einer Korrektur für Terranova,\ndie technische Stabilität und interne Tests.\nAußerdem enthält diese Version mehrere kleinere Verbesserungen an Benutzeroberfläche und Navigation.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "en": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Keep all your loyalty and customer cards within easy reach in one clear and convenient app.\n\nCard Wallet lets you store the cards you would normally carry in your physical wallet and keep them easily accessible on your iPhone. Organize your cards, display the required barcode or QR code, and quickly find the card you need.\n\nShare selected cards with family or friends using a link, and easily add received cards directly to your Card Wallet.\n\nWith shared wallets, you can also share selected cards on an ongoing basis. Your personal cards remain separate and under your control.\n\niCloud synchronization helps keep your data available and up to date across your devices.\n\nCard Wallet supports Slovak, Czech, English, German, Polish, and Hungarian. You can choose the language directly in the app or leave it set to automatically follow your system settings.\n\nMain features:\n• storage for loyalty and customer cards,\n• barcodes and QR codes ready to use,\n• simple card organization,\n• sharing of individual cards,\n• shared wallets,\n• iCloud synchronization,\n• support for six languages,\n• focus on privacy and ease of use.\n\nKeep your cards where you need them most – on your iPhone.\n",
+            "language": "en",
+            "notes": "Version 1.5.4 brings improvements to stability, sharing, and localization.\nWe improved:\ncard sharing and shared wallets,\ninvitation acceptance and invite code handling,\niCloud synchronization and related behavior,\ntranslations and text consistency across supported languages,\ncard recognition, including a fix for Terranova,\ntechnical stability and internal test coverage.\nThis version also includes several smaller user interface and navigation improvements.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "hu": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Tartsd hűség- és vásárlói kártyáidat mindig kéznél egyetlen áttekinthető alkalmazásban.\n\nA Card Wallet segítségével elmentheted azokat a kártyákat, amelyeket egyébként a pénztárcádban hordanál, és kényelmesen elérheted őket közvetlenül az iPhone-odon. Egyszerűen rendszerezheted a kártyáidat, megjelenítheted a szükséges vonalkódot vagy QR-kódot, és gyorsan megtalálhatod azt a kártyát, amelyre éppen szükséged van.\n\nOszd meg kiválasztott kártyáidat családtagjaiddal vagy barátaiddal egy hivatkozás segítségével, a kapott kártyákat pedig egyszerűen add hozzá közvetlenül a Card Wallethez.\n\nA közös pénztárcákkal kiválasztott kártyáidat hosszabb távon is megoszthatod. Személyes kártyáid eközben elkülönítve és a saját irányításod alatt maradnak.\n\nAz iCloud-szinkronizálás segít abban, hogy adataid elérhetők és naprakészek maradjanak az eszközeiden.\n\nA Card Wallet támogatja a szlovák, cseh, angol, német, lengyel és magyar nyelvet. A nyelvet közvetlenül az alkalmazásban választhatod ki, vagy használhatod a rendszerbeállításokat követő automatikus módot.\n\nFőbb funkciók:\n• hűség- és vásárlói kártyák tárolása,\n• használatra kész vonalkódok és QR-kódok,\n• a kártyák egyszerű rendszerezése,\n• egyes kártyák megosztása,\n• közös pénztárcák,\n• iCloud-szinkronizálás,\n• hat nyelv támogatása,\n• hangsúly az adatvédelemre és az egyszerű használatra.\n\nTartsd kártyáidat mindig ott, ahol szükséged van rájuk – az iPhone-odon.\n",
+            "language": "hu",
+            "notes": "Az 1.5.4 -es verzió stabilitási, megosztási és lokalizációs fejlesztéseket tartalmaz.\nFejlesztettük:\na kártyák és megosztott tárcák megosztását,\na meghívások elfogadását és a meghívókódok kezelését,\naz iCloud-szinkronizálást és a kapcsolódó működést,\na fordításokat és a szövegek egységességét a támogatott nyelveken,\na kártyafelismerést, beleértve a Terranova javítását,\naz alkalmazás technikai stabilitását és belső tesztjeit.\nA verzió emellett több kisebb felhasználói felület- és navigációs javítást is tartalmaz.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "pl": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Miej wszystkie swoje karty lojalnościowe i karty klienta zawsze pod ręką w jednej przejrzystej aplikacji.\n\nCard Wallet pozwala przechowywać karty, które zwykle nosisz w portfelu, i wygodnie korzystać z nich bezpośrednio na iPhonie. Łatwo uporządkuj swoje karty, wyświetl potrzebny kod kreskowy lub kod QR i szybko znajdź kartę, której właśnie potrzebujesz.\n\nUdostępniaj wybrane karty rodzinie lub znajomym za pomocą linku, a otrzymane karty łatwo dodawaj bezpośrednio do Card Wallet.\n\nDzięki wspólnym portfelom możesz również udostępniać wybrane karty na stałe. Twoje prywatne karty pozostają oddzielone i pod Twoją kontrolą.\n\nSynchronizacja z iCloud pomaga utrzymywać dane dostępne i aktualne na Twoich urządzeniach.\n\nCard Wallet obsługuje język słowacki, czeski, angielski, niemiecki, polski i węgierski. Język możesz wybrać bezpośrednio w aplikacji lub pozostawić ustawienie automatyczne zgodne z ustawieniami systemu.\n\nNajważniejsze funkcje:\n• przechowywanie kart lojalnościowych i kart klienta,\n• gotowe do użycia kody kreskowe i kody QR,\n• łatwa organizacja kart,\n• udostępnianie pojedynczych kart,\n• wspólne portfele,\n• synchronizacja z iCloud,\n• obsługa sześciu języków,\n• nacisk na prywatność i łatwość obsługi.\n\nMiej swoje karty zawsze tam, gdzie ich potrzebujesz – na swoim iPhonie.\n",
+            "language": "pl",
+            "notes": "Wersja 1.5.4 wprowadza ulepszenia stabilności, udostępniania i lokalizacji.\nUlepszyliśmy:\nudostępnianie kart i współdzielonych portfeli,\nprzyjmowanie zaproszeń i obsługę kodów zaproszeń,\nsynchronizację iCloud oraz związane z nią działanie aplikacji,\ntłumaczenia i spójność tekstów w obsługiwanych językach,\nrozpoznawanie kart, w tym poprawkę dla Terranova,\nstabilność techniczną i wewnętrzne testy aplikacji.\nTa wersja zawiera także kilka mniejszych usprawnień interfejsu i nawigacji.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "sk": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Majte svoje vernostné a zákaznícke karty vždy poruke v jednej prehľadnej aplikácii.\n\nPeňaženka Kariet vám umožňuje uložiť karty, ktoré bežne nosíte v peňaženke, a mať ich pohodlne dostupné priamo v iPhone. Karty si môžete jednoducho organizovať, zobraziť potrebný čiarový alebo QR kód a rýchlo nájsť tú, ktorú práve potrebujete.\n\nZdieľajte vybrané karty s rodinou alebo priateľmi prostredníctvom odkazu a prijaté karty si jednoducho pridajte do svojej Peňaženky Kariet.\n\nVďaka spoločným peňaženkám môžete vybrané karty zdieľať aj dlhodobo. Vaše osobné karty pritom zostávajú oddelené a pod vašou kontrolou.\n\nSynchronizácia cez iCloud pomáha udržiavať vaše údaje dostupné a aktuálne na vašich zariadeniach.\n\nPeňaženka Kariet podporuje slovenčinu, češtinu, angličtinu, nemčinu, poľštinu a maďarčinu. Jazyk si môžete zvoliť priamo v aplikácii alebo ponechať automatické nastavenie podľa systému.\n\nHlavné funkcie:\n• uloženie vernostných a zákazníckych kariet,\n• čiarové a QR kódy pripravené na použitie,\n• jednoduchá organizácia kariet,\n• zdieľanie jednotlivých kariet,\n• spoločné peňaženky,\n• synchronizácia cez iCloud,\n• podpora šiestich jazykov,\n• dôraz na súkromie a jednoduché používanie.\n\nMajte svoje karty vždy tam, kde ich potrebujete – vo svojom iPhone.\n",
+            "language": "sk",
+            "notes": "Verzia 1.5.4 prináša najmä zlepšenia stability, zdieľania a lokalizácie.\nVylepšili sme:\nzdieľanie kariet a zdieľaných peňaženiek,\nprijímanie pozvánok a prácu s pozývacími kódmi,\nsynchronizáciu a správanie pri práci s iCloudom,\npreklady a konzistenciu textov v podporovaných jazykoch,\nrozpoznávanie kariet, vrátane opravy pre značku Terranova,\ntechnickú stabilitu aplikácie a interné testy.\nSúčasťou verzie sú aj viaceré menšie opravy používateľského rozhrania a navigácie.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        }
+      }
     },
     "strazca-terminov": {
       "id": 6779741336,
@@ -212,7 +348,19 @@
           "version": "1.62.0"
         }
       },
-      "name": "Strážca Termínov"
+      "name": "Strážca Termínov",
+      "verifiedLocalizations": {
+        "sk": {
+          "1.62.0": {
+            "date": "2026-11-28T23:45:52Z",
+            "description": "Majte dôležité termíny, dokumenty a vozidlá na jednom mieste.\n\n• Doklady, poistenia, zmluvy a záruky\n• Upozornenia na termíny a povinnosti\n• Tachometer, servisná knižka a kniha jázd\n• Tankovanie, spotreba a náklady\n• Osobné a zdieľané skupiny\n• iCloud, widgety, zálohy a export\n• Ochrana pomocou Face ID alebo PIN-u\n\nMenej starostí. Viac prehľadu.",
+            "language": "sk",
+            "notes": "• Tachometer a história kilometrov\n• Servisná knižka a servisné intervaly\n• Kniha jázd, tankovanie a spotreba\n• Evidencia nákladov a faktúr\n• Vylepšený dizajn a stabilita",
+            "source": "app-store-connect",
+            "version": "1.62.0"
+          }
+        }
+      }
     }
   },
   "schemaVersion": 1

@@ -49,6 +49,22 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.goto(root+"/support.html?app=lexdrive&type=suggestion#support");
  assert.equal(await page.locator("#app").inputValue(),"Lex Drive");
  assert.equal(await page.locator("#message-type").inputValue(),"Návrh na zlepšenie");
+ // Actual catalog: all available exact locales, or explicitly marked Slovak.
+ const catalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
+ for(const [slug,app] of Object.entries(catalog.apps)){
+   for(const l of ["sk","cs","en","de","pl","hu"]){
+     const release=app.locales[l]||app.locales.sk;
+     const exact=app.verifiedLocalizations?.[l]?.[release.version];
+     const sk=app.verifiedLocalizations?.sk?.[release.version];
+     const expected=exact||sk;
+     if(!expected||expected.date!==release.date)continue;
+     await page.goto(root+"/apps/"+slug+"/?lang="+l);
+     await page.waitForFunction(({l,notes})=>document.documentElement.lang===l&&document.querySelector("[data-release-notes]")?.textContent.endsWith(notes),{l,notes:expected.notes});
+     const shown=await page.locator("[data-release-notes]").textContent();
+     if(exact)assert.equal(shown,exact.notes);
+     else assert.notEqual(shown,sk.notes);
+   }
+ }
  // Mock public cache: text must remain text, not executable markup.
  await ctx.route("**/assets/appstore/catalog.json",r=>r.fulfill({json:{schemaVersion:1,apps:{"lexdrive":{id:6794546464,name:"Lex Drive",verifiedLocalizations:{sk:{"9.9.9":{source:"app-store-connect",language:"sk",version:"9.9.9",date:"2026-11-01T00:00:00Z",notes:"<script>NOT EXECUTED</script>",description:"Demo"}}},locales:{sk:{version:"9.9.9",date:"2026-11-01T00:00:00Z",notes:"<script>NOT EXECUTED</script>",description:"Demo",minOS:"26.0",images:[],history:[{version:"9.9.9",date:"2026-11-01T00:00:00Z",notes:"Demo"}]}}}}}}));
  await page.goto(root+"/apps/lexdrive/?lang=sk");
@@ -56,8 +72,9 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  assert.equal(await page.locator("[data-release-notes]").textContent(),"<script>NOT EXECUTED</script>");
  assert.equal(await page.locator("[data-release-notes] script").count(),0);
  await page.goto(root+"/apps/lexdrive/?lang=en");
- await page.waitForFunction(()=>document.querySelector("[data-release-notes]").textContent.includes("verified translation"));
- assert(!((await page.locator("[data-release-notes]").textContent()).includes("NOT EXECUTED")));
+ await page.waitForFunction(()=>document.querySelector("[data-release-notes]").textContent.includes("Content available in Slovak only."));
+ assert((await page.locator("[data-release-notes]").textContent()).includes("NOT EXECUTED"));
+ assert.equal(await page.locator("[data-release-notes] script").count(),0);
  await page.goto(root+"/privacy.html?lang=sk#jurajcalc");
  await page.waitForFunction(()=>document.querySelector("#kalkulacka-2v1 details")?.open);
  assert.equal(await page.locator(".legal-card details[open]").count(),1);
