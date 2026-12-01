@@ -91,7 +91,7 @@ def main():
                 previous=entry["locales"].get(lang,{})
                 try:
                     candidate=entry_from(row,previous,previous.get("images",[]))
-                    candidate["images"]=screenshots(row,slug,lang,previous)
+                    # Storefront country is not localization provenance. Keep legacy cache only; exact media is collected by asc_media_sync.
                     entry["locales"][lang]=candidate
                     seen+=1
                 except Exception as exc:

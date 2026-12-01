@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, unittest, tempfile
+import json, unittest, tempfile, hashlib
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
@@ -200,6 +200,101 @@ class Tests(unittest.TestCase):
         self.assertEqual(report_for({"description":"x"*801})["fields"]["description"]["status"],"over-limit")
         self.assertTrue(warnings_for({"notes":"a\n\n\nb"}))
         self.assertTrue(warnings_for({"description":"\n".join(["• text"]*13)}))
+    def test_media_candidate_gates(self):
+        import struct,zlib,copy
+        from urllib.error import HTTPError
+        from asc_media_sync import collect, modern_assets, localized_assets, image_info, image_url, PLACEMENTS, persist
+        def png(w,h,value):
+            def chunk(kind,data):
+                return struct.pack(">I",len(data))+kind+data+struct.pack(">I",zlib.crc32(kind+data))
+            return b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress((b"\x00"+bytes([value])*w*3)*h))+chunk(b"IEND",b"")
+        icon=png(128,128,50);shot=png(240,480,100);second=png(240,480,120)
+        asset=lambda name:{"templateUrl":"https://is1.mzstatic.com/image/"+name+"/{w}x{h}bb.{f}","width":240,"height":480}
+        def placements():
+            return {"data":[{"type":"appAssetLibraryPlacements","id":f"p{i}","attributes":{"placementType":"APP_SCREENSHOT","mediaType":"IMAGE","placementGroup":"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE","state":"PARENT_APPROVED"},"relationships":{"image":{"data":{"type":"appAssetLibraryImages","id":f"im{i}"}}}} for i in (1,2)],
+                    "included":[{"type":"appAssetLibraryImages","id":f"im{i}","attributes":{"state":"APPROVED","imageAsset":asset(f"s{i}")}} for i in (1,2)]}
+        self.assertEqual(len(modern_assets(placements())[1]),2)
+        bad=placements();bad["data"][0]["attributes"]["state"]="PARENT_PREPARE_FOR_SUBMISSION"
+        with self.assertRaises(ValueError):modern_assets(bad)
+        bad=placements();bad["links"]={"next":"https://example.invalid"}
+        with self.assertRaises(ValueError):modern_assets(bad)
+        with self.assertRaises(ValueError):image_info(shot[:-1])
+        for url in ("http://is1.mzstatic.com/a","https://is1.mzstatic.com.evil.example/a","https://is1.mzstatic.com:444/a","https://is1.mzstatic.com/a?token=x"):
+            with self.assertRaises(ValueError):image_url(url)
+        path="/v1/appStoreVersionLocalizations/l1/placements"
+        self.assertTrue(scope_for(path,dict(PLACEMENTS)).startswith("GET "+path+"?"))
+        with self.assertRaises(ValueError):scope_for(path,dict(PLACEMENTS,include="video"))
+        with self.assertRaises(ValueError):scope_for("/v1/appAssetLibraryImages",{})
+        date="2026-01-01T00:00:00Z";release={"version":"1.0","date":date}
+        cache={"schemaVersion":1,"apps":{slug:{"id":app_id,"locales":{"sk":dict(release)}} for slug,app_id in PUBLIC_IDS.items()}}
+        def request(host,path,query,token=None):
+            if host=="itunes.apple.com":
+                self.assertIsNone(token)
+                return {"results":[{"trackId":query["id"],"version":"1.0","currentVersionReleaseDate":date,"artworkUrl512":"https://is1.mzstatic.com/icon.png"}]}
+            self.assertEqual(token,"mock")
+            if path.endswith("/appStoreVersions"):
+                return {"data":[{"type":"appStoreVersions","id":"v1","attributes":{"versionString":"1.0","platform":"IOS","appVersionState":"READY_FOR_DISTRIBUTION"}}]}
+            if path.endswith("/appStoreVersionLocalizations"):
+                return {"data":[{"type":"appStoreVersionLocalizations","id":"l1","attributes":{"locale":"sk"}}]}
+            if path.endswith("/placements"):return placements()
+            self.fail("Unexpected endpoint "+path)
+        def fetch(url):return icon if url.endswith("/icon.png") else second if "/s2/" in url else shot
+        out,blobs,report=collect(cache,"mock",request,fetch)
+        self.assertEqual(len(blobs),12)
+        for slug in PUBLIC_IDS:
+            self.assertEqual(report[slug]["icon"],"verified")
+            self.assertEqual(report[slug]["locales"]["en"]["status"],"missing")
+            self.assertEqual(report[slug]["locales"]["sk"]["count"],2)
+            self.assertEqual(set(out["apps"][slug]["verifiedMedia"]["galleries"]),{"sk"})
+        self.assertNotIn("verifiedMedia",cache["apps"]["lexdrive"])
+        with tempfile.TemporaryDirectory() as directory:
+            persist(Path(directory),blobs)
+            persist(Path(directory),blobs)
+            self.assertEqual(len(list(Path(directory).rglob("*.png"))),12)
+        def broken(url):
+            if "/s2/" in url:raise ValueError("bad second image")
+            return fetch(url)
+        retained,_,held=collect(out,"mock",request,broken)
+        self.assertEqual(held["lexdrive"]["locales"]["sk"]["status"],"held")
+        self.assertEqual(retained["apps"]["lexdrive"]["verifiedMedia"]["galleries"],out["apps"]["lexdrive"]["verifiedMedia"]["galleries"])
+        def mismatch(host,path,query,token=None):
+            if host=="itunes.apple.com":return {"results":[]}
+            self.fail("ASC read before public validation")
+        unchanged,files,report=collect(out,"mock",mismatch,fetch)
+        self.assertEqual(unchanged,out);self.assertEqual(files,{})
+        def legacy(host,path,query,token=None):
+            if path.endswith("/placements"):raise HTTPError("https://example.invalid",404,"",{},None)
+            if path.endswith("/appScreenshotSets"):return {"data":[{"type":"appScreenshotSets","id":"s1","attributes":{"screenshotDisplayType":"APP_IPHONE_67"}}]}
+            return {"data":[{"type":"appScreenshots","id":"i1","attributes":{"assetDeliveryState":{"state":"COMPLETE"},"imageAsset":asset("s1")}}]}
+        self.assertEqual(localized_assets("l1","mock",legacy)[:2],("screenshot-sets","APP_IPHONE_67"))
+        def forbidden(host,path,query,token=None):
+            if path.endswith("/placements"):raise HTTPError("https://example.invalid",403,"",{},None)
+            self.fail("Do not bypass permission failure")
+        with self.assertRaises(HTTPError):localized_assets("l1","mock",forbidden)
+    def test_verified_media_files(self):
+        from asc_media_sync import image_info, media_path, same_release
+        cache=json.loads((ROOT/"assets/appstore/catalog.json").read_text())
+        for slug, app in cache["apps"].items():
+            media=app.get("verifiedMedia",{})
+            records=[]
+            if "icon" in media:
+                self.assertEqual(media["icon"]["source"],"public-app-store")
+                records.append(media["icon"]["image"])
+                self.assertEqual(records[-1]["width"],records[-1]["height"])
+            for lang,gallery in media.get("galleries",{}).items():
+                self.assertIn(lang,LANGUAGES)
+                self.assertEqual((gallery["source"],gallery["language"]),("app-store-connect",lang))
+                self.assertIn(gallery["method"],("asset-library","screenshot-sets"))
+                self.assertTrue(1<=len(gallery["images"])<=8)
+                for image in gallery["images"]:
+                    self.assertLess(image["width"],image["height"])
+                    records.append(image)
+            for image in records:
+                ext=Path(image["path"]).suffix[1:]
+                self.assertEqual(image["path"],media_path(slug,image["sha256"],ext))
+                data=(ROOT/image["path"]).read_bytes()
+                self.assertEqual(hashlib.sha256(data).hexdigest(),image["sha256"])
+                self.assertEqual(image_info(data),(ext,image["width"],image["height"]))
     def test_media_host(self):
         self.assertTrue(apple_image(urlsplit("https://is1-ssl.mzstatic.com/a.jpg")))
         self.assertFalse(apple_image(urlsplit("https://mzstatic.com.evil.example/a.jpg")))

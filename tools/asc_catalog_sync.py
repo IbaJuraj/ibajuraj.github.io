@@ -7,12 +7,17 @@ import tempfile
 from pathlib import Path
 from asc_localization_preview import BASE, preview, scoped_signer
 
-def refresh(path, signer, request=None):
+def refresh(path, signer, request=None, include_media=False):
     """No mutation unless all apps have passed public release and ASC checks."""
     cache = json.loads(path.read_text(encoding="utf-8"))
     out, counts = preview(cache, signer) if request is None else preview(cache, signer, request)
     if any("sk" not in app["verified"] for app in counts.values()):
         raise ValueError("Missing current Slovak release metadata")
+    if include_media:
+        from asc_media_sync import collect, persist
+        out, blobs, media_report = collect(out, signer)
+        persist(path.resolve().parents[2], blobs)
+        for slug in counts:counts[slug]["media"]=media_report[slug]
     # Keep all existing verified history and storefront entries; only change after success.
     data = json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if data != path.read_text(encoding="utf-8"):
@@ -44,7 +49,7 @@ def main():
             f.write(pem.strip()+"\n")
         del pem
         signer = scoped_signer(path,kid,issuer)
-        counts = refresh(BASE/"catalog.json",signer)
+        counts = refresh(BASE/"catalog.json",signer,include_media=os.environ.get("ENABLE_ASC_MEDIA_SYNC")=="true")
     print(json.dumps({"appleWrites":0,"catalogUpdatedLocally":True,"apps":counts},ensure_ascii=False))
 
 if __name__ == "__main__":

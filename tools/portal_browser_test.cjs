@@ -130,6 +130,27 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  }
  await page.evaluate(()=>localStorage.removeItem("ibajuraj-appearance"));
  await ctx.unroute("**/standard/");
+ // Verified gallery is all-or-nothing and exact locale is not inferred from storefront.
+ const mediaCatalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
+ const mediaApp=mediaCatalog.apps["lexdrive"],release=mediaApp.locales.sk;
+ const png=await page.evaluate(()=>{const c=document.createElement("canvas");c.width=240;c.height=480;const x=c.getContext("2d");x.fillStyle="#aaa";x.fillRect(0,0,240,480);return c.toDataURL("image/png").split(",")[1];});
+ const bytes=Buffer.from(png,"base64"),hash=require("node:crypto").createHash("sha256").update(bytes).digest("hex");
+ const item={path:"assets/appstore/verified-media/lexdrive/"+hash+".png",sha256:hash,width:240,height:480};
+ mediaApp.verifiedMedia={galleries:{sk:{source:"app-store-connect",language:"sk",version:release.version,date:release.date,method:"asset-library",displayGroup:"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE",images:[item]}}};
+ await ctx.route("**/assets/appstore/catalog.json",r=>r.fulfill({json:mediaCatalog}));
+ await ctx.route("**/"+item.path,r=>r.fulfill({contentType:"image/png",body:bytes}));
+ await page.goto(root+"/apps/lexdrive/?lang=en");
+ await page.waitForFunction(()=>document.querySelector("[data-gallery]")?.dataset.mediaLanguage==="sk");
+ assert((await page.locator(".gallery-data-notice").textContent()).includes("Slovak localization"));
+ assert.equal(await page.locator("[data-gallery] img").count(),1);
+ await ctx.unroute("**/"+item.path);
+ await ctx.route("**/"+item.path,r=>r.abort());
+ await page.goto(root+"/apps/lexdrive/?lang=sk");
+ await page.waitForFunction(()=>document.querySelector("[data-gallery] img")?.naturalWidth>0);
+ assert.equal(await page.locator("[data-gallery]").getAttribute("data-store-gallery"),null);
+ assert((await page.locator(".gallery-data-notice").textContent()).includes("Ukážkové obrázky"));
+ await ctx.unroute("**/"+item.path);
+ await ctx.unroute("**/assets/appstore/catalog.json");
  // Verified historical release: exact notes must be restored, not a missing-text placeholder.
  const historicalCatalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
  const historic=historicalCatalog.apps["strazca-terminov"].verifiedLocalizations.sk["1.61.0"];

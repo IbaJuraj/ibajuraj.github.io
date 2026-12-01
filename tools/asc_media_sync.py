@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+"""Read only published App Store images; local candidate or gated scheduled refresh."""
+import argparse
+import copy
+import getpass
+import hashlib
+import json
+import os
+import re
+import struct
+import sys
+import tempfile
+import zlib
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
+from urllib.request import Request, build_opener
+from asc_localization_preview import (ROOT, BASE, PUBLIC_IDS, LANGUAGES, NoRedirect,
+    current_public, published_version, get_complete, get_json, scoped_signer)
+
+MAX_BYTES = 5 * 1024 * 1024
+RUN_BYTES = 100 * 1024 * 1024
+ASC = "api.appstoreconnect.apple.com"
+PLACEMENTS = {"filter[placementType]":"APP_SCREENSHOT","sort":"placementGroupPosition",
+              "include":"image","fields[appAssetLibraryImages]":"state,imageAsset","limit":200}
+GROUPS = ("IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE","IPHONE_DYNAMIC_ISLAND_PROFILE",
+          "IPHONE_NOTCH_LARGE_PROFILE","IPHONE_NOTCH_PROFILE")
+LEGACY = ("APP_IPHONE_69","APP_IPHONE_67","APP_IPHONE_65","APP_IPHONE_61",
+          "APP_IPHONE_58","APP_IPHONE_55","APP_IPHONE_47","APP_IPHONE_40")
+
+def resource_id(row, kind):
+    value = row.get("id")
+    if row.get("type") != kind or not isinstance(value,str) or not re.fullmatch(r"[A-Za-z0-9-]{1,100}",value):
+        raise ValueError("Invalid resource")
+    return value
+
+def image_url(url):
+    if not isinstance(url,str) or len(url)>2048:
+        raise ValueError("Invalid media URL")
+    p=urlsplit(url)
+    if p.scheme!="https" or not p.hostname or not p.hostname.endswith(".mzstatic.com") or p.username or p.password or p.port not in (None,443) or p.fragment or p.query:
+        raise ValueError("Untrusted media URL")
+    if any(c in url for c in "{}\\\r\n"):
+        raise ValueError("Unresolved media URL")
+    return url
+
+def download(url):
+    # No JWT, no cookies, no redirects and no visitor-side Apple requests.
+    req=Request(image_url(url),method="GET",headers={"Accept":"image/png,image/jpeg"})
+    with build_opener(NoRedirect()).open(req,timeout=25) as resp:
+        image_url(resp.geturl())
+        data=resp.read(MAX_BYTES+1)
+    if len(data)>MAX_BYTES:
+        raise ValueError("Media too large")
+    return data
+
+def image_info(data):
+    # Bounded container validation; browser decode is a further acceptance gate.
+    if not isinstance(data,bytes) or not 32<=len(data)<=MAX_BYTES:
+        raise ValueError("Invalid media size")
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        pos=8; dims=None; idat=False; ended=False
+        while pos+12<=len(data):
+            size=struct.unpack_from(">I",data,pos)[0]; kind=data[pos+4:pos+8]; end=pos+12+size
+            if end>len(data) or zlib.crc32(data[pos+4:end-4])!=struct.unpack_from(">I",data,end-4)[0]:
+                raise ValueError("Invalid PNG chunk")
+            if pos==8:
+                if kind!=b"IHDR" or size!=13: raise ValueError("Invalid PNG header")
+                dims=struct.unpack_from(">II",data,pos+8)
+            if kind==b"IDAT": idat=True
+            if kind==b"IEND":
+                ended=(size==0 and end==len(data)); break
+            pos=end
+        if not (dims and idat and ended): raise ValueError("Incomplete PNG")
+        w,h=dims; ext="png"
+    elif data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9"):
+        pos=2; dims=None; scan=False
+        while pos+4<=len(data):
+            if data[pos]!=255: raise ValueError("Invalid JPEG marker")
+            while pos<len(data) and data[pos]==255:pos+=1
+            if pos>=len(data): break
+            marker=data[pos];pos+=1
+            if marker==0xDA: scan=True;break
+            if marker in (0xD8,0xD9,0x00) or pos+2>len(data):break
+            size=struct.unpack_from(">H",data,pos)[0]
+            if size<2 or pos+size>len(data):raise ValueError("Invalid JPEG segment")
+            if marker in (0xC0,0xC1,0xC2) and size>=8:
+                h,w=struct.unpack_from(">HH",data,pos+3);dims=(w,h)
+            pos+=size
+        if not dims or not scan: raise ValueError("Incomplete JPEG")
+        w,h=dims;ext="jpg"
+    else: raise ValueError("Unsupported image")
+    if not 64<=w<=4096 or not 64<=h<=4096 or w*h>12_000_000:raise ValueError("Invalid dimensions")
+    return ext,w,h
+
+def screenshot_url(asset):
+    w,h=asset.get("width"),asset.get("height")
+    if type(w)!=int or type(h)!=int or not 200<=w<=4096 or not w<h<=4096:
+        raise ValueError("Not a portrait screenshot")
+    width=min(w,820);height=round(h*width/w)
+    template=asset.get("templateUrl")
+    if not isinstance(template,str) or not all(t in template for t in ("{w}","{h}","{f}")):
+        raise ValueError("Unknown image template")
+    return image_url(template.replace("{w}",str(width)).replace("{h}",str(height)).replace("{f}","png"))
+
+def modern_assets(doc):
+    rows=get_complete(doc)
+    included={}
+    for item in doc.get("included",[]):
+        if item.get("type")!="appAssetLibraryImages":continue
+        rid=resource_id(item,"appAssetLibraryImages")
+        if rid in included:raise ValueError("Duplicate included image")
+        included[rid]=item.get("attributes",{})
+    grouped={}
+    seen=set()
+    for row in rows:
+        rid=resource_id(row,"appAssetLibraryPlacements")
+        if rid in seen:raise ValueError("Duplicate placement")
+        seen.add(rid)
+        a=row.get("attributes",{})
+        if a.get("placementType")!="APP_SCREENSHOT" or a.get("mediaType")!="IMAGE":raise ValueError("Unexpected placement")
+        group=a.get("placementGroup")
+        if group not in GROUPS:continue
+        grouped.setdefault(group,[]).append(row)
+    for group in GROUPS:
+        if group not in grouped:continue
+        result=[]
+        for row in grouped[group]:
+            if row["attributes"].get("state")!="PARENT_APPROVED":raise ValueError("Placement not approved")
+            linked=row.get("relationships",{}).get("image",{}).get("data",{})
+            rid=resource_id(linked,"appAssetLibraryImages")
+            a=included.get(rid,{})
+            if a.get("state")!="APPROVED":raise ValueError("Asset not approved")
+            result.append(screenshot_url(a.get("imageAsset") or {}))
+        if not 1<=len(result)<=10:raise ValueError("Invalid placement count")
+        return group,result[:8]
+    return None,[]
+
+def legacy_assets(localization,signer,request):
+    rows=get_complete(request(ASC,f"/v1/appStoreVersionLocalizations/{localization}/appScreenshotSets",{"limit":200},signer))
+    groups={}
+    for row in rows:
+        rid=resource_id(row,"appScreenshotSets")
+        group=row.get("attributes",{}).get("screenshotDisplayType")
+        if group in LEGACY:
+            if group in groups:raise ValueError("Duplicate screenshot set")
+            groups[group]=rid
+    for group in LEGACY:
+        if group not in groups:continue
+        rows=get_complete(request(ASC,f"/v1/appScreenshotSets/{groups[group]}/appScreenshots",{"limit":200},signer))
+        result=[];seen=set()
+        for row in rows:
+            rid=resource_id(row,"appScreenshots")
+            if rid in seen:raise ValueError("Duplicate screenshot")
+            seen.add(rid)
+            a=row.get("attributes",{})
+            if a.get("assetDeliveryState",{}).get("state")!="COMPLETE":raise ValueError("Screenshot incomplete")
+            result.append(screenshot_url(a.get("imageAsset") or {}))
+        if not result:continue
+        if len(result)>10:raise ValueError("Invalid screenshot count")
+        return group,result[:8]
+    return None,[]
+
+def localized_assets(localization,signer,request):
+    try:
+        doc=request(ASC,f"/v1/appStoreVersionLocalizations/{localization}/placements",dict(PLACEMENTS),signer)
+        group,urls=modern_assets(doc)
+        if urls:return "asset-library",group,urls
+        if doc.get("data"):
+            return "asset-library",None,[]
+    except HTTPError as exc:
+        # Only explicit endpoint unavailability permits the compatibility reader.
+        if exc.code not in (404,410):raise
+    group,urls=legacy_assets(localization,signer,request)
+    return "screenshot-sets",group,urls
+
+def same_release(record,release):
+    return record.get("version")==release["version"] and record.get("date")==release["date"]
+
+def media_path(slug,digest,ext):
+    if slug not in PUBLIC_IDS or not re.fullmatch(r"[a-f0-9]{64}",digest) or ext not in ("png","jpg"):
+        raise ValueError("Invalid media path")
+    return f"assets/appstore/verified-media/{slug}/{digest}.{ext}"
+
+def media_record(slug, data, kind):
+    ext,w,h=image_info(data)
+    if kind=="icon" and w!=h:raise ValueError("Non-square icon")
+    if kind=="screenshot" and not 200<=w<h:raise ValueError("Non-portrait screenshot")
+    digest=hashlib.sha256(data).hexdigest()
+    return {"path":media_path(slug,digest,ext),"sha256":digest,"width":w,"height":h}
+
+def collect(cache, signer, request=get_json, fetch=download):
+    """Only public current version, exact ASC locale, ordered complete galleries."""
+    out=copy.deepcopy(cache); blobs={}; report={}; used=0
+    if out.get("schemaVersion")!=1 or set(out.get("apps",{}))!=set(PUBLIC_IDS):raise ValueError("Invalid catalog")
+    def fetch_record(slug,url,kind):
+        nonlocal used
+        if used>=RUN_BYTES:raise ValueError("Run byte budget exceeded")
+        data=fetch(image_url(url))
+        item=media_record(slug,data,kind)
+        used+=len(data)
+        if used>RUN_BYTES:raise ValueError("Run byte budget exceeded")
+        return item,data
+    for slug,app_id in PUBLIC_IDS.items():
+        app=out["apps"][slug]; release=app["locales"]["sk"]
+        if app["id"]!=app_id:raise ValueError("App ID mismatch")
+        status={"icon":"held","locales":{}};report[slug]=status
+        try:
+            rows=request("itunes.apple.com","/lookup",{"id":app_id,"country":"sk","entity":"software"}).get("results",[])
+            public=[x for x in rows if current_public(x,app_id,release)]
+            if len(public)!=1:raise ValueError("Public release mismatch")
+            versions=get_complete(request(ASC,f"/v1/apps/{app_id}/appStoreVersions",
+                        {"filter[platform]":"IOS","filter[versionString]":release["version"],"limit":200},signer))
+            vid=published_version(versions,release["version"])
+            localizations=get_complete(request(ASC,f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",{"limit":200},signer))
+            exact={}
+            for loc in localizations:
+                rid=resource_id(loc,"appStoreVersionLocalizations")
+                lang=next((k for k,v in LANGUAGES.items() if v==loc.get("attributes",{}).get("locale")),None)
+                if lang is None:continue
+                if lang in exact:raise ValueError("Duplicate locale")
+                exact[lang]=rid
+        except Exception as exc:
+            status["held"]=type(exc).__name__
+            if isinstance(exc,HTTPError):status["http"]=exc.code
+            continue
+        media=app.setdefault("verifiedMedia",{})
+        stamp={"version":release["version"],"date":release["date"]}
+        try:
+            item,data=fetch_record(slug,public[0].get("artworkUrl512"),"icon")
+            media["icon"]={**stamp,"source":"public-app-store","image":item}
+            blobs[item["path"]]=data;status["icon"]="verified"
+        except Exception as exc:
+            status["icon"]="held:"+type(exc).__name__
+        galleries=media.setdefault("galleries",{})
+        for lang in LANGUAGES:
+            if lang not in exact:
+                # Definitive complete inventory: no stale claimed exact localization.
+                if same_release(galleries.get(lang,{}),release):galleries.pop(lang,None)
+                status["locales"][lang]={"status":"missing"}
+                continue
+            try:
+                method,group,urls=localized_assets(exact[lang],signer,request)
+                if not urls:
+                    if same_release(galleries.get(lang,{}),release):galleries.pop(lang,None)
+                    status["locales"][lang]={"status":"no-supported-iphone-gallery"}
+                    continue
+                batch=[fetch_record(slug,url,"screenshot") for url in urls]
+                if len({x[0]["sha256"] for x in batch})!=len(batch):raise ValueError("Duplicate gallery image")
+                galleries[lang]={**stamp,"source":"app-store-connect","language":lang,
+                                 "method":method,"displayGroup":group,"images":[x[0] for x in batch]}
+                blobs.update({item["path"]:data for item,data in batch})
+                status["locales"][lang]={"status":"verified","count":len(batch),"method":method,"group":group}
+            except Exception as exc:
+                result={"status":"held","reason":type(exc).__name__}
+                if isinstance(exc,HTTPError):result["http"]=exc.code
+                status["locales"][lang]=result
+    return out,blobs,report
+
+def persist(root, blobs):
+    for relative,data in blobs.items():
+        path=root/relative
+        if not path.resolve().is_relative_to(root.resolve()):raise ValueError("Unsafe output")
+        path.parent.mkdir(parents=True,exist_ok=True)
+        if path.exists():
+            if path.read_bytes()!=data:raise ValueError("Media digest collision")
+            continue
+        fd,tmp=tempfile.mkstemp(prefix=".media-",dir=path.parent)
+        try:
+            with os.fdopen(fd,"wb") as stream:stream.write(data)
+            os.chmod(tmp,0o644);os.replace(tmp,path)
+        finally:Path(tmp).unlink(missing_ok=True)
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output",type=Path,required=True,help="New candidate directory outside repository")
+    args=parser.parse_args();output=args.output.resolve()
+    if output.is_relative_to(ROOT) or output.exists():raise ValueError("Choose new outside directory")
+    signer=scoped_signer(getpass.getpass("Local private key path (hidden): ").strip(),
+        getpass.getpass("Key ID (hidden): ").strip(),getpass.getpass("Issuer ID (hidden): ").strip())
+    cache=json.loads((BASE/"catalog.json").read_text())
+    out,blobs,report=collect(cache,signer)
+    output.mkdir(mode=0o700)
+    persist(output,blobs)
+    (output/"catalog.json").write_text(json.dumps(out,ensure_ascii=False,indent=2,sort_keys=True)+"\n")
+    summary={"readOnly":True,"productionWrite":False,"files":len(blobs),"bytes":sum(map(len,blobs.values())),"apps":report}
+    (output/"report.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
+    print(json.dumps(summary,ensure_ascii=False))
+
+if __name__=="__main__":
+    try:main()
+    except Exception as exc:
+        print("Media preview stopped ("+type(exc).__name__+"); no production changes",file=sys.stderr)
+        sys.exit(1)

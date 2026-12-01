@@ -30,6 +30,7 @@ jobs:
         if: vars.ENABLE_ASC_METADATA_SYNC == 'true' && github.ref == 'refs/heads/main'
         env:
           ENABLE_ASC_METADATA_SYNC: ${{ vars.ENABLE_ASC_METADATA_SYNC }}
+          ENABLE_ASC_MEDIA_SYNC: ${{ vars.ENABLE_ASC_MEDIA_SYNC }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PUBLICATION_PRIVATE_KEY }}
           ASC_KEY_ID: ${{ secrets.ASC_PUBLICATION_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_PUBLICATION_ISSUER_ID }}

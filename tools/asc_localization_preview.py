@@ -27,7 +27,21 @@ def b64(data):
     return base64.urlsafe_b64encode(data).rstrip(b"=")
 
 def scope_for(path, query):
-    # Only the two proven metadata reads; resource IDs cannot contain path separators.
+    # Narrow GET-only media scopes; neither upload nor library-wide browsing is permitted.
+    rid = r"[A-Za-z0-9-]{1,100}"
+    if re.fullmatch(r"/v1/appStoreVersionLocalizations/"+rid+r"/placements",path):
+        required = {"filter[placementType]":"APP_SCREENSHOT","sort":"placementGroupPosition",
+                    "include":"image","fields[appAssetLibraryImages]":"state,imageAsset","limit":200}
+        if query != required:
+            raise ValueError("Unapproved placement query")
+        items = [f"{k}={v}" for k,v in query.items() if k not in ("limit","sort")]
+        return "GET "+path+"?"+"&".join(items)
+    if (re.fullmatch(r"/v1/appStoreVersionLocalizations/"+rid+r"/appScreenshotSets",path)
+            or re.fullmatch(r"/v1/appScreenshotSets/"+rid+r"/appScreenshots",path)):
+        if query != {"limit":200}:
+            raise ValueError("Unapproved screenshot query")
+        return "GET "+path
+    # Proven metadata reads; resource IDs cannot contain path separators.
     if not (re.fullmatch(r"/v1/apps/[0-9]+/appStoreVersions", path) or
             re.fullmatch(r"/v1/appStoreVersions/[A-Za-z0-9-]{1,100}/appStoreVersionLocalizations", path)):
         raise ValueError("Unapproved ASC path")
