@@ -11,6 +11,7 @@ import sys
 import stat
 import subprocess
 import time
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -118,13 +119,19 @@ def published_version(rows, version, historical=False):
         state = a.get("appVersionState")
         ready = state == "READY_FOR_DISTRIBUTION" or (state is None and a.get("appStoreState") == "READY_FOR_SALE")
         if historical:
-            ready = state == "REPLACED_WITH_NEW_VERSION" or (state is None and a.get("appStoreState") == "REPLACED_WITH_NEW_VERSION")
+            # Historical caller must first verify the live current public release
+            # and select only an older version from the existing public archive.
+            # Apple may still report a replaced public record as distribution-ready.
+            legacy = a.get("appStoreState")
+            ready = (state == "REPLACED_WITH_NEW_VERSION"
+                     or (state is None and legacy == "REPLACED_WITH_NEW_VERSION")
+                     or (state == "READY_FOR_DISTRIBUTION" and legacy == "READY_FOR_SALE"))
         if (row.get("type") == "appStoreVersions" and a.get("platform") == "IOS"
-                and a.get("versionString") == version and ready):
-            matches.append(row)
-    if len(matches) != 1:
+                and a.get("versionString") == version):
+            matches.append((row, ready))
+    if len(matches) != 1 or not matches[0][1]:
         raise ValueError("No unique published iOS version")
-    value = matches[0].get("id")
+    value = matches[0][0].get("id")
     if not isinstance(value, str) or not re.fullmatch(r"[a-zA-Z0-9-]{1,100}", value):
         raise ValueError("Invalid version resource")
     return value
@@ -201,11 +208,16 @@ def preview(cache, token, request=get_json, include_history=False):
             restored = {}
             for historic in release.get("history", []):
                 version = historic["version"]
-                if version == release["version"] or historic["date"] >= release["date"]:
+                if version == release["version"]:
                     continue
-                stage = "version-list"
+                stage = "archive-date-check"
                 diagnostic = {}
                 try:
+                    older = datetime.fromisoformat(historic["date"].replace("Z","+00:00"))
+                    current = datetime.fromisoformat(release["date"].replace("Z","+00:00"))
+                    if older.tzinfo is None or current.tzinfo is None or older >= current:
+                        raise ValueError("Not a strictly older dated public archive record")
+                    stage = "version-list"
                     versions = request("api.appstoreconnect.apple.com", f"/v1/apps/{app_id}/appStoreVersions",
                         {"filter[platform]":"IOS","filter[versionString]":version,"limit":200},token)
                     version_rows = get_complete(versions)
@@ -221,9 +233,11 @@ def preview(cache, token, request=get_json, include_history=False):
                     diagnostic = {"matchingRows":len(matching),
                         "states":[{k:safe_state(r["attributes"].get(k)) for k in ("appVersionState","appStoreState")} for r in matching]}
                     stage = "published-version-check"
-                    vid = published_version(version_rows,version,historical=True)
+                    historic_id = published_version(version_rows,version,historical=True)
+                    if historic_id == vid:
+                        raise ValueError("Historical resource must differ from current public version")
                     stage = "localization-list"
-                    rows = request("api.appstoreconnect.apple.com",f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",{"limit":200},token)
+                    rows = request("api.appstoreconnect.apple.com",f"/v1/appStoreVersions/{historic_id}/appStoreVersionLocalizations",{"limit":200},token)
                     stage = "localization-validation"
                     records = select_localizations(get_complete(rows),historic)
                     for lang, record in records.items():

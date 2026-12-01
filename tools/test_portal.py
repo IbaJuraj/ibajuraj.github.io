@@ -96,6 +96,17 @@ class Tests(unittest.TestCase):
         for state in ("IN_REVIEW","PREPARE_FOR_SUBMISSION","READY_FOR_DISTRIBUTION"):
             with self.assertRaises(ValueError):
                 published_version([version(state,"0.9")],"0.9",historical=True)
+        older_ready = version("READY_FOR_DISTRIBUTION","0.9")
+        older_ready["id"] = "v0"
+        older_ready["attributes"]["appStoreState"] = "READY_FOR_SALE"
+        self.assertEqual(published_version([older_ready],"0.9",historical=True),"v0")
+        for state in ("IN_REVIEW","PREPARE_FOR_SUBMISSION","PENDING_DEVELOPER_RELEASE"):
+            bad = version(state,"0.9")
+            bad["attributes"]["appStoreState"] = "READY_FOR_SALE"
+            with self.assertRaises(ValueError):
+                published_version([bad],"0.9",historical=True)
+        with self.assertRaises(ValueError):
+            published_version([older_ready,version("IN_REVIEW","0.9")],"0.9",historical=True)
         def loc(code):
             return {"type":"appStoreVersionLocalizations","attributes":{"locale":code,
                 "whatsNew":"Notes "+code,"description":"Description "+code}}
@@ -126,11 +137,22 @@ class Tests(unittest.TestCase):
         cache["apps"]["strazca-terminov"]["locales"]["sk"]["history"]=[{"version":"0.9","date":"2025-12-01T00:00:00Z","notes":"unverified archive"}]
         def historic_request(host,path,query,token=None):
             if path.endswith("/appStoreVersions") and query["filter[versionString]"]=="0.9":
-                return {"data":[version("REPLACED_WITH_NEW_VERSION","0.9")]}
+                return {"data":[older_ready]}
             return request(host,path,query,token)
         historic, history_counts=preview(cache,"mock",historic_request,include_history=True)
         self.assertEqual(historic["apps"]["strazca-terminov"]["verifiedLocalizations"]["sk"]["0.9"]["notes"],"Notes sk")
         self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),6)
+        def same_resource_request(host,path,query,token=None):
+            if path.endswith("/appStoreVersions") and query["filter[versionString]"]=="0.9":
+                return {"data":[{**older_ready,"id":"v1"}]}
+            return request(host,path,query,token)
+        held, held_counts=preview(cache,"mock",same_resource_request,include_history=True)
+        self.assertEqual(held_counts["strazca-terminov"]["history"]["0.9"]["stage"],"published-version-check")
+        self.assertNotIn("0.9",held["apps"]["strazca-terminov"]["verifiedLocalizations"]["sk"])
+        cache["apps"]["strazca-terminov"]["locales"]["sk"]["history"][0]["date"]=release["date"]
+        held, held_counts=preview(cache,"mock",historic_request,include_history=True)
+        self.assertEqual(held_counts["strazca-terminov"]["history"]["0.9"]["stage"],"archive-date-check")
+        self.assertNotIn("0.9",held["apps"]["strazca-terminov"]["verifiedLocalizations"]["sk"])
         cache["apps"]["strazca-terminov"]["locales"]["sk"].pop("history")
         def stale(host,path,query,token=None):
             return {"results":[]}
