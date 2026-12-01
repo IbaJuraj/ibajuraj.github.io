@@ -130,6 +130,11 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  }
  await page.evaluate(()=>localStorage.removeItem("ibajuraj-appearance"));
  await ctx.unroute("**/standard/");
+ // Verified historical release: exact notes must be restored, not a missing-text placeholder.
+ const historicalCatalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
+ const historic=historicalCatalog.apps["strazca-terminov"].verifiedLocalizations.sk["1.61.0"];
+ await page.goto(root+"/apps/strazca-terminov/?lang=sk");
+ await page.waitForFunction(notes=>document.querySelector("[data-history]")?.textContent.includes(notes),historic.notes);
  // Actual catalog: all available exact locales, or explicitly marked Slovak.
  const catalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
  for(const [slug,app] of Object.entries(catalog.apps)){

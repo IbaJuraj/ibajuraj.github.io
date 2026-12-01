@@ -351,6 +351,14 @@
       "name": "Strážca Termínov",
       "verifiedLocalizations": {
         "sk": {
+          "1.61.0": {
+            "date": "2026-10-08T15:10:35Z",
+            "description": "Strážca Termínov je osobný administratívny asistent, ktorý vám pomáha mať dôležité termíny, dokumenty a povinnosti na jednom mieste.\nNamiesto poznámok, kalendára a viacerých aplikácií môžete prehľadne evidovať veci, na ktoré nechcete zabudnúť.\nV Strážcovi Termínov môžete sledovať napríklad:\nvozidlá, technické a emisné kontroly či diaľničné známky,\nPZP, havarijné a ďalšie poistenia,\nosobné doklady a dokumenty,\nzáruky a doklady o kúpe,\nzmluvy, služby, predplatné a viazanosti,\npracovné povinnosti, školenia a oprávnenia,\nzdravotné termíny,\nvlastné termíny a opakované povinnosti.\nAplikácia vás upozorní na blížiace sa a zmeškané termíny a na domovskej obrazovke zvýrazní to, čomu je vhodné venovať pozornosť.\nDokumenty a záznamy môžete priraďovať osobám, vozidlám a skupinám, napríklad Osobné, Rodina alebo Firma. Vďaka tomu zostáva evidencia prehľadná aj pri väčšom množstve údajov.\nK dispozícii je tiež globálne vyhľadávanie, kategórie, widgety, zálohy a export údajov.\nSúkromie a zabezpečenie\nAplikáciu môžete chrániť pomocou Face ID alebo vlastného PIN-u aplikácie. Synchronizácia cez iCloud pomáha udržiavať údaje dostupné na vašich zariadeniach.\nStrážca Termínov je navrhnutý tak, aby vám pripomenul dôležité veci v správny čas a zároveň zostal jednoduchý na každodenné používanie.",
+            "language": "sk",
+            "notes": "Nová verzia zlepšuje zdieľanie skupín a spoluprácu medzi členmi.\n\n• spoľahlivejšie vytváranie a prijímanie pozvánok\n• vylepšená synchronizácia obsahu zdieľaných skupín\n• opravy prenosu vozidiel, termínov a ďalších spoločných údajov\n• lepšie obnovenie synchronizácie pri dočasnom probléme s iCloudom\n• vylepšená stabilita a ďalšie opravy chýb",
+            "source": "app-store-connect",
+            "version": "1.61.0"
+          },
           "1.62.0": {
             "date": "2026-11-28T23:45:52Z",
             "description": "Majte dôležité termíny, dokumenty a vozidlá na jednom mieste.\n\n• Doklady, poistenia, zmluvy a záruky\n• Upozornenia na termíny a povinnosti\n• Tachometer, servisná knižka a kniha jázd\n• Tankovanie, spotreba a náklady\n• Osobné a zdieľané skupiny\n• iCloud, widgety, zálohy a export\n• Ochrana pomocou Face ID alebo PIN-u\n\nMenej starostí. Viac prehľadu.",
