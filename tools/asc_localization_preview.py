@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Read-only ASC candidate export. Never modifies Apple, GitHub or production catalog."""
 import argparse
+import base64
 import copy
 import getpass
 import json
 import os
 import re
 import sys
+import stat
+import subprocess
+import time
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -17,6 +21,68 @@ BASE = ROOT / "assets/appstore"
 LANGUAGES = {"sk":"sk", "cs":"cs", "en":"en-US", "de":"de-DE", "pl":"pl", "hu":"hu"}
 PUBLIC_IDS = {"strazca-terminov":6779741336, "lexdrive":6794546464,
               "jurajcalc":6777232702, "penazenka-kariet":6779166726}
+
+def b64(data):
+    return base64.urlsafe_b64encode(data).rstrip(b"=")
+
+def scope_for(path, query):
+    # Only the two proven metadata reads; resource IDs cannot contain path separators.
+    if not (re.fullmatch(r"/v1/apps/[0-9]+/appStoreVersions", path) or
+            re.fullmatch(r"/v1/appStoreVersions/[A-Za-z0-9-]{1,100}/appStoreVersionLocalizations", path)):
+        raise ValueError("Unapproved ASC path")
+    allowed = {"filter[platform]", "filter[versionString]", "limit"}
+    if set(query) - allowed:
+        raise ValueError("Unapproved ASC query")
+    if path.endswith("/appStoreVersions"):
+        if query.get("filter[platform]") != "IOS" or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){1,3}",query.get("filter[versionString]","")):
+            raise ValueError("Unapproved version filter")
+    elif set(query) - {"limit"}:
+        raise ValueError("Unapproved localization query")
+    items = [f"{k}={v}" for k,v in query.items() if k != "limit"]
+    return "GET " + path + ("?" + "&".join(items) if items else "")
+
+def raw_es256(der):
+    if len(der) < 8 or der[0] != 0x30 or der[1] != len(der)-2:
+        raise ValueError("Invalid ECDSA signature")
+    pos = 2
+    parts = []
+    for _ in range(2):
+        if pos+2 > len(der) or der[pos] != 2:
+            raise ValueError("Invalid ECDSA integer")
+        size = der[pos+1]
+        pos += 2
+        if not 1 <= size <= 33 or pos+size > len(der):
+            raise ValueError("Invalid ECDSA length")
+        part = der[pos:pos+size]
+        if part[0] & 128 or (len(part)>1 and part[0]==0 and not part[1]&128):
+            raise ValueError("Invalid ECDSA encoding")
+        value = int.from_bytes(part,"big")
+        if not 0 < value < 2**256:
+            raise ValueError("Invalid ECDSA value")
+        parts.append(value.to_bytes(32,"big"))
+        pos += size
+    if pos != len(der):
+        raise ValueError("Invalid ECDSA trailing data")
+    return b"".join(parts)
+
+def scoped_signer(key, kid, issuer):
+    key = Path(key).expanduser().resolve(strict=True)
+    if not key.is_file() or key.stat().st_uid != os.getuid() or stat.S_IMODE(key.stat().st_mode) != 0o600:
+        raise ValueError("Private key must be owner-only (0600)")
+    if stat.S_IMODE(key.parent.stat().st_mode) != 0o700 or key.is_relative_to(ROOT):
+        raise ValueError("Private key must be outside repository in 0700 directory")
+    if not re.fullmatch(r"[A-Z0-9]{10}",kid) or not re.fullmatch(r"[0-9a-fA-F-]{36}",issuer):
+        raise ValueError("Invalid key identifiers")
+    def sign(path, query):
+        scope = scope_for(path,query)
+        now = int(time.time())
+        header = {"alg":"ES256","kid":kid,"typ":"JWT"}
+        payload = {"iss":issuer,"iat":now,"exp":now+300,"aud":"appstoreconnect-v1","scope":[scope]}
+        msg = b".".join(b64(json.dumps(x,separators=(",",":")).encode()) for x in (header,payload))
+        der = subprocess.run(["/usr/bin/openssl","dgst","-sha256","-sign",str(key)],
+                             input=msg,capture_output=True,check=True,timeout=10).stdout
+        return (msg+b"."+b64(raw_es256(der))).decode()
+    return sign
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -30,7 +96,7 @@ def get_json(host, path, query, token=None):
     if token:
         if host != "api.appstoreconnect.apple.com":
             raise ValueError("Credential destination mismatch")
-        headers["Authorization"] = "Bearer " + token
+        headers["Authorization"] = "Bearer " + (token(path, query) if callable(token) else token)
     req = Request(url, method="GET", headers=headers)
     with build_opener(NoRedirect()).open(req, timeout=30) as resp:
         u = urlsplit(resp.geturl())
@@ -111,10 +177,10 @@ def preview(cache, token, request=get_json):
             raise ValueError("Public release and catalog differ; refresh first")
         versions = request("api.appstoreconnect.apple.com", f"/v1/apps/{app_id}/appStoreVersions",
                            {"filter[platform]":"IOS","filter[versionString]":release["version"],
-                            "fields[appStoreVersions]":"platform,versionString,appVersionState,appStoreState","limit":200}, token)
+                            "limit":200}, token)
         vid = published_version(get_complete(versions), release["version"])
         locs = request("api.appstoreconnect.apple.com", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",
-                       {"fields[appStoreVersionLocalizations]":"locale,description,whatsNew","limit":200}, token)
+                       {"limit":200}, token)
         selected = select_localizations(get_complete(locs), release)
         for lang, record in selected.items():
             app.setdefault("verifiedLocalizations", {}).setdefault(lang, {})[release["version"]] = record
@@ -129,12 +195,14 @@ def main():
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
         raise ValueError("Choose a new file outside the repository")
-    token = os.environ.get("ASC_PREVIEW_TOKEN") or getpass.getpass("Short-lived ASC bearer token (hidden): ")
-    if not re.fullmatch(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+",token):
-        raise ValueError("Invalid token format")
+    key = getpass.getpass("Local private key path (hidden): ").strip()
+    kid = getpass.getpass("Key ID (hidden): ").strip()
+    issuer = getpass.getpass("Issuer ID (hidden): ").strip()
+    token = scoped_signer(key,kid,issuer)
     cache = json.loads((BASE/"catalog.json").read_text())
     out, counts = preview(cache, token)
-    with output.open("x", encoding="utf-8") as f:
+    fd = os.open(output, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=True)
         f.write("\n")
     print(json.dumps({"readOnly":True,"productionWrite":False,"apps":counts},ensure_ascii=False))

@@ -105,6 +105,17 @@ class Tests(unittest.TestCase):
             return {"results":[]}
         with self.assertRaises(ValueError):
             preview(cache,"mock",stale)
+    def test_asc_scopes_and_signature_encoding(self):
+        path = "/v1/apps/123/appStoreVersions"
+        query = {"filter[platform]":"IOS","filter[versionString]":"1.0","limit":200}
+        self.assertEqual(scope_for(path,query),"GET "+path+"?filter[platform]=IOS&filter[versionString]=1.0")
+        self.assertEqual(scope_for("/v1/appStoreVersions/v1/appStoreVersionLocalizations",{"limit":200}),
+                         "GET /v1/appStoreVersions/v1/appStoreVersionLocalizations")
+        for p,q in (("/v1/apps",{}),(path,dict(query,include="build")),(path,dict(query,**{"filter[versionString]":"1.0&x=y"}))):
+            with self.assertRaises(ValueError):scope_for(p,q)
+        self.assertEqual(raw_es256(bytes.fromhex("3006020101020102")),bytes(31)+b"\x01"+bytes(31)+b"\x02")
+        for bad in ("3006020180020102","3006020100020102","300702020001020102"):
+            with self.assertRaises(ValueError):raw_es256(bytes.fromhex(bad))
     def test_media_host(self):
         self.assertTrue(apple_image(urlsplit("https://is1-ssl.mzstatic.com/a.jpg")))
         self.assertFalse(apple_image(urlsplit("https://mzstatic.com.evil.example/a.jpg")))
