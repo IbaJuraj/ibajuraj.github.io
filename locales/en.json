@@ -138,6 +138,10 @@
     "Táto stránka sa nenašla.": "This page was not found.",
     "Odkaz mohol byť zmenený alebo už neexistuje.": "The link may have changed or no longer exists.",
     "Prejsť na hlavnú stránku": "Go to homepage",
-    "Údaje z iného obchodu App Store": "Data from another App Store storefront"
+    "Údaje z iného obchodu App Store": "Data from another App Store storefront",
+    "Automaticky (podľa zariadenia)": "Automatic (device language)",
+    "Rozbaliť všetko": "Expand all",
+    "Zbaliť všetko": "Collapse all",
+    "Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.": "A verified translation is not yet available. See the App Store for details."
   }
 }

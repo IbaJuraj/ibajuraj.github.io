@@ -658,3 +658,34 @@ body{background:linear-gradient(180deg,var(--bg),var(--bg-deep));color:var(--tex
 .legal-status{background:#493819;color:#ffdc9b}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* NEWS-02: preserve readable type and touch targets. */
+.privacy-controls{display:flex;flex-wrap:wrap;gap:8px;max-width:900px;margin:0 auto;padding:0 16px}
+.privacy-controls .button{min-height:44px;padding:8px 14px}
+.portal-page .legal-grid[data-compact]{gap:8px;padding-block:12px 20px}
+.portal-page .legal-grid[data-compact] .legal-card{padding:0 14px}
+.legal-card details summary{cursor:pointer;min-height:48px;display:list-item;padding:12px 0;overflow-wrap:anywhere}
+.legal-card details summary h2{display:inline;font-size:clamp(18px,3vw,23px);margin:0}
+.legal-content{padding:0 0 16px;overflow-wrap:anywhere}
+.legal-content p+p{margin-top:10px}
+.legal-card details summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.nav-links a[aria-current="page"]{background:var(--blue-soft);color:var(--text);border-radius:12px}
+.product-section [data-history] .portal-detail{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:0}
+.product-section [data-history] summary{padding:10px 0;min-height:44px}
+.portal-detail .store-copy{margin:0 0 12px}
+@media(max-width:960px){
+ .portal-page .section{padding-block:15px}
+ .portal-page .hero{padding-block:22px 10px}
+ .portal-page .product-section.app-card{padding:16px;margin-block:12px}
+ .product-back{margin-bottom:14px}.product-section .app-actions{margin-top:14px;gap:8px}
+ .product-section .app-actions .button.secondary{min-height:44px;padding:8px 12px}
+ .product-subtitle{margin-top:18px}.gallery-data-notice{margin-top:8px}
+ .portal-detail,#legacy-support-form{margin-top:8px;padding:0 12px}
+ .portal-detail summary,#legacy-support-form summary{padding:12px 0;min-height:44px}
+ .news-item{padding:10px 12px}.news-list{gap:7px}
+ .nav-links .nav-support{margin-top:0;background:transparent;color:var(--text);justify-content:flex-start}
+ .nav-links a[aria-current="page"]{background:var(--blue-soft);color:var(--text)}
+ .footer{gap:8px;padding-top:18px;padding-bottom:18px}.footer-links{gap:0 12px}
+ .legal-quicklinks{flex-wrap:wrap;overflow:visible}.legal-quicklinks a{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+ .portal-page .legal-hero{padding-block:20px 10px}
+}
