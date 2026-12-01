@@ -4,8 +4,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from sync_appstore import entry_from, apple_image
-from publication_guidelines import warnings_for
-from asc_localization_preview import published_version, select_localizations, current_public, preview, PUBLIC_IDS, LANGUAGES
+from publication_guidelines import warnings_for, report_for, RULES
+from asc_localization_preview import published_version, select_localizations, current_public, preview, PUBLIC_IDS, LANGUAGES, scope_for, raw_es256
 
 ROOT=Path(__file__).resolve().parents[1]
 class Links(HTMLParser):
@@ -116,6 +116,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(raw_es256(bytes.fromhex("3006020101020102")),bytes(31)+b"\x01"+bytes(31)+b"\x02")
         for bad in ("3006020180020102","3006020100020102","300702020001020102"):
             with self.assertRaises(ValueError):raw_es256(bytes.fromhex(bad))
+    def test_shared_publication_policy(self):
+        self.assertEqual(RULES["fields"]["description"]["max"],800)
+        self.assertEqual(RULES["fields"]["notes"]["max"],400)
+        self.assertEqual(RULES["fields"]["keywords"]["unit"],"utf8-bytes")
+        self.assertEqual(warnings_for({"keywords":"á"*50}),[])
+        self.assertTrue(warnings_for({"keywords":"á"*51}))
+        self.assertEqual(warnings_for({"privacyPolicy":"x"*10000}),[])
+        self.assertEqual(report_for({"description":"x"*501})["fields"]["description"]["status"],"above-recommended")
+        self.assertEqual(report_for({"description":"x"*801})["fields"]["description"]["status"],"over-limit")
+        self.assertTrue(warnings_for({"notes":"a\n\n\nb"}))
+        self.assertTrue(warnings_for({"description":"\n".join(["• text"]*13)}))
     def test_media_host(self):
         self.assertTrue(apple_image(urlsplit("https://is1-ssl.mzstatic.com/a.jpg")))
         self.assertFalse(apple_image(urlsplit("https://mzstatic.com.evil.example/a.jpg")))

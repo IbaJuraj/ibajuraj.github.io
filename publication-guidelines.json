@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "policyVersion": "1.0",
+  "counting": {
+    "text": "unicode-code-points",
+    "keywords": "utf8-bytes"
+  },
+  "fields": {
+    "name": {
+      "recommendedMin": 10,
+      "recommendedMax": 25,
+      "max": 30,
+      "unit": "characters"
+    },
+    "subtitle": {
+      "recommendedMin": 20,
+      "recommendedMax": 28,
+      "max": 30,
+      "unit": "characters"
+    },
+    "shortDescription": {
+      "recommendedMin": 50,
+      "recommendedMax": 80,
+      "max": 100,
+      "unit": "characters"
+    },
+    "promotionalText": {
+      "recommendedMin": 80,
+      "recommendedMax": 120,
+      "max": 170,
+      "unit": "characters"
+    },
+    "description": {
+      "recommendedMin": 300,
+      "recommendedMax": 500,
+      "max": 800,
+      "unit": "characters"
+    },
+    "notes": {
+      "recommendedMin": 120,
+      "recommendedMax": 250,
+      "max": 400,
+      "unit": "characters"
+    },
+    "keywords": {
+      "max": 100,
+      "unit": "utf8-bytes"
+    }
+  },
+  "notes": {
+    "recommendedBulletMin": 3,
+    "recommendedBulletMax": 6,
+    "maxBullets": 8,
+    "recommendedBulletLengthMin": 25,
+    "recommendedBulletLengthMax": 45,
+    "maxLineLength": 65,
+    "maxConsecutiveBlankLines": 1
+  },
+  "description": {
+    "recommendedBulletMin": 5,
+    "recommendedBulletMax": 8,
+    "maxBullets": 12
+  },
+  "exemptFields": [
+    "privacyPolicy",
+    "legalDisclosure"
+  ],
+  "behavior": {
+    "published": "warn-only",
+    "preflight": "require-explicit-exception-for-internal-cap",
+    "neverTruncate": true,
+    "neverAutoTranslate": true
+  }
+}
