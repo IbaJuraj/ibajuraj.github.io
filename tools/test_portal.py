@@ -72,11 +72,28 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             entry_from({"version":"1.0","currentVersionReleaseDate":"2026-01-01T00:00:00Z"},again,[])
     def test_privacy_web_disclosure(self):
-        self.assertIn("Verejné informácie o aplikáciách", (ROOT/"privacy.html").read_text())
-        for lang in ("cs","en","de","pl","hu"):
-            data=json.loads((ROOT/f"locales/privacy-{lang}.json").read_text())
-            self.assertEqual(len(data["cards"]["web"]["paragraphs"]),3)
-            self.assertIn("Apple",data["cards"]["web"]["paragraphs"][2])
+        # Check the substance of the current disclosure in every supported language,
+        # not the obsolete opening sentence of the public-lookup-only wording.
+        html=(ROOT/"privacy.html").read_text(encoding="utf-8")
+        web=html.split('id="web">',1)[1].split("</article>",1)[0]
+        phrases={
+            "sk":("verejného rozhrania App Store","autorizované rozhranie App Store Connect na čítanie","nemení údaje v App Store Connect","lokálne uložených súborov","nevyvoláva požiadavky návštevníkov na Apple API","neposielajú používateľské údaje"),
+            "cs":("veřejného rozhraní App Store","autorizované rozhraní App Store Connect ke čtení","nemění údaje v App Store Connect","lokálně uložených souborů","nevyvolává požadavky návštěvníků na Apple API","neposílají uživatelské údaje"),
+            "en":("public App Store interface","authorized read-only access to App Store Connect","does not modify data in App Store Connect","locally stored copies","does not send visitor requests to the Apple API","does not send app users"),
+            "de":("öffentliche App-Store-Schnittstelle","autorisierten Lesezugriff auf App Store Connect","ändert keine Daten in App Store Connect","lokal gespeicherte Kopien","keine Besucheranfragen an die Apple-API","keine Nutzerdaten"),
+            "pl":("publicznego interfejsu App Store","autoryzowanego dostępu tylko do odczytu do App Store Connect","nie zmienia danych w App Store Connect","lokalnie zapisane kopie","nie powoduje wysyłania żądań odwiedzających do API Apple","dane użytkowników aplikacji ani dane z formularzy kontaktowych nie są przekazywane"),
+            "hu":("App Store nyilvános felületéről","App Store Connect engedélyezett, csak olvasási hozzáférését","nem módosít adatokat az App Store Connect","helyben tárolt másolatokat","nem küld látogatói kéréseket az Apple API","nem kerülnek az Apple-hez")
+        }
+        for lang,expected in phrases.items():
+            with self.subTest(language=lang):
+                if lang=="sk":
+                    paragraph=web
+                else:
+                    data=json.loads((ROOT/f"locales/privacy-{lang}.json").read_text(encoding="utf-8"))
+                    self.assertEqual(len(data["cards"]["web"]["paragraphs"]),3)
+                    paragraph=data["cards"]["web"]["paragraphs"][2]
+                for phrase in expected:
+                    self.assertIn(phrase,paragraph)
     def test_publication_length_warnings(self):
         fields = {"notes": "• " + "x" * 401, "description": "x" * 801}
         original = fields.copy()
