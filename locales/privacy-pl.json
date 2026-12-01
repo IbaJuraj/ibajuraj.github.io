@@ -52,7 +52,7 @@
     "cookies-analytika": {
       "title": "Pliki cookie i analityka",
       "paragraphs": [
-        "Sama strona IbaJuraj Apps nie korzysta z własnej analityki reklamowej, trackerów reklamowych ani własnych reklamowych plików cookie. Nie używamy technologii przeznaczonych do śledzenia użytkowników pomiędzy stronami internetowymi. Wybrany język jest zapisywany lokalnie w przeglądarce (localStorage); nie używamy tej informacji do śledzenia reklamowego.",
+        "Sama strona IbaJuraj Apps nie korzysta z własnej analityki reklamowej, trackerów reklamowych ani własnych reklamowych plików cookie. Nie używamy technologii przeznaczonych do śledzenia użytkowników pomiędzy stronami internetowymi. Wybrany język jest zapisywany lokalnie w przeglądarce (localStorage); nie używamy tej informacji do śledzenia reklamowego. Preferencja wyglądu (jasny, ciemny lub automatyczny) jest również zapisywana lokalnie, aby zachować ją przy kolejnej wizycie.",
         "Podczas korzystania z formularza kontaktowego lub otwierania usług zewnętrznych odpowiednie podmioty trzecie mogą przetwarzać dane techniczne lub korzystać z własnych technologii zgodnie ze swoimi politykami prywatności."
       ]
     },

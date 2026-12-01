@@ -52,7 +52,7 @@
     "cookies-analytika": {
       "title": "Cookies und Analyse",
       "paragraphs": [
-        "Die IbaJuraj-Apps-Website selbst verwendet keine eigene Werbeanalyse, keine Werbetracker und keine eigenen Werbe-Cookies. Wir verwenden auf der Website keine Technologien, die Nutzer über verschiedene Websites hinweg verfolgen sollen. Die gewählte Sprache wird lokal im Browser (localStorage) gespeichert; wir verwenden diese Angabe nicht für Werbetracking.",
+        "Die IbaJuraj-Apps-Website selbst verwendet keine eigene Werbeanalyse, keine Werbetracker und keine eigenen Werbe-Cookies. Wir verwenden auf der Website keine Technologien, die Nutzer über verschiedene Websites hinweg verfolgen sollen. Die gewählte Sprache wird lokal im Browser (localStorage) gespeichert; wir verwenden diese Angabe nicht für Werbetracking. Auch die gewählte Darstellung (hell, dunkel oder automatisch) wird lokal gespeichert, damit sie beim nächsten Besuch erhalten bleibt.",
         "Bei Verwendung des Kontaktformulars oder beim Öffnen externer Dienste können die jeweiligen Dritten technische Daten verarbeiten oder eigene Technologien gemäß ihren Datenschutzrichtlinien einsetzen."
       ]
     },

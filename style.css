@@ -617,7 +617,8 @@ p { line-height: 1.54; }
 .portal-page h2{font-size:clamp(24px,3.6vw,36px)}
 .catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .catalog-card,.shortcut,.news-item{border:1px solid var(--line);border-radius:20px;background:var(--surface-solid);box-shadow:var(--shadow-sm);min-width:0}
-.catalog-link{display:flex;align-items:center;gap:14px;padding:16px;color:var(--text);text-decoration:none;min-width:0}
+.catalog-card{display:flex;flex-direction:column}
+.catalog-link{flex:1;display:flex;align-items:center;gap:14px;padding:16px;color:var(--text);text-decoration:none;min-width:0}
 .catalog-link:focus-visible,.catalog-store:focus-visible,.portal-detail summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .catalog-link .app-icon{width:56px;height:56px;border-radius:15px;flex-shrink:0}
 .catalog-copy{flex:1;min-width:0}
@@ -625,7 +626,7 @@ p { line-height: 1.54; }
 .catalog-copy p{font-size:14px;color:var(--muted);margin:0;line-height:1.35}
 .catalog-version,.product-version{color:var(--muted);font-size:13px}
 .catalog-chevron{font-size:26px;color:var(--blue)}
-.catalog-store{display:block;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
+ .catalog-store{display:flex;align-items:center;min-height:var(--touch-min);margin-top:auto;padding:10px 16px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
 .catalog-store:hover{text-decoration:underline}
 .product-section.app-card{margin-block:28px;padding:clamp(18px,4vw,30px);background:var(--surface-solid);transform:none}
 .product-back{align-self:flex-start;margin-bottom:22px}
@@ -789,3 +790,7 @@ p { line-height: 1.54; }
 .aux-page .error,.invite-page .invite-error{color:var(--error);background:var(--surface-solid);border:1px solid currentColor}
 :root[data-theme="dark"]{--success:#82dfa7;--error:#ffaaa1}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--success:#82dfa7;--error:#ffaaa1}}
+
+/* Keep the select arrow in both color schemes, even after dark background shorthand. */
+:root .portal-page #site-language{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:36px}
+@media(min-width:961px){:root .portal-page #site-language{width:auto;max-width:180px}}

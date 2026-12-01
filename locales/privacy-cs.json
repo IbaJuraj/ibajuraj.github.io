@@ -52,7 +52,7 @@
     "cookies-analytika": {
       "title": "Cookies a analytika",
       "paragraphs": [
-        "Samotný web IbaJuraj Apps nepoužívá vlastní reklamní analytiku, reklamní trackery ani vlastní reklamní cookies. Na stránce nepoužíváme technologie určené ke sledování uživatele napříč weby. Preferovaný jazyk si prohlížeč pamatuje v místním úložišti (localStorage); tento údaj nepoužíváme k reklamnímu sledování.",
+        "Samotný web IbaJuraj Apps nepoužívá vlastní reklamní analytiku, reklamní trackery ani vlastní reklamní cookies. Na stránce nepoužíváme technologie určené ke sledování uživatele napříč weby. Preferovaný jazyk si prohlížeč pamatuje v místním úložišti (localStorage); tento údaj nepoužíváme k reklamnímu sledování. V místním úložišti se ukládá také volba vzhledu (světlý, tmavý nebo automatický), aby zůstala zachována při další návštěvě.",
         "Při použití kontaktního formuláře nebo po otevření externích služeb mohou příslušné třetí strany zpracovávat technické údaje nebo používat vlastní technologie podle svých zásad ochrany soukromí."
       ]
     },

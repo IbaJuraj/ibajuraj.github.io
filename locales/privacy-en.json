@@ -52,7 +52,7 @@
     "cookies-analytika": {
       "title": "Cookies and analytics",
       "paragraphs": [
-        "The IbaJuraj Apps website itself does not use its own advertising analytics, advertising trackers, or advertising cookies. We do not use technologies intended to track users across websites. The browser saves the selected language in local storage (localStorage); we do not use it for advertising tracking.",
+        "The IbaJuraj Apps website itself does not use its own advertising analytics, advertising trackers, or advertising cookies. We do not use technologies intended to track users across websites. The browser saves the selected language in local storage (localStorage); we do not use it for advertising tracking. The appearance preference (light, dark or automatic) is also saved in local storage so it can be retained on a later visit.",
         "When the contact form is used or external services are opened, the relevant third parties may process technical data or use their own technologies under their privacy policies."
       ]
     },

@@ -52,7 +52,7 @@
     "cookies-analytika": {
       "title": "Cookie-k és analitika",
       "paragraphs": [
-        "Az IbaJuraj Apps webhely önmagában nem használ saját hirdetési analitikát, reklámkövetőket vagy saját hirdetési cookie-kat. Nem használunk a felhasználók webhelyek közötti követésére szolgáló technológiákat. A kiválasztott nyelvet a böngésző helyileg tárolja (localStorage); ezt az adatot nem használjuk reklámcélú követésre.",
+        "Az IbaJuraj Apps webhely önmagában nem használ saját hirdetési analitikát, reklámkövetőket vagy saját hirdetési cookie-kat. Nem használunk a felhasználók webhelyek közötti követésére szolgáló technológiákat. A kiválasztott nyelvet a böngésző helyileg tárolja (localStorage); ezt az adatot nem használjuk reklámcélú követésre. A megjelenési beállítást (világos, sötét vagy automatikus) a böngésző szintén helyileg tárolja, hogy a következő látogatáskor is megmaradjon.",
         "A kapcsolatfelvételi űrlap használatakor vagy külső szolgáltatások megnyitásakor az érintett harmadik felek saját adatvédelmi szabályzatuk szerint technikai adatokat kezelhetnek vagy saját technológiákat használhatnak."
       ]
     },

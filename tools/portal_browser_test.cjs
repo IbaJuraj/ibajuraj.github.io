@@ -23,7 +23,12 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
        if(width===390 && ["/","/apps/strazca-terminov/","/privacy.html","/support.html"].includes(route)){
          await page.screenshot({path:path.join(screenshots,(route.replaceAll("/","-").replaceAll(".","-")||"home")+"-"+scheme+".png")});
        }
-       if(route==="/")assert.equal(await page.locator("[data-gallery]").count(),0);
+       if(route==="/"){
+         assert.equal(await page.locator("[data-gallery]").count(),0);
+         const cards=await page.locator(".catalog-card").evaluateAll(nodes=>nodes.map(n=>({bottom:n.getBoundingClientRect().bottom,link:n.querySelector(".catalog-store").getBoundingClientRect().bottom,top:n.querySelector(".catalog-store").getBoundingClientRect().top})));
+         for(const card of cards)assert(Math.abs(card.bottom-card.link)<=2,"App Store link not bottom-aligned");
+         if(width>960)for(let i=0;i<cards.length;i+=2)assert(Math.abs(cards[i].top-cards[i+1].top)<=2,"Unequal App Store footer heights");
+       }
        if(await page.locator("body.portal-page").count()){
          await page.locator("#site-appearance").waitFor({state:"attached"});
          if(route==="/privacy.html")await page.locator(".privacy-controls").waitFor({state:"visible"});
@@ -42,6 +47,8 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
            assert(Math.abs(item.left-geometry.nav.left)<=2 && Math.abs(item.right-geometry.nav.right)<=2,"Misaligned "+route+" "+width+" "+JSON.stringify(item));
          }
          for(const control of geometry.controls)assert(control.height>=47,"Short select "+route+" "+width+" "+JSON.stringify(control));
+         assert((await page.locator("#site-language").evaluate(n=>getComputedStyle(n).backgroundImage)).includes("linear-gradient"),"Language select arrow missing");
+         assert((await page.locator("#site-language option[value=auto]").textContent()).length<=16,"Auto language label too long");
        }
        if(route.startsWith("/apps/")){
          await page.locator(".app-gallery").waitFor({state:"visible"});

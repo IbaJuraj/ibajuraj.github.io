@@ -210,7 +210,7 @@
     if (document.querySelector('link[data-ibajuraj-i18n-style]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/i18n.css?v=portal3";
+    link.href = "/i18n.css?v=portal4";
     link.dataset.ibajurajI18nStyle = "true";
     document.head.appendChild(link);
   };
@@ -232,10 +232,14 @@
     select.className = "language-select";
     select.setAttribute("aria-label", locale.meta?.languageLabel || "Jazyk");
 
-    Object.entries({auto: t("Automaticky (podľa zariadenia)"), ...SUPPORTED}).forEach(([code, name]) => {
+    Object.entries({auto: ({sk:"Automaticky",cs:"Automaticky",en:"Automatic",de:"Automatisch",pl:"Automatycznie",hu:"Automatikus"})[currentLanguage], ...SUPPORTED}).forEach(([code, name]) => {
       const option = document.createElement("option");
       option.value = code;
       option.textContent = name;
+      if(code==="auto"){
+        option.title=t("Automaticky (podľa zariadenia)");
+        option.setAttribute("aria-label",t("Automaticky (podľa zariadenia)"));
+      }
       option.selected = code === preference;
       select.appendChild(option);
     });
