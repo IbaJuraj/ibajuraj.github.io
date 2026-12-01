@@ -13,9 +13,21 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / ".github/telegram-release-state.json"
 CATALOG = ROOT / "assets/appstore/catalog.json"
-# Explicit pilot allowlist. Other apps are never selected.
-APPS = {"strazca-terminov": (6779741336, "Strážca Termínov")}
+# Explicit public app allowlist. Baselines suppress historical releases, not receipts.
+APPS = {
+    "strazca-terminov": (6779741336, "Strážca Termínov"),
+    "lexdrive": (6794546464, "Lex Drive"),
+    "jurajcalc": (6777232702, "Kalkulačka 2v1"),
+    "penazenka-kariet": (6779166726, "Peňaženka Kariet"),
+}
+# Preserve the original pilot floor; new apps start at the reviewed cached releases.
 BASELINE = {"version": "1.61.0", "date": "2026-10-08T15:10:35Z"}
+BASELINES = {
+    "strazca-terminov": BASELINE,
+    "lexdrive": {"version":"1.25.0","date":"2026-11-15T20:48:14Z"},
+    "jurajcalc": {"version":"1.14.0","date":"2026-09-05T01:33:49Z"},
+    "penazenka-kariet": {"version":"1.5.4","date":"2026-09-17T14:42:59Z"},
+}
 
 def timestamp(value):
     dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -37,7 +49,8 @@ def candidate(catalog, state, slug):
     if record["pending"] is not None:
         raise ValueError("Unresolved delivery reservation; inspect channel before retry")
     last = record["last"]
-    if version_key(last["version"]) < version_key(BASELINE["version"]) or timestamp(last["date"]) < timestamp(BASELINE["date"]):
+    baseline = BASELINES[slug]
+    if version_key(last["version"]) < version_key(baseline["version"]) or timestamp(last["date"]) < timestamp(baseline["date"]):
         raise ValueError("Invalid release baseline")
     app = catalog["apps"].get(slug, {})
     if app.get("id") != app_id:
@@ -51,6 +64,8 @@ def candidate(catalog, state, slug):
     notes = release.get("notes")
     if not isinstance(notes, str) or not notes.strip():
         raise ValueError("Missing release notes; no notification sent")
+    # Keep the published text verbatim; do not translate, truncate or summarize.
+    # Compact bullet format is an editorial policy, not a delivery prerequisite.
     text = f"{name} {version}\n\n{notes}"
     if len(text.encode("utf-16-le")) // 2 > 4096:
         raise ValueError("Release notes exceed Telegram message limit")
@@ -124,8 +139,17 @@ def main():
         return
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     state = json.loads(STATE.read_text(encoding="utf-8"))
+    if set(state["apps"]) != set(APPS):
+        raise ValueError("Unexpected release state inventory")
+    blocked = False
     for slug in APPS:
-        selected = candidate(catalog, state, slug)
+        try:
+            selected = candidate(catalog, state, slug)
+        except (ValueError, KeyError, TypeError):
+            # A malformed or pending app must not suppress unrelated releases.
+            print(f"{slug}: release held; inspect state and metadata", file=sys.stderr)
+            blocked = True
+            continue
         if selected is None:
             print(f"{slug}: no newer release")
             continue
@@ -142,6 +166,8 @@ def main():
             raise ValueError("Production destination must be a channel")
         deliver(state, slug, release, text, persist, lambda message: send(token, chat, message))
         print(f"{slug}: delivery confirmed")
+    if blocked:
+        raise ValueError("One or more app releases held")
 
 if __name__ == "__main__":
     try:
