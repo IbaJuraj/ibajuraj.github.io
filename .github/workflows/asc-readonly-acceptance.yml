@@ -1,0 +1,83 @@
+name: ASC read-only cloud acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Confirm private read-only acceptance (no publication)
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: portal-pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == true
+    runs-on: ubuntu-latest
+    environment: asc-publication
+    steps:
+      - name: Require production publication and scheduled ASC sync disabled
+        env:
+          DEPLOY_ENABLED: ${{ vars.ENABLE_PORTAL_PAGES_DEPLOY }}
+          METADATA_ENABLED: ${{ vars.ENABLE_ASC_METADATA_SYNC }}
+          MEDIA_ENABLED: ${{ vars.ENABLE_ASC_MEDIA_SYNC }}
+        run: |
+          test "$DEPLOY_ENABLED" != true
+          test "$METADATA_ENABLED" != true
+          test "$MEDIA_ENABLED" != true
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read current public release metadata
+        run: python3 tools/sync_appstore.py
+      - name: Read exact published ASC metadata and media
+        env:
+          ENABLE_ASC_METADATA_SYNC: 'true'
+          ENABLE_ASC_MEDIA_SYNC: 'true'
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PUBLICATION_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_PUBLICATION_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_PUBLICATION_ISSUER_ID }}
+        run: |
+          umask 077
+          python3 tools/asc_catalog_sync.py > "$RUNNER_TEMP/asc-acceptance.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads((Path(os.environ["RUNNER_TEMP"])/"asc-acceptance.json").read_text())
+          apps=d.get("apps",{})
+          assert d.get("appleWrites")==0 and d.get("mediaCandidatePrepared") is True
+          assert set(apps)=={"strazca-terminov","lexdrive","jurajcalc","penazenka-kariet"}
+          for slug,a in apps.items():
+              verified=set(a["verified"])
+              missing=set(a["missing"])
+              assert "sk" in verified and not verified & missing
+              assert verified | missing == {"sk","cs","en","de","pl","hu"}
+              media=a["media"]
+              assert media["icon"]=="verified" and "held" not in media
+              assert set(media["locales"])==verified|missing
+              for lang,status in media["locales"].items():
+                  assert status["status"]==("verified" if lang in verified else "missing")
+                  if lang in verified:
+                      assert 1<=status["count"]<=8
+              print(slug, "verified locales", len(verified), "missing",len(missing),"icon and galleries PASS")
+          PY
+      - name: Optimize and validate local candidate without ASC credentials
+        run: |
+          python3 -m venv "$RUNNER_TEMP/asc-acceptance-venv"
+          "$RUNNER_TEMP/asc-acceptance-venv/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-media.txt
+          "$RUNNER_TEMP/asc-acceptance-venv/bin/python" tools/asc_media_optimize.py
+          python3 tools/test_portal.py
+          node --check portal.js
+          node --check i18n.js
+          node --check script.js
+      - name: Confirm no changes outside candidate assets
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          paths=subprocess.check_output(["git","diff","--name-only","HEAD","-z"]).split(b"\0")
+          paths+=subprocess.check_output(["git","ls-files","--others","--exclude-standard","-z"]).split(b"\0")
+          assert all(not p or p.startswith(b"assets/appstore/") for p in paths)
+          print("Local candidate only; no GitHub write, Pages deploy, Apple write or Telegram send")
+          PY
