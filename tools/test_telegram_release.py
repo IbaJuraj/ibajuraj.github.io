@@ -1,6 +1,7 @@
 import copy
+import json
 import unittest
-from telegram_release import candidate, deliver, BASELINE
+from telegram_release import candidate, deliver, BASELINE, BASELINES, APPS, ROOT, STATE, version_key, timestamp
 
 SLUG = "strazca-terminov"
 NEW = {"version": "1.62.0", "date": "2026-11-28T12:00:00Z", "notes": "• Tachometer\n• Kniha jázd"}
@@ -67,6 +68,55 @@ class Tests(unittest.TestCase):
             deliver(st, SLUG, release, message, persist, lambda t: 42)
         with self.assertRaises(ValueError):
             candidate(catalog(), durable[-1], SLUG)
+
+
+    def test_all_apps_have_independent_baselines(self):
+        for slug, (app_id, name) in APPS.items():
+            with self.subTest(slug=slug):
+                baseline = BASELINES[slug]
+                st = {"schemaVersion": 1, "apps": {k: {"last": v.copy(), "pending": None}
+                      for k, v in BASELINES.items()}}
+                before = copy.deepcopy(st)
+                data = {"schemaVersion": 1, "apps": {slug: {"id": app_id, "locales": {
+                    "sk": dict(baseline, notes="old")}}}}
+                self.assertIsNone(candidate(data, st, slug))
+                data["apps"][slug]["locales"]["sk"] = dict(NEW, version="99.0.0",
+                    date="2099-01-01T00:00:00Z", notes="• Nová funkcia")
+                release, message = candidate(data, st, slug)
+                self.assertEqual(message, name + " 99.0.0\n\n• Nová funkcia")
+                events = []
+                deliver(st, slug, release, message,
+                        lambda s, m: events.append(copy.deepcopy(s)), lambda t: events.append(t))
+                self.assertEqual(events[0]["apps"][slug]["pending"], release)
+                self.assertIsNone(candidate(data, st, slug))
+                for other in APPS.keys() - {slug}:
+                    self.assertEqual(st["apps"][other], before["apps"][other])
+
+    def test_pending_app_does_not_change_other_candidate(self):
+        st = {"schemaVersion": 1, "apps": {k: {"last": v.copy(), "pending": None}
+              for k, v in BASELINES.items()}}
+        st["apps"]["jurajcalc"]["pending"] = {"version": "1.15.0", "date": "2026-12-01T12:00:00Z"}
+        with self.assertRaises(ValueError):
+            candidate(catalog(), st, "jurajcalc")
+        self.assertIsNotNone(candidate(catalog(), st, SLUG))
+
+    def test_baseline_floor_is_per_app(self):
+        for slug, (app_id, _) in APPS.items():
+            with self.subTest(slug=slug):
+                st = {"schemaVersion": 1, "apps": {slug: {"last": {
+                    "version": "0.0.1", "date": "2000-01-01T00:00:00Z"}, "pending": None}}}
+                data = {"schemaVersion": 1, "apps": {slug: {"id": app_id, "locales": {"sk": NEW}}}}
+                with self.assertRaises(ValueError):
+                    candidate(data, st, slug)
+
+    def test_committed_inventory_matches_public_config(self):
+        cfg = json.loads((ROOT / "assets/appstore/config.json").read_text())
+        st = json.loads(STATE.read_text())
+        self.assertEqual(APPS, {a["slug"]: (a["id"], a["name"]) for a in cfg["apps"]})
+        self.assertEqual(set(st["apps"]), set(BASELINES))
+        for slug, record in st["apps"].items():
+            self.assertGreaterEqual(version_key(record["last"]["version"]), version_key(BASELINES[slug]["version"]))
+            self.assertGreaterEqual(timestamp(record["last"]["date"]), timestamp(BASELINES[slug]["date"]))
 
 if __name__ == "__main__":
     unittest.main()
