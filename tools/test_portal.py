@@ -4,6 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from sync_appstore import entry_from, apple_image
+from publication_guidelines import warnings_for
 ROOT=Path(__file__).resolve().parents[1]
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.refs=[]
@@ -56,6 +57,12 @@ class Tests(unittest.TestCase):
             data=json.loads((ROOT/f"locales/privacy-{lang}.json").read_text())
             self.assertEqual(len(data["cards"]["web"]["paragraphs"]),3)
             self.assertIn("Apple",data["cards"]["web"]["paragraphs"][2])
+    def test_publication_length_warnings(self):
+        fields = {"notes": "• " + "x" * 401, "description": "x" * 801}
+        original = fields.copy()
+        self.assertEqual(len(warnings_for(fields)), 3)
+        self.assertEqual(fields, original)
+        self.assertEqual(warnings_for({"notes": "• Nová funkcia"}), [])
     def test_media_host(self):
         self.assertTrue(apple_image(urlsplit("https://is1-ssl.mzstatic.com/a.jpg")))
         self.assertFalse(apple_image(urlsplit("https://mzstatic.com.evil.example/a.jpg")))

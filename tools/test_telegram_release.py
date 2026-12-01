@@ -7,8 +7,10 @@ SLUG = "strazca-terminov"
 NEW = {"version": "1.62.0", "date": "2026-11-28T12:00:00Z", "notes": "• Tachometer\n• Kniha jázd"}
 def state():
     return {"schemaVersion": 1, "apps": {SLUG: {"last": BASELINE.copy(), "pending": None}}}
+def verified(release):
+    return {"sk": {release["version"]: dict(release, source="app-store-connect", language="sk")}}
 def catalog(release=NEW):
-    return {"schemaVersion": 1, "apps": {SLUG: {"id": 6779741336, "locales": {"sk": release.copy()}},
+    return {"schemaVersion": 1, "apps": {SLUG: {"id": 6779741336, "locales": {"sk": release.copy()}, "verifiedLocalizations": verified(release)},
             "lexdrive": {"id": 6794546464, "locales": {"sk": NEW.copy()}}}}
 
 class Tests(unittest.TestCase):
@@ -82,6 +84,7 @@ class Tests(unittest.TestCase):
                 self.assertIsNone(candidate(data, st, slug))
                 data["apps"][slug]["locales"]["sk"] = dict(NEW, version="99.0.0",
                     date="2099-01-01T00:00:00Z", notes="• Nová funkcia")
+                data["apps"][slug]["verifiedLocalizations"] = verified(data["apps"][slug]["locales"]["sk"])
                 release, message = candidate(data, st, slug)
                 self.assertEqual(message, name + " 99.0.0\n\n• Nová funkcia")
                 events = []
@@ -108,6 +111,20 @@ class Tests(unittest.TestCase):
                 data = {"schemaVersion": 1, "apps": {slug: {"id": app_id, "locales": {"sk": NEW}}}}
                 with self.assertRaises(ValueError):
                     candidate(data, st, slug)
+
+    def test_unverified_or_wrong_locale_holds_new_release(self):
+        for change in (None, {"language": "en"}, {"version": "1.61.0"}, {"date": "2026-10-01T00:00:00Z"}):
+            data = catalog()
+            app = data["apps"][SLUG]
+            if change is None:
+                del app["verifiedLocalizations"]
+            else:
+                app["verifiedLocalizations"]["sk"][NEW["version"]].update(change)
+            with self.assertRaises(ValueError):
+                candidate(data, state(), SLUG)
+        data = catalog()
+        data["apps"][SLUG]["locales"]["sk"]["notes"] = "English fallback"
+        self.assertIn("Tachometer", candidate(data, state(), SLUG)[1])
 
     def test_committed_inventory_matches_public_config(self):
         cfg = json.loads((ROOT / "assets/appstore/config.json").read_text())

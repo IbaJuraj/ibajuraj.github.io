@@ -61,7 +61,10 @@ def candidate(catalog, state, slug):
     version, date = release["version"], release["date"]
     if version_key(version) <= version_key(last["version"]) or timestamp(date) <= timestamp(last["date"]):
         return None
-    notes = release.get("notes")
+    verified = app.get("verifiedLocalizations", {}).get("sk", {}).get(version, {})
+    if (verified.get("source"), verified.get("language"), verified.get("version"), verified.get("date")) != ("app-store-connect", "sk", version, date):
+        raise ValueError("Verified Slovak localization missing; notification held")
+    notes = verified.get("notes")
     if not isinstance(notes, str) or not notes.strip():
         raise ValueError("Missing release notes; no notification sent")
     # Keep the published text verbatim; do not translate, truncate or summarize.
