@@ -150,9 +150,18 @@
       updateMessageSubject();
     }
 
+    const messageInput=document.getElementById("message");
+    const messageCount=document.getElementById("message-count");
+    const updateCount=()=>{if(messageInput&&messageCount)messageCount.textContent=messageInput.value.length+" / 2000";};
+    messageInput?.addEventListener("input",updateCount);
+    form?.addEventListener("reset",()=>setTimeout(updateCount,0));
+    updateCount();
     if (form && submit && label && status) {
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if(submit.disabled)return;
+        if(!form.reportValidity())return;
+        if(messageInput && messageInput.value.trim().length<10){messageInput.focus();status.textContent=i18nText("Stručne opíšte svoju otázku alebo problém…");status.className="form-status error";return;}
         updateMessageSubject();
         status.textContent = "";
         status.className = "form-status";

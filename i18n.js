@@ -1,4 +1,9 @@
 (() => {
+  const APPEARANCE_KEY = "ibajuraj-appearance";
+  let appearance = "auto";
+  try { const saved = localStorage.getItem(APPEARANCE_KEY); if(["auto","light","dark"].includes(saved))appearance=saved; }catch(_){}
+  const applyAppearance = () => {if(appearance==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=appearance;};
+  applyAppearance();
   const SUPPORTED = {
     sk: "Slovenčina",
     cs: "Čeština",
@@ -205,7 +210,7 @@
     if (document.querySelector('link[data-ibajuraj-i18n-style]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/i18n.css?v=20261022-mobile-correction";
+    link.href = "/i18n.css?v=portal2";
     link.dataset.ibajurajI18nStyle = "true";
     document.head.appendChild(link);
   };
@@ -247,6 +252,18 @@
     navigation.appendChild(wrapper);
   };
 
+  const addAppearanceSwitcher = () => {
+    const footer=document.querySelector(".footer");
+    if(!footer || document.getElementById("site-appearance"))return;
+    const label=document.createElement("label");label.className="appearance-control";label.htmlFor="site-appearance";label.textContent=t("Vzhľad");
+    const select=document.createElement("select");select.id="site-appearance";select.className="appearance-select";
+    for(const [code,key] of [["auto","Automatický"],["light","Svetlý"],["dark","Tmavý"]]){
+      const option=document.createElement("option");option.value=code;option.textContent=t(key);select.append(option);
+    }
+    select.value=appearance;
+    select.addEventListener("change",()=>{appearance=select.value;try{localStorage.setItem(APPEARANCE_KEY,appearance);}catch(_){}applyAppearance();});
+    label.append(select);footer.append(label);
+  };
   const updateLocalizedInternalLinks = () => {
     if (preference === "auto") return;
     document.querySelectorAll('a[href]').forEach((link) => {
@@ -348,6 +365,7 @@
     updateAppStoreLinks();
     updateLocalizedInternalLinks();
     addLanguageSwitcher();
+    addAppearanceSwitcher();
     compactPrivacy();
     markNavigation();
     setCanonicalAlternates();

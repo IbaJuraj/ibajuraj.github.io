@@ -92,6 +92,10 @@ class Tests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 published_version([version(state)], "1.0")
         self.assertEqual(published_version([version("READY_FOR_DISTRIBUTION"),version("PREPARE_FOR_SUBMISSION","1.1")],"1.0"),"v1")
+        self.assertEqual(published_version([version("REPLACED_WITH_NEW_VERSION","0.9")],"0.9",historical=True),"v1")
+        for state in ("IN_REVIEW","PREPARE_FOR_SUBMISSION","READY_FOR_DISTRIBUTION"):
+            with self.assertRaises(ValueError):
+                published_version([version(state,"0.9")],"0.9",historical=True)
         def loc(code):
             return {"type":"appStoreVersionLocalizations","attributes":{"locale":code,
                 "whatsNew":"Notes "+code,"description":"Description "+code}}
@@ -119,6 +123,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(sum(len(x["verified"]) for x in counts.values()),24)
         self.assertNotIn("verifiedLocalizations",cache["apps"]["jurajcalc"])
         self.assertEqual(out["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"]["1.0"]["notes"],"Notes sk")
+        cache["apps"]["strazca-terminov"]["locales"]["sk"]["history"]=[{"version":"0.9","date":"2025-12-01T00:00:00Z","notes":"unverified archive"}]
+        def historic_request(host,path,query,token=None):
+            if path.endswith("/appStoreVersions") and query["filter[versionString]"]=="0.9":
+                return {"data":[version("REPLACED_WITH_NEW_VERSION","0.9")]}
+            return request(host,path,query,token)
+        historic, history_counts=preview(cache,"mock",historic_request,include_history=True)
+        self.assertEqual(historic["apps"]["strazca-terminov"]["verifiedLocalizations"]["sk"]["0.9"]["notes"],"Notes sk")
+        self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),6)
+        cache["apps"]["strazca-terminov"]["locales"]["sk"].pop("history")
         def stale(host,path,query,token=None):
             return {"results":[]}
         with self.assertRaises(ValueError):

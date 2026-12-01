@@ -142,6 +142,22 @@
     "Automaticky (podľa zariadenia)": "Automatikus (eszköz nyelve)",
     "Rozbaliť všetko": "Összes kibontása",
     "Zbaliť všetko": "Összes összecsukása",
-    "Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.": "Az ellenőrzött fordítás még nem érhető el. Az információk az App Store-ban találhatók."
+    "Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.": "Az ellenőrzött fordítás még nem érhető el. Az információk az App Store-ban találhatók.",
+    "Vzhľad": "Megjelenés",
+    "Svetlý": "Világos",
+    "Tmavý": "Sötét",
+    "Automatický": "Automatikus",
+    "Všetky aplikácie": "Minden alkalmazás",
+    "Filtrovať podľa aplikácie": "Szűrés alkalmazás szerint",
+    "Verzia aplikácie (nepovinné)": "Alkalmazásverzió (opcionális)",
+    "Napr. 1.62.0": "Pl. 1.62.0",
+    "Kde nájdem históriu kilometrov?": "Hol találom a kilométerelőzményeket?",
+    "Otvorte detail vozidla a časť tachometra.": "Nyissa meg a jármű részleteit és a kilométeróra részt.",
+    "Ako nahlásim nesprávny právny údaj?": "Hogyan jelenthetek hibás jogi információt?",
+    "Vo formulári vyberte Lex Drive a nesprávny údaj alebo obsah. Uveďte ustanovenie bez osobných údajov.": "Az űrlapon válassza a Lex Drive alkalmazást és a hibás információt. Adja meg a jogszabályhelyet személyes adatok nélkül.",
+    "Kde nájdem výpočty percent?": "Hol találom a százalékszámítást?",
+    "Kalkulačka 2v1 má samostatnú časť na výpočty percent a zliav.": "A Számológép 2 az 1-ben külön részt kínál százalékok és kedvezmények kiszámítására.",
+    "Ako zdieľam vernostnú kartu?": "Hogyan oszthatok meg hűségkártyát?",
+    "Vybranú kartu môžete zdieľať odkazom. Pri dlhodobom zdieľaní použite spoločnú peňaženku.": "A kiválasztott kártyát hivatkozással oszthatja meg. Tartós megosztáshoz használjon közös pénztárcát."
   }
 }

@@ -142,6 +142,22 @@
     "Automaticky (podľa zariadenia)": "Automatic (device language)",
     "Rozbaliť všetko": "Expand all",
     "Zbaliť všetko": "Collapse all",
-    "Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.": "A verified translation is not yet available. See the App Store for details."
+    "Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.": "A verified translation is not yet available. See the App Store for details.",
+    "Vzhľad": "Appearance",
+    "Svetlý": "Light",
+    "Tmavý": "Dark",
+    "Automatický": "Automatic",
+    "Všetky aplikácie": "All apps",
+    "Filtrovať podľa aplikácie": "Filter by app",
+    "Verzia aplikácie (nepovinné)": "App version (optional)",
+    "Napr. 1.62.0": "E.g. 1.62.0",
+    "Kde nájdem históriu kilometrov?": "Where is mileage history?",
+    "Otvorte detail vozidla a časť tachometra.": "Open vehicle details and the odometer section.",
+    "Ako nahlásim nesprávny právny údaj?": "How do I report incorrect legal information?",
+    "Vo formulári vyberte Lex Drive a nesprávny údaj alebo obsah. Uveďte ustanovenie bez osobných údajov.": "Select Lex Drive and incorrect information or content in the form. Include the legal provision without personal data.",
+    "Kde nájdem výpočty percent?": "Where are percentage calculations?",
+    "Kalkulačka 2v1 má samostatnú časť na výpočty percent a zliav.": "Calculator 2-in-1 has a separate section for percentages and discounts.",
+    "Ako zdieľam vernostnú kartu?": "How do I share a loyalty card?",
+    "Vybranú kartu môžete zdieľať odkazom. Pri dlhodobom zdieľaní použite spoločnú peňaženku.": "Share a selected card using a link. Use a shared wallet for ongoing sharing."
   }
 }

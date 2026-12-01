@@ -66,7 +66,8 @@
       if(r && r.actual!==lang()){const u=new URL(a.href),p=u.pathname.split("/");p[1]=storefronts[r.actual].toLowerCase();u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();}
     });
     document.querySelectorAll("[data-news]").forEach(list=>{
-      const entries=Object.keys(allowed).flatMap(slug=>{const r=record(slug);if(!r)return [];const all=[r.data,...(r.data.history||[]).filter(h=>h.version!==r.data.version)];return all.map(release=>({slug,r:{...r,data:release}}));});
+      const filter=document.getElementById("news-filter")?.value||"";
+      const entries=Object.keys(allowed).filter(slug=>!filter||slug===filter).flatMap(slug=>{const r=record(slug);if(!r)return [];const all=[r.data,...(r.data.history||[]).filter(h=>h.version!==r.data.version)];return all.map(release=>({slug,r:{...r,data:release}}));});
       entries.sort((a,b)=>String(b.r.data.date||"").localeCompare(String(a.r.data.date||"")));
       const limit=Number(list.dataset.news)||entries.length;list.replaceChildren();
       for(const {slug,r} of entries.slice(0,limit)){
@@ -81,6 +82,7 @@
   }
   document.addEventListener("ibajuraj:language-ready",render);
   document.addEventListener("DOMContentLoaded",async()=>{
+    document.getElementById("news-filter")?.addEventListener("change",render);
     const legacy=document.getElementById("legacy-support-form");
     if(legacy){const p=new URLSearchParams(location.search);if(location.hash==="#support"||["app","type","subject"].some(k=>p.has(k)))legacy.open=true;
       window.addEventListener("hashchange",()=>{if(location.hash==="#support")legacy.open=true;});}

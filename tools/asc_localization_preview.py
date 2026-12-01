@@ -111,12 +111,14 @@ def current_public(row, app_id, release):
     return (row.get("trackId") == app_id and row.get("version") == release["version"]
             and row.get("currentVersionReleaseDate") == release["date"])
 
-def published_version(rows, version):
+def published_version(rows, version, historical=False):
     matches = []
     for row in rows:
         a = row.get("attributes", {})
         state = a.get("appVersionState")
         ready = state == "READY_FOR_DISTRIBUTION" or (state is None and a.get("appStoreState") == "READY_FOR_SALE")
+        if historical:
+            ready = state == "REPLACED_WITH_NEW_VERSION" or (state is None and a.get("appStoreState") == "REPLACED_WITH_NEW_VERSION")
         if (row.get("type") == "appStoreVersions" and a.get("platform") == "IOS"
                 and a.get("versionString") == version and ready):
             matches.append(row)
@@ -159,7 +161,7 @@ def get_complete(doc):
         raise ValueError("Invalid Apple response")
     return rows
 
-def preview(cache, token, request=get_json):
+def preview(cache, token, request=get_json, include_history=False):
     out = copy.deepcopy(cache)
     if cache.get("schemaVersion") != 1 or set(cache["apps"]) != set(PUBLIC_IDS):
         raise ValueError("Unexpected catalog inventory")
@@ -194,11 +196,31 @@ def preview(cache, token, request=get_json):
             verified.setdefault(lang, {})[release["version"]] = record
         counts[slug] = {"verified": sorted(selected), "missing": sorted(set(LANGUAGES)-set(selected)),
                         "editorialWarnings": sum(len(warnings_for(r)) for r in selected.values())}
+        if include_history:
+            # Only previously recorded public versions, never an arbitrary ASC draft.
+            restored = {}
+            for historic in release.get("history", []):
+                version = historic["version"]
+                if version == release["version"] or historic["date"] >= release["date"]:
+                    continue
+                try:
+                    versions = request("api.appstoreconnect.apple.com", f"/v1/apps/{app_id}/appStoreVersions",
+                        {"filter[platform]":"IOS","filter[versionString]":version,"limit":200},token)
+                    vid = published_version(get_complete(versions),version,historical=True)
+                    rows = request("api.appstoreconnect.apple.com",f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",{"limit":200},token)
+                    records = select_localizations(get_complete(rows),historic)
+                    for lang, record in records.items():
+                        verified.setdefault(lang,{})[version] = record
+                    restored[version] = {"verified":sorted(records)}
+                except Exception as exc:
+                    restored[version] = {"held":type(exc).__name__}
+            counts[slug]["history"] = restored
     return out, counts
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New candidate JSON file outside repository")
+    parser.add_argument("--include-history", action="store_true", help="Verify only older public versions already recorded in the catalog")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
@@ -208,7 +230,7 @@ def main():
     issuer = getpass.getpass("Issuer ID (hidden): ").strip()
     token = scoped_signer(key,kid,issuer)
     cache = json.loads((BASE/"catalog.json").read_text())
-    out, counts = preview(cache, token)
+    out, counts = preview(cache, token, include_history=args.include_history)
     fd = os.open(output, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=True)

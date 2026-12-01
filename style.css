@@ -643,20 +643,33 @@ p { line-height: 1.54; }
 .portal-page .legal-updated{max-width:900px}
 @media(max-width:960px){.portal-page .section{padding-block:20px}.portal-page .hero{padding-block:28px 12px}.portal-home .hero-actions{display:none}.catalog-grid{grid-template-columns:1fr;gap:9px}.catalog-link{padding:12px;gap:11px}.catalog-link .app-icon{width:50px;height:50px}.catalog-copy h3{font-size:18px}.catalog-store{padding:8px 12px}.product-section.app-card{margin-block:14px}.product-head .app-icon{width:64px;height:64px}.product-section .app-gallery a{flex-basis:40%;max-width:158px}.portal-page .standard-card,.portal-page .privacy-card{padding:18px}.portal-page .legal-card{padding:18px}}
 @media(prefers-color-scheme:dark){
-:root{--bg:#101722;--bg-deep:#141e2c;--surface:#182333;--surface-solid:#182333;--text:#f2f5fc;--muted:#bcc9dc;--muted-strong:#d1dbea;--line:#34445e;--line-strong:#465b78;--blue:#75b2ff;--blue-hover:#9ac9ff;--blue-soft:#243b59;--navy:#233955;--shadow-sm:0 8px 20px #0002;--shadow-md:0 15px 36px #0004}
-body{background:linear-gradient(180deg,var(--bg),var(--bg-deep));color:var(--text)}
-.site-header{background:#141e2cf0;border-color:var(--line)}
-.app-card,.standard-card,.privacy-card,.support-form,.telegram-card,.legal-card,.news-section,.principle-card,.button.secondary,.menu-toggle,.nav-links,.form-row input,.form-row select,.form-row textarea,.language-select,.invite-card{background:var(--surface-solid);border-color:var(--line);color:var(--text)}
-.nav-links a,.footer-links a,.form-row label,.language-select{color:var(--text)}
-.nav-links .nav-support{color:var(--text)}
-.nav-links a:hover,.button.secondary:hover,.language-select:hover,.form-row input:focus,.form-row select:focus,.form-row textarea:focus{background:var(--bg-deep);color:var(--text)}
-.button.primary{background:#1769e8;color:white}
-.text-link,.support-link,.app-pill,.version-badge strong,.catalog-store{color:var(--blue)}
-.form-row input::placeholder,.form-row textarea::placeholder{color:var(--muted)}
-.faq-section details,.legal-quicklinks a{background:var(--surface-solid);border-color:var(--line);color:var(--text)}
-.form-status.success{color:#82dfa7}.form-status.error{color:#ffaaa1}
-.legal-status{background:#493819;color:#ffdc9b}
+:root:not([data-theme="light"]){--bg:#101722;--bg-deep:#141e2c;--surface:#182333;--surface-solid:#182333;--text:#f2f5fc;--muted:#bcc9dc;--muted-strong:#d1dbea;--line:#34445e;--line-strong:#465b78;--blue:#75b2ff;--blue-hover:#9ac9ff;--blue-soft:#243b59;--navy:#233955;--shadow-sm:0 8px 20px #0002;--shadow-md:0 15px 36px #0004}
+:root:not([data-theme="light"]) body{background:linear-gradient(180deg,var(--bg),var(--bg-deep));color:var(--text)}
+:root:not([data-theme="light"]) .site-header{background:#141e2cf0;border-color:var(--line)}
+:root:not([data-theme="light"]) .app-card,:root:not([data-theme="light"]) .standard-card,:root:not([data-theme="light"]) .privacy-card,:root:not([data-theme="light"]) .support-form,:root:not([data-theme="light"]) .telegram-card,:root:not([data-theme="light"]) .legal-card,:root:not([data-theme="light"]) .news-section,:root:not([data-theme="light"]) .principle-card,:root:not([data-theme="light"]) .button.secondary,:root:not([data-theme="light"]) .menu-toggle,:root:not([data-theme="light"]) .nav-links,:root:not([data-theme="light"]) .form-row input,:root:not([data-theme="light"]) .form-row select,:root:not([data-theme="light"]) .form-row textarea,:root:not([data-theme="light"]) .language-select,:root:not([data-theme="light"]) .invite-card{background:var(--surface-solid);border-color:var(--line);color:var(--text)}
+:root:not([data-theme="light"]) .nav-links a,:root:not([data-theme="light"]) .footer-links a,:root:not([data-theme="light"]) .form-row label,:root:not([data-theme="light"]) .language-select{color:var(--text)}
+:root:not([data-theme="light"]) .nav-links .nav-support{color:var(--text)}
+:root:not([data-theme="light"]) .nav-links a:hover,:root:not([data-theme="light"]) .button.secondary:hover,:root:not([data-theme="light"]) .language-select:hover,:root:not([data-theme="light"]) .form-row input:focus,:root:not([data-theme="light"]) .form-row select:focus,:root:not([data-theme="light"]) .form-row textarea:focus{background:var(--bg-deep);color:var(--text)}
+:root:not([data-theme="light"]) .button.primary{background:#1769e8;color:white}
+:root:not([data-theme="light"]) .text-link,:root:not([data-theme="light"]) .support-link,:root:not([data-theme="light"]) .app-pill,:root:not([data-theme="light"]) .version-badge strong,:root:not([data-theme="light"]) .catalog-store{color:var(--blue)}
+:root:not([data-theme="light"]) .form-row input::placeholder,:root:not([data-theme="light"]) .form-row textarea::placeholder{color:var(--muted)}
+:root:not([data-theme="light"]) .faq-section details,:root:not([data-theme="light"]) .legal-quicklinks a{background:var(--surface-solid);border-color:var(--line);color:var(--text)}
+:root:not([data-theme="light"]) .form-status.success{color:#82dfa7}.form-status.error{color:#ffaaa1}
+:root:not([data-theme="light"]) .legal-status{background:#493819;color:#ffdc9b}
 }
+:root[data-theme="dark"]{--bg:#101722;--bg-deep:#141e2c;--surface:#182333;--surface-solid:#182333;--text:#f2f5fc;--muted:#bcc9dc;--muted-strong:#d1dbea;--line:#34445e;--line-strong:#465b78;--blue:#75b2ff;--blue-hover:#9ac9ff;--blue-soft:#243b59;--navy:#233955;--shadow-sm:0 8px 20px #0002;--shadow-md:0 15px 36px #0004}
+:root[data-theme="dark"] body{background:linear-gradient(180deg,var(--bg),var(--bg-deep));color:var(--text)}
+:root[data-theme="dark"] .site-header{background:#141e2cf0;border-color:var(--line)}
+:root[data-theme="dark"] .app-card,:root[data-theme="dark"] .standard-card,:root[data-theme="dark"] .privacy-card,:root[data-theme="dark"] .support-form,:root[data-theme="dark"] .telegram-card,:root[data-theme="dark"] .legal-card,:root[data-theme="dark"] .news-section,:root[data-theme="dark"] .principle-card,:root[data-theme="dark"] .button.secondary,:root[data-theme="dark"] .menu-toggle,:root[data-theme="dark"] .nav-links,:root[data-theme="dark"] .form-row input,:root[data-theme="dark"] .form-row select,:root[data-theme="dark"] .form-row textarea,:root[data-theme="dark"] .language-select,:root[data-theme="dark"] .invite-card{background:var(--surface-solid);border-color:var(--line);color:var(--text)}
+:root[data-theme="dark"] .nav-links a,:root[data-theme="dark"] .footer-links a,:root[data-theme="dark"] .form-row label,:root[data-theme="dark"] .language-select{color:var(--text)}
+:root[data-theme="dark"] .nav-links .nav-support{color:var(--text)}
+:root[data-theme="dark"] .nav-links a:hover,:root[data-theme="dark"] .button.secondary:hover,:root[data-theme="dark"] .language-select:hover,:root[data-theme="dark"] .form-row input:focus,:root[data-theme="dark"] .form-row select:focus,:root[data-theme="dark"] .form-row textarea:focus{background:var(--bg-deep);color:var(--text)}
+:root[data-theme="dark"] .button.primary{background:#1769e8;color:white}
+:root[data-theme="dark"] .text-link,:root[data-theme="dark"] .support-link,:root[data-theme="dark"] .app-pill,:root[data-theme="dark"] .version-badge strong,:root[data-theme="dark"] .catalog-store{color:var(--blue)}
+:root[data-theme="dark"] .form-row input::placeholder,:root[data-theme="dark"] .form-row textarea::placeholder{color:var(--muted)}
+:root[data-theme="dark"] .faq-section details,:root[data-theme="dark"] .legal-quicklinks a{background:var(--surface-solid);border-color:var(--line);color:var(--text)}
+:root[data-theme="dark"] .form-status.success{color:#82dfa7}.form-status.error{color:#ffaaa1}
+:root[data-theme="dark"] .legal-status{background:#493819;color:#ffdc9b}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
 /* NEWS-02: preserve readable type and touch targets. */
@@ -689,3 +702,17 @@ body{background:linear-gradient(180deg,var(--bg),var(--bg-deep));color:var(--tex
  .legal-quicklinks{flex-wrap:wrap;overflow:visible}.legal-quicklinks a{white-space:normal;overflow-wrap:anywhere;max-width:100%}
  .portal-page .legal-hero{padding-block:20px 10px}
 }
+
+/* NEWS-02 visual acceptance pass */
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+.portal-page .nav-links .nav-support:not([aria-current="page"]){background:transparent;color:var(--text);margin-top:0;justify-content:flex-start}
+.portal-home .section{padding-block:22px}
+.portal-home .hero{padding-block:34px 18px}
+.portal-page .portal-control{display:flex;flex-direction:column;gap:6px;max-width:320px;font-size:14px;font-weight:650;margin:10px 0}
+.portal-control select,.appearance-select{font:inherit;color:var(--text);background:var(--surface-solid);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 12px;max-width:100%}
+.appearance-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted);grid-column:1/-1}
+#message-count{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:4px}
+.product-section .app-gallery{justify-content:safe center}
+@media(min-width:961px){.product-section .app-gallery a{flex-basis:210px}.product-section .app-gallery img{max-height:455px}.portal-page .support-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr)}.portal-page .telegram-card{flex-wrap:wrap}.portal-page .telegram-card>div{flex:1;min-width:180px}}
+@media(max-width:960px){.portal-home .section{padding-block:12px}.portal-home .hero{padding-block:20px 8px}.product-section .app-gallery{justify-content:flex-start}.product-section .app-gallery a{flex-basis:65%;max-width:190px}}

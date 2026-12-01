@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="description" content="Kontakt a podpora"><meta property="og:title" content="Podpora – IbaJuraj Apps"><meta property="og:description" content="Kontakt a podpora"><meta property="og:url" content="https://ibajuraj.github.io/support.html"><meta property="og:image" content="https://ibajuraj.github.io/assets/ibajuraj-apps-social.png"><link rel="canonical" href="https://ibajuraj.github.io/support.html"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><title>Podpora – IbaJuraj Apps</title><link rel="stylesheet" href="/style.css?v=portal1"><script src="/i18n.js?v=portal1" defer data-ibajuraj-i18n></script><script src="/script.js?v=portal1" defer></script><script src="/portal.js?v=portal1" defer></script></head><body class="portal-page"><a class="skip-link" href="#main-content">Preskočiť na obsah</a><header class="site-header" id="top">
+<html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="description" content="Kontakt a podpora"><meta property="og:title" content="Podpora – IbaJuraj Apps"><meta property="og:description" content="Kontakt a podpora"><meta property="og:url" content="https://ibajuraj.github.io/support.html"><meta property="og:image" content="https://ibajuraj.github.io/assets/ibajuraj-apps-social.png"><link rel="canonical" href="https://ibajuraj.github.io/support.html"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><title>Podpora – IbaJuraj Apps</title><link rel="stylesheet" href="/style.css?v=portal2"><script src="/i18n.js?v=portal2" defer data-ibajuraj-i18n></script><script src="/script.js?v=portal2" defer></script><script src="/portal.js?v=portal2" defer></script></head><body class="portal-page"><a class="skip-link" href="#main-content">Preskočiť na obsah</a><header class="site-header" id="top">
     <nav class="nav" aria-label="Hlavná navigácia">
       <a class="brand" href="/" aria-label="IbaJuraj Apps – úvod">
         <img src="/assets/ibajuraj-logo.svg" alt="" width="44" height="44">
@@ -68,11 +68,12 @@
             </div>
           </div>
 
+          <div class="form-row"><label for="app-version">Verzia aplikácie (nepovinné)</label><input id="app-version" name="verzia_aplikacie" type="text" maxlength="40" placeholder="Napr. 1.62.0"></div>
           <input id="subject" name="predmet" type="hidden">
 
           <div class="form-row">
             <label for="message">Správa</label>
-            <textarea id="message" name="sprava" rows="4" placeholder="Stručne opíšte svoju otázku alebo problém…" required></textarea>
+            <textarea id="message" name="sprava" rows="4" minlength="10" maxlength="2000" aria-describedby="message-count" placeholder="Stručne opíšte svoju otázku alebo problém…" required></textarea><output id="message-count" for="message" aria-live="off">0 / 2000</output>
           </div>
 
           <button class="button primary submit-button" type="submit"><span class="button-label">Odoslať správu</span></button>
@@ -93,7 +94,7 @@
       </div>
     </section><section class="section faq-section" aria-labelledby="faq-title">
       <p class="eyebrow">Časté otázky</p><h2 id="faq-title">Krátke odpovede.</h2>
-      <details><summary>Fungujú aplikácie aj bez iCloudu?</summary><p>Základné funkcie závisia od aplikácie. Synchronizácia a zdieľanie cez iCloud vyžadujú príslušné nastavenie.</p></details>
+      <details><summary>Fungujú aplikácie aj bez iCloudu?</summary><p>Základné funkcie závisia od aplikácie. Synchronizácia a zdieľanie cez iCloud vyžadujú príslušné nastavenie.</p></details><details><summary>Strážca Termínov — <span>Kde nájdem históriu kilometrov?</span></summary><p>Otvorte detail vozidla a časť tachometra.</p></details><details><summary>Lex Drive — <span>Ako nahlásim nesprávny právny údaj?</span></summary><p>Vo formulári vyberte Lex Drive a nesprávny údaj alebo obsah. Uveďte ustanovenie bez osobných údajov.</p></details><details><summary>Kalkulačka 2v1 — <span>Kde nájdem výpočty percent?</span></summary><p>Kalkulačka 2v1 má samostatnú časť na výpočty percent a zliav.</p></details><details><summary>Peňaženka Kariet — <span>Ako zdieľam vernostnú kartu?</span></summary><p>Vybranú kartu môžete zdieľať odkazom. Pri dlhodobom zdieľaní použite spoločnú peňaženku.</p></details>
     </section></main><footer class="footer">
     <div class="footer-brand">
       <img src="/assets/ibajuraj-logo.svg" alt="" width="36" height="36">

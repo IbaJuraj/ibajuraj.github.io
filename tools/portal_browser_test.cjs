@@ -26,9 +26,10 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
        if(route.startsWith("/apps/")){
          await page.locator(".app-gallery").waitFor({state:"visible"});
          const image=page.locator(".app-gallery img").first();
-         assert((await image.boundingBox()).width<=190,"Oversized screenshot");
-         await page.locator(".portal-detail summary").first().click();
+         assert((await image.boundingBox()).width<=(width>960?211:191),"Oversized screenshot");
          assert(await page.locator(".portal-detail").first().evaluate(n=>n.open));
+         await page.locator(".portal-detail summary").first().click();
+         assert(!(await page.locator(".portal-detail").first().evaluate(n=>n.open)));
        }
      }
      await ctx.close();
@@ -49,6 +50,23 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.goto(root+"/support.html?app=lexdrive&type=suggestion#support");
  assert.equal(await page.locator("#app").inputValue(),"Lex Drive");
  assert.equal(await page.locator("#message-type").inputValue(),"Návrh na zlepšenie");
+ await page.locator("#message").fill("Test support message");
+ assert.equal(await page.locator("#message-count").textContent(),"20 / 2000");
+ assert.equal(await page.locator("#app-version").count(),1);
+ await page.waitForFunction(()=>document.querySelector("#site-appearance"));
+ await page.locator("#site-appearance").selectOption("dark");
+ assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
+ await page.goto(root+"/news.html?lang=sk");
+ await page.waitForFunction(()=>document.querySelectorAll(".news-item").length>0);
+ assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
+ await page.locator("#news-filter").selectOption("jurajcalc");
+ assert.equal(await page.locator(".news-item").count(),1);
+ assert((await page.locator(".news-item h3 a").getAttribute("href")).includes("/apps/jurajcalc/"));
+ await page.locator("#site-appearance").selectOption("light");
+ assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+ await page.locator("#site-appearance").selectOption("auto");
+ assert.equal(await page.locator("html").getAttribute("data-theme"),null);
+ assert.equal(await page.locator("#mobile-navigation a[aria-current=page]").count(),1);
  // Actual catalog: all available exact locales, or explicitly marked Slovak.
  const catalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
  for(const [slug,app] of Object.entries(catalog.apps)){
