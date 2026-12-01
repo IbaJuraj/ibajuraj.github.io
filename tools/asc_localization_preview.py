@@ -182,8 +182,16 @@ def preview(cache, token, request=get_json):
         locs = request("api.appstoreconnect.apple.com", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",
                        {"limit":200}, token)
         selected = select_localizations(get_complete(locs), release)
+        # A complete, successful locale inventory is authoritative for this version.
+        # Keep older verified history; never remove records on a failed API request.
+        verified = app.setdefault("verifiedLocalizations", {})
+        for lang in LANGUAGES:
+            if lang not in selected and lang in verified:
+                verified[lang].pop(release["version"], None)
+                if not verified[lang]:
+                    del verified[lang]
         for lang, record in selected.items():
-            app.setdefault("verifiedLocalizations", {}).setdefault(lang, {})[release["version"]] = record
+            verified.setdefault(lang, {})[release["version"]] = record
         counts[slug] = {"verified": sorted(selected), "missing": sorted(set(LANGUAGES)-set(selected)),
                         "editorialWarnings": sum(len(warnings_for(r)) for r in selected.values())}
     return out, counts

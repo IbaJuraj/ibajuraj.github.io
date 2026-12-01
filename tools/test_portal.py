@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-import json, unittest
+import json, unittest, tempfile
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from sync_appstore import entry_from, apple_image
 from publication_guidelines import warnings_for, report_for, RULES
+from asc_catalog_sync import refresh
 from asc_localization_preview import published_version, select_localizations, current_public, preview, PUBLIC_IDS, LANGUAGES, scope_for, raw_es256
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -122,6 +123,26 @@ class Tests(unittest.TestCase):
             return {"results":[]}
         with self.assertRaises(ValueError):
             preview(cache,"mock",stale)
+        # A complete inventory removing a locale invalidates that version only.
+        def sk_only(host,path,query,token=None):
+            data=request(host,path,query,token)
+            if path.endswith("/appStoreVersionLocalizations"):
+                return {"data":[loc("sk")]}
+            return data
+        out2,counts2=preview(out,"mock",sk_only)
+        self.assertEqual(set(out2["apps"]["jurajcalc"]["verifiedLocalizations"]),{"sk"})
+        self.assertEqual(counts2["jurajcalc"]["verified"],["sk"])
+        # Automated local update is atomic; a failed refresh preserves original bytes.
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory)/"catalog.json"
+            original=json.dumps(cache)
+            p.write_text(original)
+            with self.assertRaises(ValueError):
+                refresh(p,"mock",stale)
+            self.assertEqual(p.read_text(),original)
+            counts3=refresh(p,"mock",request)
+            self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),24)
+            self.assertEqual(json.loads(p.read_text()),out)
     def test_asc_scopes_and_signature_encoding(self):
         path = "/v1/apps/123/appStoreVersions"
         query = {"filter[platform]":"IOS","filter[versionString]":"1.0","limit":200}
