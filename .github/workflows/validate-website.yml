@@ -80,8 +80,16 @@ jobs:
 
           if 'Aplikácie ich preberajú postupne' not in index_text:
               errors.append('Main page must state that applications adopt the Standard progressively.')
-          if 'Obrázky aplikácií obsahujú ukážkové údaje.' not in index_text:
-              errors.append('Demo screenshots must be explicitly labeled.')
+          # Require the disclosure on every page displaying an app gallery.
+          # The compact homepage no longer displays screenshots.
+          for page in [Path('index.html'), *Path('apps').glob('*/index.html')]:
+              source = page.read_text(encoding='utf-8')
+              if 'data-gallery=' in source and 'Obrázky aplikácií obsahujú ukážkové údaje.' not in source:
+                  errors.append(f'Demo screenshots must be explicitly labeled: {page}')
+          for slug in ('strazca-terminov','lexdrive','jurajcalc','penazenka-kariet'):
+              source = Path(f'apps/{slug}/index.html').read_text(encoding='utf-8')
+              if 'data-gallery=' not in source or 'Obrázky aplikácií obsahujú ukážkové údaje.' not in source:
+                  errors.append(f'Missing required gallery or demo disclosure: {slug}')
           if 'Preferovaný jazyk si prehliadač pamätá v lokálnom úložisku' not in Path('privacy.html').read_text(encoding='utf-8'):
               errors.append('Privacy policy must disclose language localStorage.')
           if 'standard.json' not in script_text or 'metadataStatus !== "active"' not in script_text:

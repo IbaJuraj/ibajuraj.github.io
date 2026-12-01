@@ -60,8 +60,8 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.waitForFunction(()=>document.querySelectorAll(".news-item").length>0);
  assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
  await page.locator("#news-filter").selectOption("jurajcalc");
- assert.equal(await page.locator(".news-item").count(),1);
- assert((await page.locator(".news-item h3 a").getAttribute("href")).includes("/apps/jurajcalc/"));
+ assert((await page.locator(".news-item").count())>0);
+ for(const href of await page.locator(".news-item h3 a").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("href"))))assert(href.includes("/apps/jurajcalc/"));
  await page.locator("#site-appearance").selectOption("light");
  assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
  await page.locator("#site-appearance").selectOption("auto");

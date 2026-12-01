@@ -203,17 +203,34 @@ def preview(cache, token, request=get_json, include_history=False):
                 version = historic["version"]
                 if version == release["version"] or historic["date"] >= release["date"]:
                     continue
+                stage = "version-list"
+                diagnostic = {}
                 try:
                     versions = request("api.appstoreconnect.apple.com", f"/v1/apps/{app_id}/appStoreVersions",
                         {"filter[platform]":"IOS","filter[versionString]":version,"limit":200},token)
-                    vid = published_version(get_complete(versions),version,historical=True)
+                    version_rows = get_complete(versions)
+                    matching = [r for r in version_rows if r.get("type") == "appStoreVersions"
+                        and r.get("attributes",{}).get("platform") == "IOS"
+                        and r.get("attributes",{}).get("versionString") == version]
+                    # Report only counts and recognized state names, never metadata or IDs.
+                    known_states = {"REPLACED_WITH_NEW_VERSION","READY_FOR_DISTRIBUTION","READY_FOR_SALE",
+                        "PREPARE_FOR_SUBMISSION","IN_REVIEW","WAITING_FOR_REVIEW","NOT_APPLICABLE",
+                        "REMOVED_FROM_SALE","DEVELOPER_REMOVED_FROM_SALE","ACCEPTED"}
+                    def safe_state(value):
+                        return value if isinstance(value,str) and value in known_states else ("absent" if value is None else "other")
+                    diagnostic = {"matchingRows":len(matching),
+                        "states":[{k:safe_state(r["attributes"].get(k)) for k in ("appVersionState","appStoreState")} for r in matching]}
+                    stage = "published-version-check"
+                    vid = published_version(version_rows,version,historical=True)
+                    stage = "localization-list"
                     rows = request("api.appstoreconnect.apple.com",f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",{"limit":200},token)
+                    stage = "localization-validation"
                     records = select_localizations(get_complete(rows),historic)
                     for lang, record in records.items():
                         verified.setdefault(lang,{})[version] = record
                     restored[version] = {"verified":sorted(records)}
                 except Exception as exc:
-                    restored[version] = {"held":type(exc).__name__}
+                    restored[version] = {"held":type(exc).__name__,"stage":stage,**diagnostic}
             counts[slug]["history"] = restored
     return out, counts
 
