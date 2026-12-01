@@ -1,15 +1,16 @@
-const {chromium}=require("playwright");
+const {chromium,webkit}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 const root="http://127.0.0.1:8765";
-const screenshots="portal-preview";
+const engine=process.env.PORTAL_BROWSER==="webkit"?"webkit":"chromium";
+const screenshots="portal-preview/"+engine;
 const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/","/apps/penazenka-kariet/","/news.html","/support.html","/privacy.html","/404.html","/invite.html","/card/"];
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await (engine==="webkit"?webkit:chromium).launch({headless:true});
  fs.mkdirSync(screenshots,{recursive:true});
  try{
- for(const width of [320,390,768,1440]){
+ for(const width of [320,390,430,768,1024,1280,1440,1920,2560,3840]){
    for(const scheme of ["light","dark"]){
      const ctx=await browser.newContext({viewport:{width,height:844},colorScheme:scheme});
      await ctx.route("**/*",route=>route.request().url().startsWith(root)?route.continue():route.abort());
@@ -23,6 +24,25 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
          await page.screenshot({path:path.join(screenshots,(route.replaceAll("/","-").replaceAll(".","-")||"home")+"-"+scheme+".png")});
        }
        if(route==="/")assert.equal(await page.locator("[data-gallery]").count(),0);
+       if(await page.locator("body.portal-page").count()){
+         await page.locator("#site-appearance").waitFor({state:"attached"});
+         if(route==="/privacy.html")await page.locator(".privacy-controls").waitFor({state:"visible"});
+         const geometry=await page.evaluate(()=>{
+           const rect=n=>{const r=n.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,height:r.height};};
+           const nav=rect(document.querySelector(".nav"));
+           const items=[...document.querySelectorAll("main > .section,main > .support-shortcuts,.footer,.privacy-controls")].filter(n=>n.getClientRects().length).map(n=>({name:n.className,...rect(n)}));
+           const controls=[...document.querySelectorAll(".form-row select,.portal-control select,.appearance-select,.language-select")].filter(n=>n.getClientRects().length&&n.getBoundingClientRect().height>0).map(n=>({id:n.id,height:rect(n).height}));
+           for(const [selector,parent] of [[".faq-section details",".faq-section"],[".privacy-card",".privacy-section"]]){
+             const wrapper=document.querySelector(parent);
+             if(wrapper)for(const n of wrapper.querySelectorAll(selector)){const r=rect(n),p=rect(wrapper);if(Math.abs(r.left-p.left)>2||Math.abs(r.right-p.right)>2)throw Error("Misaligned nested card "+selector);}
+           }
+           return {nav,items,controls};
+         });
+         for(const item of geometry.items){
+           assert(Math.abs(item.left-geometry.nav.left)<=2 && Math.abs(item.right-geometry.nav.right)<=2,"Misaligned "+route+" "+width+" "+JSON.stringify(item));
+         }
+         for(const control of geometry.controls)assert(control.height>=47,"Short select "+route+" "+width+" "+JSON.stringify(control));
+       }
        if(route.startsWith("/apps/")){
          await page.locator(".app-gallery").waitFor({state:"visible"});
          const image=page.locator(".app-gallery img").first();
@@ -50,6 +70,15 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.goto(root+"/support.html?app=lexdrive&type=suggestion#support");
  assert.equal(await page.locator("#app").inputValue(),"Lex Drive");
  assert.equal(await page.locator("#message-type").inputValue(),"Návrh na zlepšenie");
+ await page.setViewportSize({width:1440,height:844});
+ const email=page.locator("#email"),version=page.locator("#app-version");
+ assert(Math.abs((await email.boundingBox()).width-(await version.boundingBox()).width)<=2,"Email must span hidden device column");
+ await page.locator("#message-type").selectOption("Technický problém");
+ assert(await page.locator("#device").isVisible());
+ assert((await email.boundingBox()).width<(await version.boundingBox()).width);
+ await page.setViewportSize({width:390,height:844});
+ assert(Math.abs((await email.boundingBox()).width-(await version.boundingBox()).width)<=2);
+ await page.locator("#message-type").selectOption("Návrh na zlepšenie");
  await page.locator("#message").fill("Test support message");
  assert.equal(await page.locator("#message-count").textContent(),"20 / 2000");
  assert.equal(await page.locator("#app-version").count(),1);
@@ -67,6 +96,33 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.locator("#site-appearance").selectOption("auto");
  assert.equal(await page.locator("html").getAttribute("data-theme"),null);
  assert.equal(await page.locator("#mobile-navigation a[aria-current=page]").count(),1);
+ // Verify the same language and geometry contract on all main page types.
+ for(const l of ["sk","cs","en","de","pl","hu"]){
+   for(const width of [390,1024,1440]){
+     await page.setViewportSize({width,height:844});
+     for(const route of ["/","/news.html","/support.html","/privacy.html"]){
+       await page.goto(root+route+"?lang="+l);
+       await page.waitForFunction(l=>document.documentElement.lang===l&&document.querySelector("#site-appearance"),l);
+       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Locale overflow "+l+" "+route+" "+width);
+     }
+   }
+ }
+ await page.setViewportSize({width:390,height:844});
+ // Isolated redirect fallback: test its local markup without navigating to GitHub.
+ const redirect=await page.request.get(root+"/standard/");
+ const redirectHTML=await redirect.text();
+ assert(redirectHTML.includes("releases/latest"));
+ await ctx.route("**/standard/",r=>r.fulfill({contentType:"text/html",body:redirectHTML.replace(/<meta http-equiv="refresh"[^>]*>/i,"")}));
+ await page.evaluate(()=>localStorage.setItem("ibajuraj-appearance","dark"));
+ for(const route of ["/invite.html","/card/","/standard/"]){
+   await page.goto(root+route);
+   assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+   const card=page.locator(".invite-card,.aux-card");
+   assert((await card.boundingBox()).width<=362);
+ }
+ await page.evaluate(()=>localStorage.removeItem("ibajuraj-appearance"));
+ await ctx.unroute("**/standard/");
  // Actual catalog: all available exact locales, or explicitly marked Slovak.
  const catalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
  for(const [slug,app] of Object.entries(catalog.apps)){

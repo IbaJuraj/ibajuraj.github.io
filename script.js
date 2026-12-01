@@ -2,7 +2,7 @@
   const loadI18n = () => {
     if (document.querySelector('script[data-ibajuraj-i18n]')) return;
     const script = document.createElement("script");
-    script.src = "/i18n.js?v=20261022-mobile-correction";
+    script.src = "/i18n.js?v=portal3";
     script.defer = true;
     script.dataset.ibajurajI18n = "true";
     document.head.appendChild(script);
