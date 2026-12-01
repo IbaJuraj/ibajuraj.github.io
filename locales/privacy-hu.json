@@ -4,7 +4,7 @@
     "title": "Adatvédelmi irányelvek",
     "intro": "Az adatok kezelése az adott alkalmazástól és a bekapcsolt funkcióktól függ. Sok adat kizárólag a felhasználó eszközén marad, vagy bekapcsolt szinkronizálás esetén Apple-szolgáltatásokon keresztül kerül tárolásra. Az IbaJuraj Apps nem használ alkalmazásokon és webhelyeken átívelő reklámcélú felhasználókövetést.",
     "gridLabel": "Adatvédelem alkalmazásonként",
-    "updated": "Utolsó frissítés: 2026. december 1."
+    "updated": "Utolsó frissítés: 2026. december 2."
   },
   "cards": {
     "strazca-terminov": {
@@ -59,7 +59,7 @@
     "kontakt-podpora": {
       "title": "Kapcsolat és támogatás",
       "paragraphs": [
-        "A kapcsolatfelvételi űrlap elküldésekor az e-mail-címet, a kiválasztott alkalmazást, a kérés típusát, az üzenet tartalmát és a felhasználó által önként megadott egyéb adatokat a válaszadás és a kérés rendezése céljából kezeljük. Az eszközre és az iOS-verzióra vonatkozó információk megadása önkéntes.",
+        "A kapcsolatfelvételi űrlap elküldésekor az e-mail-címet, a kiválasztott alkalmazást, a kérés típusát, az üzenet tartalmát és a felhasználó által önként megadott egyéb adatokat a válaszadás és a kérés rendezése céljából kezeljük. Az eszközre és az iOS-verzióra vonatkozó információk megadása önkéntes. Az e-mail-cím megadása nem kötelező; adja meg, ha választ vagy visszajelzést vár. Enélkül nem tudunk válaszolni.",
         "Az adatkezelés jogalapja az IbaJuraj Apps GDPR 6. cikk (1) bekezdés f) pontja szerinti jogos érdeke a felhasználói kérések kezelése, támogatás nyújtása, a bejelentett problémák megoldása és a szolgáltatások megbízhatóságának biztosítása érdekében. A jogos érdeken alapuló adatkezelés ellen tiltakozhat.",
         "Az űrlapot technikailag a Formspree dolgozza fel. Saját szabályzata szerint a szolgáltatás használatakor automatikusan kezelhet technikai adatokat is, például IP-címet, böngészőtípust, hozzáférési időt vagy a hivatkozó oldal címét. A Formspree az Egyesült Államokban is végezhet adatkezelést, ezért használata nemzetközi adattovábbítással járhat; az adatkezelés és a továbbított adatok védelmének részleteit a Formspree saját szabályzata ismerteti. Az üzeneteket csak addig őrizzük meg, ameddig az a kérés kezeléséhez és a kapcsolódó kommunikációhoz szükséges.",
         "Az alkalmazásból közvetlenül küldött hibabejelentések nem a webhely Formspree kapcsolatfelvételi űrlapját használják. A Cloudflare feldolgozza a hálózati kéréseket, és visszaélés-megelőzés céljából átmenetileg értékelheti az IP-címet és a kapcsolódó technikai adatokat; a bejelentő rendszer ezeket szándékosan nem tárolja a saját bejelentési adatbázisában. A Telegram a továbbított üzenetek tartalmát saját szabályzata szerint kezeli. E szolgáltatások használata az EGT-n kívüli adatkezeléssel vagy adattovábbítással járhat, a szolgáltatók szabályzatai szerint.",

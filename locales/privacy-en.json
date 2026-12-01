@@ -4,7 +4,7 @@
     "title": "Privacy Policy",
     "intro": "How data is handled depends on the specific app and enabled features. Much of the data stays only on the user’s device or, when synchronization is enabled, is stored through Apple services. IbaJuraj Apps does not use advertising tracking of users across apps and websites.",
     "gridLabel": "Privacy by app",
-    "updated": "Last updated: 1 December 2026"
+    "updated": "Last updated: 2 December 2026"
   },
   "cards": {
     "strazca-terminov": {
@@ -59,7 +59,7 @@
     "kontakt-podpora": {
       "title": "Contact and support",
       "paragraphs": [
-        "When you submit the contact form, we process the email address, selected app, request type, message content, and any other data the user voluntarily enters in the form in order to respond to and resolve the request. Device information and the iOS version are optional.",
+        "When you submit the contact form, we process the email address, selected app, request type, message content, and any other data the user voluntarily enters in the form in order to respond to and resolve the request. Device information and the iOS version are optional. The email address is optional; provide it if you expect a reply or response. Without it, we cannot reply to you.",
         "The legal basis for this processing is the legitimate interest of IbaJuraj Apps under Article 6(1)(f) GDPR in handling user requests, providing support, resolving reported issues, and ensuring service reliability. You may object to processing based on legitimate interests.",
         "The form is technically processed by Formspree. Under its policies, when the service is used it may also automatically process technical data such as the IP address, browser type, access time, or referring page. Formspree provides processing that may also take place in the United States, and its use may involve international data transfers; details about processing and safeguards for transferred data are described in Formspree’s policies. We retain messages only for as long as necessary to handle the request and related communication.",
         "Direct in-app reports do not use the Formspree website contact form. Cloudflare processes network requests and may temporarily evaluate IP addresses and related technical data to prevent abuse; the reporting system does not intentionally store that information in its own reporting database. Telegram processes delivered message content under its own terms. Use of these services may involve processing or transfers outside the EEA, subject to the providers' respective policies.",

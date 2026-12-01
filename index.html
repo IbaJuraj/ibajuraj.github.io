@@ -20,7 +20,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css?v=portal4">
-  <script src="/i18n.js?v=portal4" defer data-ibajuraj-i18n></script><script src="/script.js?v=portal6" defer></script><script src="/portal.js?v=portal6" defer></script>
+  <script src="/i18n.js?v=portal4" defer data-ibajuraj-i18n></script><script src="/script.js?v=portal7" defer></script><script src="/portal.js?v=portal6" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,7 +102,7 @@
   <main id="main-content">
     <section class="section hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">IbaJuraj Apps · iPhone</p>
+        <p class="eyebrow">IbaJuraj Apps</p>
         <h1 id="hero-title">Menej starostí. Viac prehľadu.</h1>
         <p class="hero-text">Štyri jednoduché aplikácie na každý deň.</p>
         <div class="hero-actions">
@@ -173,8 +173,9 @@
 
           <div class="form-two-columns">
             <div class="form-row">
-              <label for="email">Váš e-mail</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="meno@example.com" required>
+              <label for="email">Váš e-mail <span>(nepovinné)</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="meno@example.com" aria-describedby="email-hint">
+              <p class="noscript-note" id="email-hint">E-mail uveďte, ak očakávate odpoveď alebo vyjadrenie. Bez e-mailu vám nemôžeme odpovedať.</p>
             </div>
             <div class="form-row" id="device-row" hidden>
               <label for="device">Zariadenie a verzia iOS <span>(nepovinné)</span></label>

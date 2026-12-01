@@ -121,6 +121,12 @@
     };
 
     if (form) {
+      // Omit empty optional reply address, including native form submissions.
+      form.addEventListener("formdata", event => {
+        const address=String(event.formData.get("email")||"").trim();
+        if(address)event.formData.set("email",address);
+        else event.formData.delete("email");
+      });
       const parameters = new URLSearchParams(window.location.search);
       const appWasSet = selectKnownValue(appSelect, parameters.get("app"), appAliases);
       const typeWasSet = selectKnownValue(messageTypeSelect, parameters.get("type"), typeAliases);

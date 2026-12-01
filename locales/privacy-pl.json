@@ -4,7 +4,7 @@
     "title": "Polityka prywatności",
     "intro": "Sposób przetwarzania danych zależy od konkretnej aplikacji i włączonych funkcji. Wiele danych pozostaje wyłącznie na urządzeniu użytkownika lub, po włączeniu synchronizacji, jest przechowywanych za pośrednictwem usług Apple. IbaJuraj Apps nie stosuje reklamowego śledzenia użytkowników pomiędzy aplikacjami i stronami internetowymi.",
     "gridLabel": "Prywatność według aplikacji",
-    "updated": "Ostatnia aktualizacja: 1 grudnia 2026"
+    "updated": "Ostatnia aktualizacja: 2 grudnia 2026"
   },
   "cards": {
     "strazca-terminov": {
@@ -59,7 +59,7 @@
     "kontakt-podpora": {
       "title": "Kontakt i pomoc",
       "paragraphs": [
-        "Po wysłaniu formularza kontaktowego przetwarzamy adres e-mail, wybraną aplikację, typ zgłoszenia, treść wiadomości oraz inne dane dobrowolnie podane przez użytkownika w formularzu w celu udzielenia odpowiedzi i rozwiązania zgłoszenia. Informacje o urządzeniu i wersji iOS są opcjonalne.",
+        "Po wysłaniu formularza kontaktowego przetwarzamy adres e-mail, wybraną aplikację, typ zgłoszenia, treść wiadomości oraz inne dane dobrowolnie podane przez użytkownika w formularzu w celu udzielenia odpowiedzi i rozwiązania zgłoszenia. Informacje o urządzeniu i wersji iOS są opcjonalne. Adres e-mail jest opcjonalny; podaj go, jeśli oczekujesz odpowiedzi lub stanowiska. Bez niego nie możemy Ci odpowiedzieć.",
         "Podstawą prawną tego przetwarzania jest prawnie uzasadniony interes IbaJuraj Apps zgodnie z art. 6 ust. 1 lit. f RODO polegający na obsłudze zgłoszeń użytkowników, zapewnianiu pomocy, rozwiązywaniu zgłoszonych problemów i zapewnianiu niezawodności usług. Możesz wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie.",
         "Formularz jest technicznie obsługiwany przez Formspree. Zgodnie z jego politykami podczas korzystania z usługi mogą być automatycznie przetwarzane także dane techniczne, takie jak adres IP, typ przeglądarki, czas dostępu lub strona odsyłająca. Formspree może przetwarzać dane również w Stanach Zjednoczonych, a korzystanie z usługi może wiązać się z międzynarodowym przekazywaniem danych; szczegóły dotyczące przetwarzania i zabezpieczeń przekazywanych danych opisuje Formspree w swoich politykach. Wiadomości przechowujemy tylko tak długo, jak jest to potrzebne do obsługi zgłoszenia i dalszej komunikacji.",
         "Zgłoszenia wysyłane bezpośrednio z aplikacji nie korzystają z formularza kontaktowego Formspree na stronie internetowej. Cloudflare przetwarza żądania sieciowe i może tymczasowo analizować adresy IP oraz powiązane dane techniczne w celu przeciwdziałania nadużyciom; system zgłoszeń celowo nie zapisuje tych informacji we własnej bazie. Telegram przetwarza treść dostarczonych wiadomości zgodnie ze swoimi zasadami. Korzystanie z tych usług może wiązać się z przetwarzaniem lub przekazywaniem danych poza EOG zgodnie z politykami dostawców.",

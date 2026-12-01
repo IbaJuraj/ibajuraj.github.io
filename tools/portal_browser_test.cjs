@@ -89,6 +89,23 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.locator("#message").fill("Test support message");
  assert.equal(await page.locator("#message-count").textContent(),"20 / 2000");
  assert.equal(await page.locator("#app-version").count(),1);
+ // No actual submission: validate both forms and their payloads locally.
+ for(const route of ["/?lang=sk#support","/support.html?lang=sk#support"]){
+   await page.goto(root+route);
+   const form=page.locator("#contact-form");
+   assert.equal(await page.locator("#email").getAttribute("required"),null);
+   assert((await page.locator("#email-hint").textContent()).includes("očakávate odpoveď"));
+   await page.locator("#app").selectOption("Lex Drive");
+   await page.locator("#message-type").selectOption("Návrh na zlepšenie");
+   await page.locator("#message").fill("Test support message");
+   await page.locator("#email").fill("");
+   assert(await form.evaluate(f=>f.querySelector("#email").checkValidity()&&!new FormData(f).has("email")));
+   await page.locator("#email").fill("invalid");
+   assert.equal(await form.evaluate(f=>f.querySelector("#email").checkValidity()),false);
+   await page.locator("#email").fill("test@example.invalid");
+   assert(await form.evaluate(f=>f.querySelector("#email").checkValidity()&&new FormData(f).get("email")==="test@example.invalid"));
+ }
+ await page.goto(root+"/support.html?lang=sk");
  await page.waitForFunction(()=>document.querySelector("#site-appearance"));
  await page.locator("#site-appearance").selectOption("dark");
  assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");

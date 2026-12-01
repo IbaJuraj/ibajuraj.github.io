@@ -4,7 +4,7 @@
     "title": "Datenschutzerklärung",
     "intro": "Wie Daten verarbeitet werden, hängt von der jeweiligen App und den aktivierten Funktionen ab. Viele Daten verbleiben ausschließlich auf dem Gerät des Nutzers oder werden bei aktivierter Synchronisierung über Apple-Dienste gespeichert. IbaJuraj Apps verwendet kein Werbetracking von Nutzern über Apps und Websites hinweg.",
     "gridLabel": "Datenschutz nach App",
-    "updated": "Letzte Aktualisierung: 1. Dezember 2026"
+    "updated": "Letzte Aktualisierung: 2. Dezember 2026"
   },
   "cards": {
     "strazca-terminov": {
@@ -59,7 +59,7 @@
     "kontakt-podpora": {
       "title": "Kontakt und Support",
       "paragraphs": [
-        "Beim Absenden des Kontaktformulars verarbeiten wir die E-Mail-Adresse, die ausgewählte App, die Art der Anfrage, den Inhalt der Nachricht sowie weitere Angaben, die der Nutzer freiwillig in das Formular eingibt, um die Anfrage zu beantworten und zu bearbeiten. Angaben zum Gerät und zur iOS-Version sind freiwillig.",
+        "Beim Absenden des Kontaktformulars verarbeiten wir die E-Mail-Adresse, die ausgewählte App, die Art der Anfrage, den Inhalt der Nachricht sowie weitere Angaben, die der Nutzer freiwillig in das Formular eingibt, um die Anfrage zu beantworten und zu bearbeiten. Angaben zum Gerät und zur iOS-Version sind freiwillig. Die E-Mail-Adresse ist optional; geben Sie sie an, wenn Sie eine Antwort oder Stellungnahme erwarten. Ohne sie können wir Ihnen nicht antworten.",
         "Rechtsgrundlage dieser Verarbeitung ist das berechtigte Interesse von IbaJuraj Apps gemäß Art. 6 Abs. 1 lit. f DSGVO an der Bearbeitung von Nutzeranfragen, der Bereitstellung von Support, der Behebung gemeldeter Probleme und der Gewährleistung der Zuverlässigkeit der Dienste. Sie können der Verarbeitung auf Grundlage berechtigter Interessen widersprechen.",
         "Das Formular wird technisch von Formspree verarbeitet. Nach dessen Richtlinien kann der Dienst bei der Nutzung auch automatisch technische Daten wie IP-Adresse, Browsertyp, Zugriffszeit oder verweisende Seite verarbeiten. Formspree verarbeitet Daten unter Umständen auch in den Vereinigten Staaten; die Nutzung kann daher internationale Datenübermittlungen umfassen. Einzelheiten zur Verarbeitung und zu Schutzmaßnahmen für übermittelte Daten beschreibt Formspree in seinen Richtlinien. Wir speichern Nachrichten nur so lange, wie dies zur Bearbeitung der Anfrage und der anschließenden Kommunikation erforderlich ist.",
         "Direkte Meldungen aus der App verwenden nicht das Formspree-Kontaktformular der Website. Cloudflare verarbeitet Netzwerkanfragen und kann zur Missbrauchsabwehr IP-Adressen und zugehörige technische Daten vorübergehend auswerten; das Meldesystem speichert diese Angaben nicht absichtlich in seiner eigenen Meldedatenbank. Telegram verarbeitet den übermittelten Nachrichteninhalt nach seinen eigenen Regeln. Bei diesen Diensten kann eine Verarbeitung oder Übermittlung außerhalb des EWR stattfinden, entsprechend den jeweiligen Richtlinien der Anbieter.",

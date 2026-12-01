@@ -4,7 +4,7 @@
     "title": "Zásady ochrany soukromí",
     "intro": "Způsob práce s údaji závisí na konkrétní aplikaci a zapnutých funkcích. Mnoho údajů zůstává pouze v zařízení uživatele nebo se při zapnuté synchronizaci ukládá prostřednictvím služeb Apple. IbaJuraj Apps nepoužívá reklamní sledování uživatelů napříč aplikacemi a weby.",
     "gridLabel": "Soukromí podle aplikace",
-    "updated": "Poslední aktualizace: 1. prosince 2026"
+    "updated": "Poslední aktualizace: 2. prosince 2026"
   },
   "cards": {
     "strazca-terminov": {
@@ -59,7 +59,7 @@
     "kontakt-podpora": {
       "title": "Kontakt a podpora",
       "paragraphs": [
-        "Při odeslání kontaktního formuláře zpracujeme e-mailovou adresu, zvolenou aplikaci, typ požadavku, obsah zprávy a další údaje, které uživatel do formuláře dobrovolně uvede, za účelem odpovědi a vyřešení požadavku. Informaci o zařízení a verzi iOS zadáváte dobrovolně.",
+        "Při odeslání kontaktního formuláře zpracujeme e-mailovou adresu, zvolenou aplikaci, typ požadavku, obsah zprávy a další údaje, které uživatel do formuláře dobrovolně uvede, za účelem odpovědi a vyřešení požadavku. Informaci o zařízení a verzi iOS zadáváte dobrovolně. E-mailová adresa je nepovinná; uveďte ji, pokud očekáváte odpověď nebo vyjádření. Bez ní vám nemůžeme odpovědět.",
         "Právním základem tohoto zpracování je oprávněný zájem IbaJuraj Apps podle čl. 6 odst. 1 písm. f) GDPR na vyřizování požadavků uživatelů, poskytování podpory, řešení hlášených problémů a zajišťování spolehlivosti služeb. Proti zpracování založenému na oprávněném zájmu můžete vznést námitku.",
         "Formulář technicky zpracovává služba Formspree. Podle jejích zásad může při použití služby automaticky zpracovat také technické údaje, například IP adresu, typ prohlížeče, čas přístupu nebo adresu odkazující stránky. Formspree je služba se zpracováním také ve Spojených státech a její použití může zahrnovat mezinárodní přenos údajů; podrobnosti o zpracování a ochraně přenášených údajů uvádí Formspree ve svých zásadách. Zprávy uchováváme pouze tak dlouho, jak je potřebné k vyřízení požadavku a navazující komunikaci.",
         "Přímé hlášení chyby z aplikace nepoužívá webový formulář Formspree. Cloudflare technicky zpracovává síťové požadavky a pro ochranu před zneužitím může dočasně vyhodnocovat IP adresu a související technické údaje; systém je záměrně neukládá do vlastní databáze hlášení. Telegram zpracovává obsah doručené zprávy podle svých pravidel. Při využití těchto služeb může docházet ke zpracování nebo přenosům dat mimo EHP podle zásad jednotlivých poskytovatelů.",
