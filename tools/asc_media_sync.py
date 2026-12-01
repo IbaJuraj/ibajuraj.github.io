@@ -24,7 +24,7 @@ ASC = "api.appstoreconnect.apple.com"
 PLACEMENTS = {"filter[placementType]":"APP_SCREENSHOT","sort":"placementGroupPosition",
               "include":"image","fields[appAssetLibraryImages]":"state,imageAsset","limit":200}
 GROUPS = ("IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE","IPHONE_DYNAMIC_ISLAND_PROFILE",
-          "IPHONE_NOTCH_LARGE_PROFILE","IPHONE_NOTCH_PROFILE")
+          "IPHONE_FACE_ID_LARGE_PROFILE","IPHONE_NOTCH_LARGE_PROFILE","IPHONE_FACE_ID_PROFILE","IPHONE_NOTCH_PROFILE")
 LEGACY = ("APP_IPHONE_69","APP_IPHONE_67","APP_IPHONE_65","APP_IPHONE_61",
           "APP_IPHONE_58","APP_IPHONE_55","APP_IPHONE_47","APP_IPHONE_40")
 
@@ -103,6 +103,12 @@ def screenshot_url(asset):
         raise ValueError("Unknown image template")
     return image_url(template.replace("{w}",str(width)).replace("{h}",str(height)).replace("{f}","png"))
 
+class MediaHold(ValueError):
+    def __init__(self, stage, state):
+        super().__init__(stage)
+        self.stage=stage
+        self.state=state if isinstance(state,str) and re.fullmatch(r"[A-Z0-9_]{1,60}",state) else "UNKNOWN"
+
 def modern_assets(doc):
     rows=get_complete(doc)
     included={}
@@ -126,11 +132,13 @@ def modern_assets(doc):
         if group not in grouped:continue
         result=[]
         for row in grouped[group]:
-            if row["attributes"].get("state")!="PARENT_APPROVED":raise ValueError("Placement not approved")
+            # ACTIVE observed on exact current published iOS localizations (2026-12-01).
+            # Keep approval and active placement checks separate from image approval.
+            if row["attributes"].get("state") not in ("PARENT_APPROVED","ACTIVE"):raise ValueError("Placement not approved")
             linked=row.get("relationships",{}).get("image",{}).get("data",{})
             rid=resource_id(linked,"appAssetLibraryImages")
             a=included.get(rid,{})
-            if a.get("state")!="APPROVED":raise ValueError("Asset not approved")
+            if a.get("state")!="APPROVED":raise MediaHold("asset-state",a.get("state"))
             result.append(screenshot_url(a.get("imageAsset") or {}))
         if not 1<=len(result)<=10:raise ValueError("Invalid placement count")
         return group,result[:8]
@@ -254,6 +262,7 @@ def collect(cache, signer, request=get_json, fetch=download):
             except Exception as exc:
                 result={"status":"held","reason":type(exc).__name__}
                 if isinstance(exc,HTTPError):result["http"]=exc.code
+                if isinstance(exc,MediaHold):result.update(stage=exc.stage,state=exc.state)
                 status["locales"][lang]=result
     return out,blobs,report
 

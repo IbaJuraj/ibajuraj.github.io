@@ -214,6 +214,13 @@ class Tests(unittest.TestCase):
             return {"data":[{"type":"appAssetLibraryPlacements","id":f"p{i}","attributes":{"placementType":"APP_SCREENSHOT","mediaType":"IMAGE","placementGroup":"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE","state":"PARENT_APPROVED"},"relationships":{"image":{"data":{"type":"appAssetLibraryImages","id":f"im{i}"}}}} for i in (1,2)],
                     "included":[{"type":"appAssetLibraryImages","id":f"im{i}","attributes":{"state":"APPROVED","imageAsset":asset(f"s{i}")}} for i in (1,2)]}
         self.assertEqual(len(modern_assets(placements())[1]),2)
+        observed=placements()
+        for row in observed["data"]:
+            row["attributes"].update(placementGroup="IPHONE_FACE_ID_LARGE_PROFILE",state="ACTIVE")
+        self.assertEqual(modern_assets(observed)[0],"IPHONE_FACE_ID_LARGE_PROFILE")
+        self.assertEqual(len(modern_assets(observed)[1]),2)
+        observed["included"][0]["attributes"]["state"]="PREPARE_FOR_SUBMISSION"
+        with self.assertRaises(ValueError):modern_assets(observed)
         bad=placements();bad["data"][0]["attributes"]["state"]="PARENT_PREPARE_FOR_SUBMISSION"
         with self.assertRaises(ValueError):modern_assets(bad)
         bad=placements();bad["links"]={"next":"https://example.invalid"}
