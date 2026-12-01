@@ -12,6 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/test_portal.py
+      - name: Test lossless media conversion
+        run: |
+          python3 -m venv "$RUNNER_TEMP/media-test"
+          "$RUNNER_TEMP/media-test/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-media.txt
+          "$RUNNER_TEMP/media-test/bin/python" tools/test_media_optimizer.py
       - run: node --check portal.js && node --check i18n.js && node --check appearance.js
   browser:
     runs-on: ubuntu-24.04

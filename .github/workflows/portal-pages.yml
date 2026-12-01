@@ -35,6 +35,12 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_PUBLICATION_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_PUBLICATION_ISSUER_ID }}
         run: python3 tools/asc_catalog_sync.py
+      - name: Optimize staged media without ASC credentials
+        if: vars.ENABLE_ASC_METADATA_SYNC == 'true' && vars.ENABLE_ASC_MEDIA_SYNC == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/asc-media-venv"
+          "$RUNNER_TEMP/asc-media-venv/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-media.txt
+          "$RUNNER_TEMP/asc-media-venv/bin/python" tools/asc_media_optimize.py
       - name: Check portal
         run: |
           python3 tools/test_portal.py

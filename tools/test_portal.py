@@ -299,6 +299,9 @@ class Tests(unittest.TestCase):
             for image in records:
                 ext=Path(image["path"]).suffix[1:]
                 self.assertEqual(image["path"],media_path(slug,image["sha256"],ext))
+                if ext=="webp":
+                    self.assertEqual(image["encoding"],"webp-lossless-v1")
+                    self.assertRegex(image["sourceSha256"],r"^[a-f0-9]{64}$")
                 data=(ROOT/image["path"]).read_bytes()
                 self.assertEqual(hashlib.sha256(data).hexdigest(),image["sha256"])
                 self.assertEqual(image_info(data),(ext,image["width"],image["height"]))

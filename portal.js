@@ -6,6 +6,7 @@
   const lang = () => window.IbaJurajI18n?.language || "sk";
   let catalog = null;
   let generation = 0;
+  const fallbackGalleries=new WeakMap();
   const el = (tag, text, cls) => {const n=document.createElement(tag); if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
   const record = slug => {
     const entry=catalog?.apps?.[slug];
@@ -41,7 +42,8 @@
   };
   const labelsForMedia=()=>mediaLabels[lang()]||mediaLabels.sk;
   const validMedia=(slug,item)=>item && typeof item.sha256==="string" && /^[a-f0-9]{64}$/.test(item.sha256) &&
-    typeof item.path==="string" && ["png","jpg"].some(ext=>item.path==="assets/appstore/verified-media/"+slug+"/"+item.sha256+"."+ext) &&
+    typeof item.path==="string" && ["png","jpg","webp"].some(ext=>item.path==="assets/appstore/verified-media/"+slug+"/"+item.sha256+"."+ext) &&
+    (!item.path.endsWith(".webp") || (item.encoding==="webp-lossless-v1" && typeof item.sourceSha256==="string" && /^[a-f0-9]{64}$/.test(item.sourceSha256))) &&
     Number.isInteger(item.width)&&Number.isInteger(item.height)&&item.width>=64&&item.height>=64&&item.width<=4096&&item.height<=4096&&item.width*item.height<=12000000;
   const currentMedia=(value,release,source)=>value?.source===source&&value.version===release.version&&value.date===release.date;
   function updateIcon(root,slug,r,renderGeneration){
@@ -85,7 +87,17 @@
             ["asset-library","screenshot-sets"].includes(v.method)&&Array.isArray(v.images)&&v.images.length>=1&&v.images.length<=8&&
             v.images.every(item=>validMedia(slug,item)&&item.width>=200&&item.height>item.width);
         });
-        if(chosen){
+        const mediaKey=chosen?JSON.stringify([chosen,data.version,data.date,galleries[chosen].images.map(i=>i.sha256)]):"";
+        if(gallery.dataset.storeGallery==="true"&&gallery.dataset.mediaKey!==mediaKey){
+          const fallback=(fallbackGalleries.get(gallery)||[]).filter(a=>!a.firstChild?.complete||a.firstChild.naturalWidth>0);
+          delete gallery.dataset.storeGallery;delete gallery.dataset.mediaLanguage;delete gallery.dataset.mediaKey;
+          gallery.replaceChildren(...fallback);gallery.hidden=!fallback.length;
+          if(note)note.textContent=labels[2];
+          if(!fallback.length)document.dispatchEvent(new Event("ibajuraj:gallery-fallback"));
+        }
+        if(chosen&&gallery.dataset.storeGallery==="true"&&gallery.dataset.mediaKey===mediaKey){
+          if(note)note.textContent=labels[chosen===lang()?0:1];
+        }else if(chosen){
           const links=galleries[chosen].images.map(item=>new Promise(resolve=>{
             const a=el("a");a.href="/"+item.path;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",tr("Ukážky aplikácie"));
             const img=el("img");img.alt="";img.decoding="async";img.width=item.width;img.height=item.height;a.append(img);
@@ -94,7 +106,8 @@
           }));
           Promise.all(links).then(nodes=>{
             if(renderGeneration!==generation||nodes.some(n=>!n))return;
-            gallery.dataset.storeGallery="true";gallery.dataset.mediaLanguage=chosen;
+            if(gallery.dataset.storeGallery!=="true")fallbackGalleries.set(gallery,[...gallery.children]);
+            gallery.dataset.storeGallery="true";gallery.dataset.mediaLanguage=chosen;gallery.dataset.mediaKey=mediaKey;
             gallery.replaceChildren(...nodes);gallery.hidden=false;
             if(note)note.textContent=labels[chosen===lang()?0:1];
           });

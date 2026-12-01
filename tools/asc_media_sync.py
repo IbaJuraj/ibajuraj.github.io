@@ -54,6 +54,35 @@ def download(url):
         raise ValueError("Media too large")
     return data
 
+def webp_lossless_dimensions(data):
+    """Bounded RIFF/VP8L container checks; complete decode checked at conversion/browser."""
+    if len(data)<26 or data[:4]!=b"RIFF" or data[8:12]!=b"WEBP" or struct.unpack_from("<I",data,4)[0]!=len(data)-8:
+        raise ValueError("Invalid WebP container")
+    pos=12; dims=None; canvas=None; flags=0; seen=set()
+    while pos+8<=len(data):
+        kind=data[pos:pos+4]; n=struct.unpack_from("<I",data,pos+4)[0]
+        start=pos+8; end=start+n; padded=end+(n&1)
+        if padded>len(data) or kind in seen or (n&1 and data[end]!=0) or dims is not None:
+            raise ValueError("Invalid WebP chunk")
+        if kind==b"VP8X":
+            if pos!=12 or n!=10:raise ValueError("Invalid WebP extended header")
+            flags=data[start]
+            if flags&~0x30 or data[start+1:start+4]!=b"\0\0\0":raise ValueError("Unsupported WebP feature")
+            canvas=(1+int.from_bytes(data[start+4:start+7],"little"),1+int.from_bytes(data[start+7:start+10],"little"))
+        elif kind==b"ICCP":
+            if canvas is None or not flags&0x20 or n==0:raise ValueError("Unexpected WebP profile")
+        elif kind==b"VP8L":
+            if n<=5 or data[start]!=0x2f:raise ValueError("Invalid lossless WebP")
+            bits=struct.unpack_from("<I",data,start+1)[0]
+            if bits>>29:raise ValueError("Unsupported lossless WebP version")
+            dims=(1+(bits&0x3fff),1+((bits>>14)&0x3fff))
+        else:
+            raise ValueError("Not a supported lossless WebP")
+        seen.add(kind); pos=padded
+    if pos!=len(data) or dims is None or (canvas is not None and canvas!=dims) or bool(flags&0x20)!=(b"ICCP" in seen):
+        raise ValueError("Incomplete lossless WebP")
+    return dims
+
 def image_info(data):
     # Bounded container validation; browser decode is a further acceptance gate.
     if not isinstance(data,bytes) or not 32<=len(data)<=MAX_BYTES:
@@ -89,6 +118,8 @@ def image_info(data):
             pos+=size
         if not dims or not scan: raise ValueError("Incomplete JPEG")
         w,h=dims;ext="jpg"
+    elif data[:4]==b"RIFF" and data[8:12]==b"WEBP":
+        w,h=webp_lossless_dimensions(data);ext="webp"
     else: raise ValueError("Unsupported image")
     if not 64<=w<=4096 or not 64<=h<=4096 or w*h>12_000_000:raise ValueError("Invalid dimensions")
     return ext,w,h
@@ -186,12 +217,13 @@ def same_release(record,release):
     return record.get("version")==release["version"] and record.get("date")==release["date"]
 
 def media_path(slug,digest,ext):
-    if slug not in PUBLIC_IDS or not re.fullmatch(r"[a-f0-9]{64}",digest) or ext not in ("png","jpg"):
+    if slug not in PUBLIC_IDS or not re.fullmatch(r"[a-f0-9]{64}",digest) or ext not in ("png","jpg","webp"):
         raise ValueError("Invalid media path")
     return f"assets/appstore/verified-media/{slug}/{digest}.{ext}"
 
 def media_record(slug, data, kind):
     ext,w,h=image_info(data)
+    if ext not in ("png","jpg"):raise ValueError("Unexpected upstream media encoding")
     if kind=="icon" and w!=h:raise ValueError("Non-square icon")
     if kind=="screenshot" and not 200<=w<h:raise ValueError("Non-portrait screenshot")
     digest=hashlib.sha256(data).hexdigest()

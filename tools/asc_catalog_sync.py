@@ -5,9 +5,9 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-from asc_localization_preview import BASE, preview, scoped_signer
+from asc_localization_preview import BASE, ROOT, preview, scoped_signer
 
-def refresh(path, signer, request=None, include_media=False):
+def refresh(path, signer, request=None, include_media=False, media_output=None):
     """No mutation unless all apps have passed public release and ASC checks."""
     cache = json.loads(path.read_text(encoding="utf-8"))
     out, counts = preview(cache, signer) if request is None else preview(cache, signer, request)
@@ -15,9 +15,17 @@ def refresh(path, signer, request=None, include_media=False):
         raise ValueError("Missing current Slovak release metadata")
     if include_media:
         from asc_media_sync import collect, persist
+        if media_output is None:raise ValueError("Missing isolated media staging directory")
+        stage = Path(media_output).resolve()
+        if stage.is_relative_to(ROOT) or stage.exists():raise ValueError("Unsafe media staging directory")
         out, blobs, media_report = collect(out, signer)
-        persist(path.resolve().parents[2], blobs)
+        stage.mkdir(mode=0o700)
+        persist(stage, blobs)
+        (stage/"catalog.json").write_text(json.dumps(out,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
         for slug in counts:counts[slug]["media"]=media_report[slug]
+        # Do not publish the raw catalog. The credential-free stage validates,
+        # optimizes and applies it only after this process destroys the key.
+        return counts
     # Keep all existing verified history and storefront entries; only change after success.
     data = json.dumps(out, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if data != path.read_text(encoding="utf-8"):
@@ -49,8 +57,10 @@ def main():
             f.write(pem.strip()+"\n")
         del pem
         signer = scoped_signer(path,kid,issuer)
-        counts = refresh(BASE/"catalog.json",signer,include_media=os.environ.get("ENABLE_ASC_MEDIA_SYNC")=="true")
-    print(json.dumps({"appleWrites":0,"catalogUpdatedLocally":True,"apps":counts},ensure_ascii=False))
+        include_media = os.environ.get("ENABLE_ASC_MEDIA_SYNC")=="true"
+        stage = Path(os.environ["RUNNER_TEMP"])/"asc-media-candidate" if include_media else None
+        counts = refresh(BASE/"catalog.json",signer,include_media=include_media,media_output=stage)
+    print(json.dumps({"appleWrites":0,"catalogUpdatedLocally":not include_media,"mediaCandidatePrepared":include_media,"apps":counts},ensure_ascii=False))
 
 if __name__ == "__main__":
     try:

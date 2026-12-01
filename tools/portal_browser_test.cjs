@@ -170,6 +170,17 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
      const shown=await page.locator("[data-release-notes]").textContent();
      if(exact)assert.equal(shown,exact.notes);
      else assert.notEqual(shown,sk.notes);
+     const media=app.verifiedMedia?.galleries;
+     const current=v=>v?.version===release.version&&v?.date===release.date;
+     const chosen=[l,"sk"].find(k=>current(media?.[k]));
+     if(chosen){
+       await page.waitForFunction(({chosen,images})=>{
+         const g=document.querySelector("[data-gallery]");
+         if(g?.dataset.mediaLanguage!==chosen)return false;
+         const actual=[...g.querySelectorAll("img")];
+         return actual.length===images.length&&actual.every((im,i)=>im.naturalWidth===images[i].width&&im.naturalHeight===images[i].height&&new URL(im.src).origin===location.origin&&new URL(im.src).pathname==="/"+images[i].path);
+       },{chosen,images:media[chosen].images});
+     }
    }
  }
  // Mock public cache: text must remain text, not executable markup.

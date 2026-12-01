@@ -293,6 +293,7 @@
         });
       }catch(_){/* No unverifiable substitutes */ }
     };
+    document.addEventListener("ibajuraj:gallery-fallback",loadOfficialScreenshots);
     loadOfficialScreenshots();
 
   });
