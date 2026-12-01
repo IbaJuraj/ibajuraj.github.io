@@ -80,7 +80,7 @@ def raw_es256(der):
         raise ValueError("Invalid ECDSA trailing data")
     return b"".join(parts)
 
-def scoped_signer(key, kid, issuer):
+def scoped_signer(key, kid, issuer, *, scope_policy=scope_for):
     key = Path(key).expanduser().resolve(strict=True)
     if not key.is_file() or key.stat().st_uid != os.getuid() or stat.S_IMODE(key.stat().st_mode) != 0o600:
         raise ValueError("Private key must be owner-only (0600)")
@@ -89,7 +89,7 @@ def scoped_signer(key, kid, issuer):
     if not re.fullmatch(r"[A-Z0-9]{10}",kid) or not re.fullmatch(r"[0-9a-fA-F-]{36}",issuer):
         raise ValueError("Invalid key identifiers")
     def sign(path, query):
-        scope = scope_for(path,query)
+        scope = scope_policy(path,query)
         now = int(time.time())
         header = {"alg":"ES256","kid":kid,"typ":"JWT"}
         payload = {"iss":issuer,"iat":now,"exp":now+300,"aud":"appstoreconnect-v1","scope":[scope]}

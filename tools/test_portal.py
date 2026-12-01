@@ -90,6 +90,47 @@ class Tests(unittest.TestCase):
         self.assertFalse(report["platformBadgesAuthorized"])
         self.assertTrue(all(x["status"]=="observed" for x in report["apps"].values()))
 
+    def test_published_build_evidence_is_read_only(self):
+        from inspect_published_builds import diagnostic_scope, BUILD_FIELDS, BUNDLE_FIELDS, bundle_evidence, inspect
+        from urllib.error import HTTPError
+        self.assertTrue(diagnostic_scope("/v1/appStoreVersions/v1/build",BUILD_FIELDS).startswith("GET "))
+        self.assertTrue(diagnostic_scope("/v1/builds/b1",BUNDLE_FIELDS).startswith("GET "))
+        for path,query in [("/v1/builds",{}),("/v1/builds/b1",{}),("/v1/apps/123/appStoreVersions",{"filter[platform]":"IOS","filter[versionString]":"1.0","limit":200}),("/v1/builds/b1/relationships/buildBundles",{}),("/v1/appStoreVersions/v1/build",{"fields[builds]":"app"})]:
+            with self.assertRaises(ValueError):diagnostic_scope(path,query)
+        # Production signer remains unchanged: the additional scope is owner diagnostic only.
+        with self.assertRaises(ValueError):scope_for("/v1/appStoreVersions/v1/build",BUILD_FIELDS)
+        bundle={"type":"buildBundles","id":"z1","attributes":{"bundleType":"APP","isIosBuildMacAppStoreCompatible":True}}
+        detail={"data":{"type":"builds","id":"b1","attributes":{"version":"3","processingState":"VALID"},"relationships":{"buildBundles":{"data":[{"type":"buildBundles","id":"z1"}]}}},"included":[bundle]}
+        self.assertEqual(bundle_evidence(detail,"b1","3"),{"APP":{"true":1,"false":0,"unknown":0}})
+        with self.assertRaises(ValueError):bundle_evidence(dict(detail,included=[]),"b1","3")
+        with self.assertRaises(ValueError):bundle_evidence(detail,"other","3")
+        release={"version":"1.0","date":"2026-01-01T00:00:00Z"}
+        cache={"schemaVersion":1,"apps":{s:{"id":i,"locales":{"sk":dict(release)}} for s,i in PUBLIC_IDS.items()}}
+        before=json.dumps(cache,sort_keys=True)
+        def request(host,path,query,token=None):
+            if host=="itunes.apple.com":
+                self.assertIsNone(token)
+                return {"results":[{"trackId":query["id"],"version":"1.0","currentVersionReleaseDate":release["date"]}]}
+            diagnostic_scope(path,query)
+            if path.endswith("/appStoreVersions"):
+                return {"data":[{"type":"appStoreVersions","id":"v1","attributes":{"platform":"IOS","versionString":"1.0","appVersionState":"READY_FOR_DISTRIBUTION"}}]}
+            if path.endswith("/build"):
+                return {"data":{"type":"builds","id":"b1","attributes":{"version":"3","processingState":"VALID","computedMinMacOsVersion":"14.0"}}}
+            return detail
+        report=inspect(cache,"mock",request)
+        self.assertEqual(json.dumps(cache,sort_keys=True),before)
+        self.assertEqual(report["appleWrites"],0)
+        self.assertFalse(report["platformBadgesAuthorized"])
+        self.assertTrue(all(x["status"]=="observed" for x in report["apps"].values()))
+        calls=[]
+        def forbidden(host,path,query,token=None):
+            calls.append(path)
+            if path.endswith("/build"):raise HTTPError("https://example.invalid",403,"Forbidden",{},None)
+            return request(host,path,query,token)
+        held=inspect(cache,"mock",forbidden)
+        self.assertTrue(all(x["status"]=="held" and x["http"]==403 for x in held["apps"].values()))
+        self.assertNotIn("/v1/builds/b1",calls)
+
     def test_history(self):
         first=entry_from({"version":"1.0","currentVersionReleaseDate":"2026-01-01T00:00:00Z","releaseNotes":"First"},{},[])
         second=entry_from({"version":"1.1","currentVersionReleaseDate":"2026-02-01T00:00:00Z","releaseNotes":"Second"},first,[])
