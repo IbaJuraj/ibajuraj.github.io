@@ -95,7 +95,7 @@ class Tests(unittest.TestCase):
     def test_pending_app_does_not_change_other_candidate(self):
         st = {"schemaVersion": 1, "apps": {k: {"last": v.copy(), "pending": None}
               for k, v in BASELINES.items()}}
-        st["jurajcalc"]["pending"] = {"version": "1.15.0", "date": "2026-12-01T12:00:00Z"}
+        st["apps"]["jurajcalc"]["pending"] = {"version": "1.15.0", "date": "2026-12-01T12:00:00Z"}
         with self.assertRaises(ValueError):
             candidate(catalog(), st, "jurajcalc")
         self.assertIsNotNone(candidate(catalog(), st, SLUG))
