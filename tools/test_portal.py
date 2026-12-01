@@ -5,6 +5,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit
 from sync_appstore import entry_from, apple_image
 from publication_guidelines import warnings_for
+from asc_localization_preview import published_version, select_localizations, current_public, preview, PUBLIC_IDS, LANGUAGES
+
 ROOT=Path(__file__).resolve().parents[1]
 class Links(HTMLParser):
     def __init__(self):super().__init__();self.refs=[]
@@ -63,6 +65,46 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(warnings_for(fields)), 3)
         self.assertEqual(fields, original)
         self.assertEqual(warnings_for({"notes": "• Nová funkcia"}), [])
+    def test_asc_preview_release_and_language_gate(self):
+        release = {"version":"1.0", "date":"2026-01-01T00:00:00Z"}
+        def version(state, number="1.0", platform="IOS"):
+            return {"type":"appStoreVersions","id":"v1","attributes":{"platform":platform,
+                "versionString":number,"appVersionState":state}}
+        for state in ("PREPARE_FOR_SUBMISSION","IN_REVIEW","PENDING_DEVELOPER_RELEASE"):
+            with self.assertRaises(ValueError):
+                published_version([version(state)], "1.0")
+        self.assertEqual(published_version([version("READY_FOR_DISTRIBUTION"),version("PREPARE_FOR_SUBMISSION","1.1")],"1.0"),"v1")
+        def loc(code):
+            return {"type":"appStoreVersionLocalizations","attributes":{"locale":code,
+                "whatsNew":"Notes "+code,"description":"Description "+code}}
+        rows = [loc(x) for x in LANGUAGES.values()]
+        selected = select_localizations(rows, release)
+        self.assertEqual(set(selected),set(LANGUAGES))
+        self.assertEqual(selected["de"]["notes"],"Notes de-DE")
+        self.assertEqual(selected["sk"]["source"],"app-store-connect")
+        self.assertNotIn("en",select_localizations([loc("en-GB")],release))
+        with self.assertRaises(ValueError):
+            select_localizations([loc("sk"),loc("sk")],release)
+        self.assertFalse(current_public({"trackId":1,"version":"1.1","currentVersionReleaseDate":release["date"]},1,release))
+        cache={"schemaVersion":1,"apps":{slug:{"id":app_id,"locales":{"sk":release.copy()}}
+                                      for slug,app_id in PUBLIC_IDS.items()}}
+        def request(host,path,query,token=None):
+            if host=="itunes.apple.com":
+                self.assertIsNone(token)
+                return {"results":[{"trackId":query["id"],"version":"1.0","currentVersionReleaseDate":release["date"]}]}
+            self.assertEqual(token,"mock")
+            if path.endswith("/appStoreVersions"):
+                return {"data":[version("READY_FOR_DISTRIBUTION"),version("IN_REVIEW","1.1")]}
+            return {"data":rows}
+        out,counts=preview(cache,"mock",request)
+        self.assertEqual(len(counts),4)
+        self.assertEqual(sum(len(x["verified"]) for x in counts.values()),24)
+        self.assertNotIn("verifiedLocalizations",cache["apps"]["jurajcalc"])
+        self.assertEqual(out["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"]["1.0"]["notes"],"Notes sk")
+        def stale(host,path,query,token=None):
+            return {"results":[]}
+        with self.assertRaises(ValueError):
+            preview(cache,"mock",stale)
     def test_media_host(self):
         self.assertTrue(apple_image(urlsplit("https://is1-ssl.mzstatic.com/a.jpg")))
         self.assertFalse(apple_image(urlsplit("https://mzstatic.com.evil.example/a.jpg")))
