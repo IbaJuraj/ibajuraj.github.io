@@ -59,7 +59,7 @@
     "kontakt-podpora": {
       "title": "Kapcsolat és támogatás",
       "paragraphs": [
-        "A kapcsolatfelvételi űrlap elküldésekor az e-mail-címet, a kiválasztott alkalmazást, a kérés típusát, az üzenet tartalmát és a felhasználó által önként megadott egyéb adatokat a válaszadás és a kérés rendezése céljából kezeljük. Az eszközre és az iOS-verzióra vonatkozó információk megadása önkéntes. Az e-mail-cím megadása nem kötelező; adja meg, ha választ vagy visszajelzést vár. Enélkül nem tudunk válaszolni.",
+        "Az űrlap elküldésekor a kiválasztott alkalmazást, a kérés típusát és az üzenet tartalmát kezeljük (kötelező mezők). Az alkalmazásverzió, az eszközadatok és az e-mail-cím megadása önkéntes. Adja meg e-mail-címét, ha választ vagy visszajelzést vár; enélkül nem tudunk válaszolni. Az adatok a kérés kezelésére és szükség esetén a válaszadásra szolgálnak.",
         "Az adatkezelés jogalapja az IbaJuraj Apps GDPR 6. cikk (1) bekezdés f) pontja szerinti jogos érdeke a felhasználói kérések kezelése, támogatás nyújtása, a bejelentett problémák megoldása és a szolgáltatások megbízhatóságának biztosítása érdekében. A jogos érdeken alapuló adatkezelés ellen tiltakozhat.",
         "Az űrlapot technikailag a Formspree dolgozza fel. Saját szabályzata szerint a szolgáltatás használatakor automatikusan kezelhet technikai adatokat is, például IP-címet, böngészőtípust, hozzáférési időt vagy a hivatkozó oldal címét. A Formspree az Egyesült Államokban is végezhet adatkezelést, ezért használata nemzetközi adattovábbítással járhat; az adatkezelés és a továbbított adatok védelmének részleteit a Formspree saját szabályzata ismerteti. Az üzeneteket csak addig őrizzük meg, ameddig az a kérés kezeléséhez és a kapcsolódó kommunikációhoz szükséges.",
         "Az alkalmazásból közvetlenül küldött hibabejelentések nem a webhely Formspree kapcsolatfelvételi űrlapját használják. A Cloudflare feldolgozza a hálózati kéréseket, és visszaélés-megelőzés céljából átmenetileg értékelheti az IP-címet és a kapcsolódó technikai adatokat; a bejelentő rendszer ezeket szándékosan nem tárolja a saját bejelentési adatbázisában. A Telegram a továbbított üzenetek tartalmát saját szabályzata szerint kezeli. E szolgáltatások használata az EGT-n kívüli adatkezeléssel vagy adattovábbítással járhat, a szolgáltatók szabályzatai szerint.",
@@ -75,17 +75,17 @@
       "title": "Lehetőségei és jogai",
       "paragraphs": [
         "Az alkalmazásban közvetlenül tárolt adatok az alkalmazás elérhető funkcióival módosíthatók vagy törölhetők. Az Apple-szolgáltatásokon keresztül tárolt vagy szinkronizált adatokra az adott Apple-szolgáltatások beállításai és szabályai is vonatkoznak. Az alkalmazás eltávolítása nem minden esetben törli azokat az adatokat, amelyeket külön szinkronizáltak az iCloudba.",
-        "A támogatásnak elküldött adatokkal kapcsolatban a körülményektől függően kérhet hozzáférést, helyesbítést, törlést vagy az adatkezelés korlátozását, és tiltakozhat a jogos érdeken alapuló adatkezelés ellen. Egyes jogok az adott jogalaptól és körülményektől függenek."
+        "A GDPR feltételei szerint jogosult a személyes adatokhoz való hozzáférésre, helyesbítésre, törlésre és az adatkezelés korlátozására. Tiltakozhat a jogos érdeken alapuló adatkezelés ellen. A jogszabályi feltételek teljesülése esetén adathordozhatósághoz is joga van. Ha az adatkezelés hozzájáruláson alapul, azt bármikor visszavonhatja a korábbi adatkezelés jogszerűségének sérelme nélkül."
       ],
       "items": [
-        "Kérelmét az <a class=\"text-link\" href=\"index.html?app=general&amp;type=privacy#support\">IbaJuraj Apps kapcsolatfelvételi űrlapján</a> küldje el.",
-        "Joga van továbbá a <a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Szlovák Köztársaság Személyesadat-védelmi Hivatalához</a> fordulni."
+        "Kérelmét az <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">IbaJuraj Apps kapcsolatfelvételi űrlapján</a> küldje el.",
+        "Joga van panaszt tenni az illetékes felügyeleti hatóságnál, például a <a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Szlovák Köztársaság Személyesadat-védelmi Hivatalához</a> fordulni."
       ]
     },
     "prevadzkovatel": {
       "title": "Adatkezelő és a szabályzat módosításai",
       "paragraphs": [
-        "Az alkalmazások és e webhely adatkezelője Juraj Spevár, az IbaJuraj Apps márkanév alatt. Adatvédelmi kérdésekben az <a class=\"text-link\" href=\"index.html?app=general&amp;type=privacy#support\">IbaJuraj Apps kapcsolatfelvételi űrlapja</a> használható. E szabályzatot frissíthetjük az alkalmazásfunkciók, a webhely vagy a használt szolgáltatások változásakor; a legutóbbi módosítás dátuma az oldal végén található."
+        "Az alkalmazások és e webhely adatkezelője Juraj Spevár, az IbaJuraj Apps márkanév alatt. Adatvédelmi kérdésekben az <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">IbaJuraj Apps kapcsolatfelvételi űrlapja</a> használható. E szabályzatot frissíthetjük az alkalmazásfunkciók, a webhely vagy a használt szolgáltatások változásakor; a legutóbbi módosítás dátuma az oldal végén található."
       ]
     }
   }

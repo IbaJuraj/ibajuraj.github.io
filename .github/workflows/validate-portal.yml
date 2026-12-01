@@ -44,6 +44,7 @@ jobs:
         run: |
           python3 tools/sync_appstore.py
           python3 tools/test_portal.py
+          python3 tools/inspect_platforms.py
           python3 -c 'import json; d=json.load(open("assets/appstore/catalog.json")); print("Live App Store entries:", len(d["apps"])); assert d["apps"], "No live metadata received"'
       - uses: actions/upload-artifact@v4
         if: always()

@@ -59,7 +59,7 @@
     "kontakt-podpora": {
       "title": "Kontakt i pomoc",
       "paragraphs": [
-        "Po wysłaniu formularza kontaktowego przetwarzamy adres e-mail, wybraną aplikację, typ zgłoszenia, treść wiadomości oraz inne dane dobrowolnie podane przez użytkownika w formularzu w celu udzielenia odpowiedzi i rozwiązania zgłoszenia. Informacje o urządzeniu i wersji iOS są opcjonalne. Adres e-mail jest opcjonalny; podaj go, jeśli oczekujesz odpowiedzi lub stanowiska. Bez niego nie możemy Ci odpowiedzieć.",
+        "Po wysłaniu formularza przetwarzamy wybraną aplikację, typ zgłoszenia i treść wiadomości (pola wymagane). Wersja aplikacji, dane urządzenia i adres e-mail są opcjonalne. Podaj adres e-mail, jeśli oczekujesz odpowiedzi lub stanowiska; bez niego nie możemy Ci odpowiedzieć. Dane służą do obsługi zgłoszenia i ewentualnej odpowiedzi.",
         "Podstawą prawną tego przetwarzania jest prawnie uzasadniony interes IbaJuraj Apps zgodnie z art. 6 ust. 1 lit. f RODO polegający na obsłudze zgłoszeń użytkowników, zapewnianiu pomocy, rozwiązywaniu zgłoszonych problemów i zapewnianiu niezawodności usług. Możesz wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie.",
         "Formularz jest technicznie obsługiwany przez Formspree. Zgodnie z jego politykami podczas korzystania z usługi mogą być automatycznie przetwarzane także dane techniczne, takie jak adres IP, typ przeglądarki, czas dostępu lub strona odsyłająca. Formspree może przetwarzać dane również w Stanach Zjednoczonych, a korzystanie z usługi może wiązać się z międzynarodowym przekazywaniem danych; szczegóły dotyczące przetwarzania i zabezpieczeń przekazywanych danych opisuje Formspree w swoich politykach. Wiadomości przechowujemy tylko tak długo, jak jest to potrzebne do obsługi zgłoszenia i dalszej komunikacji.",
         "Zgłoszenia wysyłane bezpośrednio z aplikacji nie korzystają z formularza kontaktowego Formspree na stronie internetowej. Cloudflare przetwarza żądania sieciowe i może tymczasowo analizować adresy IP oraz powiązane dane techniczne w celu przeciwdziałania nadużyciom; system zgłoszeń celowo nie zapisuje tych informacji we własnej bazie. Telegram przetwarza treść dostarczonych wiadomości zgodnie ze swoimi zasadami. Korzystanie z tych usług może wiązać się z przetwarzaniem lub przekazywaniem danych poza EOG zgodnie z politykami dostawców.",
@@ -75,17 +75,17 @@
       "title": "Twoje możliwości i prawa",
       "paragraphs": [
         "Dane zapisane bezpośrednio w aplikacji można edytować lub usuwać za pomocą dostępnych funkcji aplikacji. Dane przechowywane lub synchronizowane za pośrednictwem usług Apple podlegają także ustawieniom i zasadom odpowiednich usług Apple. Samo odinstalowanie aplikacji nie zawsze usuwa dane, które zostały osobno zsynchronizowane z iCloud.",
-        "W odniesieniu do danych przesłanych do pomocy możesz, zależnie od okoliczności, zażądać dostępu, sprostowania, usunięcia lub ograniczenia przetwarzania oraz wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie. Niektóre prawa zależą od konkretnej podstawy prawnej i okoliczności."
+        "Na warunkach określonych w RODO przysługuje Ci prawo dostępu do danych osobowych, ich sprostowania, usunięcia i ograniczenia przetwarzania. Możesz wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionym interesie. Po spełnieniu ustawowych warunków przysługuje Ci również prawo do przenoszenia danych. Jeżeli przetwarzanie opiera się na zgodzie, możesz ją w każdej chwili wycofać bez wpływu na zgodność z prawem wcześniejszego przetwarzania."
       ],
       "items": [
-        "Wyślij żądanie za pośrednictwem <a class=\"text-link\" href=\"index.html?app=general&amp;type=privacy#support\">formularza kontaktowego IbaJuraj Apps</a>.",
-        "Masz również prawo zwrócić się do <a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Urzędu Ochrony Danych Osobowych Republiki Słowackiej</a>."
+        "Wyślij żądanie za pośrednictwem <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formularza kontaktowego IbaJuraj Apps</a>.",
+        "Masz prawo wnieść skargę do właściwego organu nadzorczego, na przykład do <a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Urzędu Ochrony Danych Osobowych Republiki Słowackiej</a>."
       ]
     },
     "prevadzkovatel": {
       "title": "Administrator i zmiany polityki",
       "paragraphs": [
-        "Administratorem aplikacji i tej strony jest Juraj Spevár działający pod marką IbaJuraj Apps. Punktem kontaktowym w sprawach prywatności jest <a class=\"text-link\" href=\"index.html?app=general&amp;type=privacy#support\">formularz kontaktowy IbaJuraj Apps</a>. Możemy aktualizować niniejszą politykę w przypadku zmian funkcji aplikacji, strony internetowej lub używanych usług; data ostatniej zmiany znajduje się na końcu strony."
+        "Administratorem aplikacji i tej strony jest Juraj Spevár działający pod marką IbaJuraj Apps. Punktem kontaktowym w sprawach prywatności jest <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formularz kontaktowy IbaJuraj Apps</a>. Możemy aktualizować niniejszą politykę w przypadku zmian funkcji aplikacji, strony internetowej lub używanych usług; data ostatniej zmiany znajduje się na końcu strony."
       ]
     }
   }

@@ -62,6 +62,34 @@ class Tests(unittest.TestCase):
         old=app["locales"]["sk"]
         app["locales"]["sk"]=entry_from({"version":old["version"],"currentVersionReleaseDate":old["date"],"releaseNotes":"unverified storefront text"},old,[])
         self.assertEqual(json.dumps(app["verifiedLocalizations"],sort_keys=True),verified)
+    def test_platform_probe_is_evidence_only(self):
+        from inspect_platforms import platform_evidence, inspect
+        release={"version":"1.0","date":"2026-01-01T00:00:00Z"}
+        row={"trackId":6794546464,"version":"1.0","currentVersionReleaseDate":release["date"],
+             "supportedDevices":["iPhone14-iPhone14","iPadPro-iPadPro"],"features":[],"minimumOsVersion":"17.0"}
+        seen=platform_evidence([row],6794546464,release)
+        self.assertEqual(seen["status"],"observed")
+        self.assertEqual(seen["deviceSignals"]["ipad"],1)
+        self.assertFalse(seen["iosUniversalFeature"])
+        self.assertFalse(seen["nativeFamiliesVerified"])
+        self.assertFalse(seen["macAvailabilityVerified"])
+        self.assertTrue(platform_evidence([dict(row,features=["iosUniversal"])],6794546464,release)["iosUniversalFeature"])
+        for rows in ([row,row],[dict(row,version="1.1")],[]):
+            self.assertEqual(platform_evidence(rows,6794546464,release)["status"],"held")
+        self.assertEqual(platform_evidence([dict(row,supportedDevices=["bad/path"])],6794546464,release)["status"],"held")
+        cache={"apps":{slug:{"id":i,"locales":{"sk":dict(release)}} for slug,i in PUBLIC_IDS.items()}}
+        before=json.dumps(cache,sort_keys=True)
+        def request(host,path,query):
+            self.assertEqual((host,path),("itunes.apple.com","/lookup"))
+            self.assertEqual(set(query),{"id","country","entity"})
+            return {"results":[dict(row,trackId=query["id"])]}
+        report=inspect(cache,request)
+        self.assertEqual(json.dumps(cache,sort_keys=True),before)
+        self.assertEqual(report["catalogWrites"],0)
+        self.assertFalse(report["credentialsUsed"])
+        self.assertFalse(report["platformBadgesAuthorized"])
+        self.assertTrue(all(x["status"]=="observed" for x in report["apps"].values()))
+
     def test_history(self):
         first=entry_from({"version":"1.0","currentVersionReleaseDate":"2026-01-01T00:00:00Z","releaseNotes":"First"},{},[])
         second=entry_from({"version":"1.1","currentVersionReleaseDate":"2026-02-01T00:00:00Z","releaseNotes":"Second"},first,[])
