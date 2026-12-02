@@ -164,9 +164,15 @@ def main():
             continue
         if os.environ.get("ENABLE_TELEGRAM_RELEASES") != "true":
             raise ValueError("Public publishing is disabled")
-        require_current(json.loads(os.environ.get("PUBLIC_RELEASE_OBSERVATION", "{}")),
-                        slug, APPS[slug][0], release, os.environ.get("GITHUB_RUN_ID"),
-                        os.environ.get("GITHUB_RUN_ATTEMPT"))
+        try:
+            require_current(json.loads(os.environ.get("PUBLIC_RELEASE_OBSERVATION", "{}")),
+                            slug, APPS[slug][0], release, os.environ.get("GITHUB_RUN_ID"),
+                            os.environ.get("GITHUB_RUN_ATTEMPT"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            # A stale/missing observation must hold only this app; never advance its ledger.
+            print(f"{slug}: release held; current public observation required", file=sys.stderr)
+            blocked = True
+            continue
         token, chat = credentials("TELEGRAM_RELEASE_CHAT_ID")
         info = api(token, "getChat", {"chat_id": chat})
         if info.get("type") != "channel":
