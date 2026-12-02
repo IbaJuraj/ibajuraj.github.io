@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/test_portal.py
+      - name: Validate committed public artifact and observation gates
+        run: python3 tools/test_publication_boundary.py
       - name: Test lossless media conversion
         run: |
           python3 -m venv "$RUNNER_TEMP/media-test"

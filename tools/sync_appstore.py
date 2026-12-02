@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read published App Store metadata; never access App Store Connect or user data."""
-import hashlib, json, re, sys, time
+import hashlib, json, os, re, sys, time
+from public_release_observation import observation, stamp
 from pathlib import Path
 from datetime import datetime
 from urllib.parse import urlencode, urlsplit
@@ -78,13 +79,18 @@ def main():
     assert cache["schemaVersion"]==1
     ids={a["id"]:a for a in cfg["apps"]}
     seen=0
+    observed={}
     for lang,country in cfg["storefronts"].items():
         try:
             url="https://itunes.apple.com/lookup?"+urlencode({"id":",".join(map(str,ids)),"country":country,"entity":"software"})
             data=json.loads(read(url,host=lambda p:p.scheme=="https" and p.hostname=="itunes.apple.com"))
-            for row in data.get("results",[]):
+            rows=data.get("results",[])
+            if not isinstance(rows,list):raise ValueError("Invalid lookup result")
+            for row in rows:
                 app=ids.get(row.get("trackId"))
                 if not app:continue
+                if sum(isinstance(r,dict) and r.get("trackId")==app["id"] for r in rows)!=1:
+                    continue
                 slug=app["slug"]
                 entry=cache["apps"].setdefault(slug,{"id":app["id"],"name":app["name"],"locales":{}})
                 if entry["id"]!=app["id"]:raise ValueError("App ID mismatch")
@@ -92,6 +98,8 @@ def main():
                 try:
                     candidate=entry_from(row,previous,previous.get("images",[]))
                     # Storefront country is not localization provenance. Keep legacy cache only; exact media is collected by asc_media_sync.
+                    if lang=="sk":
+                        observed[slug]=stamp(app["id"],candidate)
                     entry["locales"][lang]=candidate
                     seen+=1
                 except Exception as exc:
@@ -99,6 +107,12 @@ def main():
         except Exception as exc:
             print("Storefront unavailable; retaining cache:",country,type(exc).__name__,file=sys.stderr)
         time.sleep(3)
+    if sys.argv[1:]==["--github-observation"]:
+        result=observation(os.environ.get("GITHUB_RUN_ID",""),os.environ.get("GITHUB_RUN_ATTEMPT",""),observed)
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
+            f.write("public_observation="+json.dumps(result,separators=(",",":"),ensure_ascii=True)+"\n")
+    elif sys.argv[1:]:
+        raise ValueError("Unsupported arguments")
     if not seen:
         print("No live metadata returned; retaining all existing data",file=sys.stderr)
         return

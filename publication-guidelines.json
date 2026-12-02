@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "policyVersion": "1.0",
+  "policyVersion": "1.1",
   "counting": {
     "text": "unicode-code-points",
     "keywords": "utf8-bytes"
@@ -48,8 +48,8 @@
     }
   },
   "notes": {
-    "recommendedBulletMin": 3,
-    "recommendedBulletMax": 6,
+    "recommendedBulletMin": 4,
+    "recommendedBulletMax": 7,
     "maxBullets": 8,
     "recommendedBulletLengthMin": 25,
     "recommendedBulletLengthMax": 45,

@@ -8,6 +8,7 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from public_release_observation import require_current
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -163,6 +164,9 @@ def main():
             continue
         if os.environ.get("ENABLE_TELEGRAM_RELEASES") != "true":
             raise ValueError("Public publishing is disabled")
+        require_current(json.loads(os.environ.get("PUBLIC_RELEASE_OBSERVATION", "{}")),
+                        slug, APPS[slug][0], release, os.environ.get("GITHUB_RUN_ID"),
+                        os.environ.get("GITHUB_RUN_ATTEMPT"))
         token, chat = credentials("TELEGRAM_RELEASE_CHAT_ID")
         info = api(token, "getChat", {"chat_id": chat})
         if info.get("type") != "channel":

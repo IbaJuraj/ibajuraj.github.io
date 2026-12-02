@@ -6,7 +6,7 @@ from pathlib import Path
 RULES_PATH = Path(__file__).resolve().parents[1] / "publication-guidelines.json"
 def load_rules():
     rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
-    if rules.get("schemaVersion") != 1 or rules.get("policyVersion") != "1.0":
+    if rules.get("schemaVersion") != 1 or rules.get("policyVersion") != "1.1":
         raise ValueError("Unsupported publication guidelines")
     for field in ("name","subtitle","shortDescription","promotionalText","description","notes","keywords"):
         spec = rules["fields"][field]
@@ -57,5 +57,13 @@ def report_for(fields):
             lengths[key] = {"count":count,"unit":spec["unit"],"max":spec["max"],
                 "status":"over-limit" if count>spec["max"] else
                 "above-recommended" if count>spec.get("recommendedMax",spec["max"]) else "within-limit"}
+    recommendations = []
+    notes = fields.get("notes")
+    if isinstance(notes, str):
+        lines = [line for line in notes.splitlines() if line.strip()]
+        bullets = sum(bool(re.match(r"^\s*[•-]\s+",line)) for line in lines)
+        rule = RULES["notes"]
+        if not rule["recommendedBulletMin"] <= bullets <= rule["recommendedBulletMax"]:
+            recommendations.append("notes: prefer 4–7 bullets")
     return {"schemaVersion":1,"policyVersion":RULES["policyVersion"],
-            "fields":lengths,"warnings":warnings_for(fields)}
+            "fields":lengths,"warnings":warnings_for(fields),"recommendations":recommendations}

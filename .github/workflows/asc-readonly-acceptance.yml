@@ -23,10 +23,12 @@ jobs:
           DEPLOY_ENABLED: ${{ vars.ENABLE_PORTAL_PAGES_DEPLOY }}
           METADATA_ENABLED: ${{ vars.ENABLE_ASC_METADATA_SYNC }}
           MEDIA_ENABLED: ${{ vars.ENABLE_ASC_MEDIA_SYNC }}
+          NEWS_ENABLED: ${{ vars.ENABLE_TELEGRAM_RELEASES }}
         run: |
           test "$DEPLOY_ENABLED" != true
           test "$METADATA_ENABLED" != true
           test "$MEDIA_ENABLED" != true
+          test "$NEWS_ENABLED" != true
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
