@@ -121,11 +121,14 @@
     };
 
     if (form) {
-      // Omit empty optional reply address, including native form submissions.
+      // Omit only empty optional values; retain required fields and spam controls.
       form.addEventListener("formdata", event => {
-        const address=String(event.formData.get("email")||"").trim();
-        if(address)event.formData.set("email",address);
-        else event.formData.delete("email");
+        for(const name of ["email","zariadenie_a_ios","verzia_aplikacie","predmet"]){
+          const value=String(event.formData.get(name)||"").trim();
+          if(value && !(name==="zariadenie_a_ios" && messageTypeSelect?.value!=="Technický problém")){
+            event.formData.set(name,value);
+          }else event.formData.delete(name);
+        }
       });
       const parameters = new URLSearchParams(window.location.search);
       const appWasSet = selectKnownValue(appSelect, parameters.get("app"), appAliases);

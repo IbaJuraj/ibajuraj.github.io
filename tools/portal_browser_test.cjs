@@ -99,11 +99,38 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
    await page.locator("#message-type").selectOption("Návrh na zlepšenie");
    await page.locator("#message").fill("Test support message");
    await page.locator("#email").fill("");
-   assert(await form.evaluate(f=>f.querySelector("#email").checkValidity()&&!new FormData(f).has("email")));
+   assert(await form.evaluate(f=>{
+     const data=new FormData(f);
+     return f.querySelector("#email").checkValidity() &&
+       ["email","zariadenie_a_ios","verzia_aplikacie","predmet"].every(k=>!data.has(k)) &&
+       ["aplikacia","typ_spravy","sprava","_subject","_gotcha"].every(k=>data.has(k));
+   }));
+   await page.locator("#message-type").selectOption("Technický problém");
+   await page.locator("#device").fill(" iPhone 14 ");
+   await page.locator("#app-version").fill(" 1.0 ");
+   assert(await form.evaluate(f=>{
+     const data=new FormData(f);
+     return data.get("zariadenie_a_ios")==="iPhone 14" && data.get("verzia_aplikacie")==="1.0";
+   }));
+   await page.locator("#message-type").selectOption("Návrh na zlepšenie");
+   assert(await form.evaluate(f=>!new FormData(f).has("zariadenie_a_ios")));
    await page.locator("#email").fill("invalid");
    assert.equal(await form.evaluate(f=>f.querySelector("#email").checkValidity()),false);
    await page.locator("#email").fill("test@example.invalid");
    assert(await form.evaluate(f=>f.querySelector("#email").checkValidity()&&new FormData(f).get("email")==="test@example.invalid"));
+ }
+ // Check deep links after initial navigation and language layout, without submitting.
+ for(const width of [390,1440]){
+   await page.setViewportSize({width,height:844});
+   for(const lang of ["sk","en"]){
+     await page.goto(root+"/support.html?app=lexdrive&type=technical&lang="+lang+"#support");
+     await page.waitForFunction(l=>document.documentElement.lang===l&&document.querySelector("#site-language"),lang);
+     await page.waitForFunction(()=>{
+       const header=document.querySelector(".site-header").getBoundingClientRect();
+       const heading=document.querySelector("#support-title").getBoundingClientRect();
+       return heading.top>=header.bottom-1&&heading.bottom<=innerHeight;
+     });
+   }
  }
  await page.goto(root+"/support.html?lang=sk");
  await page.waitForFunction(()=>document.querySelector("#site-appearance"));
