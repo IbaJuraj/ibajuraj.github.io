@@ -16,6 +16,8 @@ jobs:
         run: python3 tools/test_publication_boundary.py
       - name: Validate normalized release evidence (offline fixtures)
         run: python3 tools/test_publication_release_checks.py
+      - name: Validate offline delivery diagnostics
+        run: python3 tools/test_news_delivery_monitor.py
       - name: Test lossless media conversion
         run: |
           python3 -m venv "$RUNNER_TEMP/media-test"
