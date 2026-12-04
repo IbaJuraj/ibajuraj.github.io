@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from datetime import datetime, timezone, timedelta
-from news_delivery_monitor import inspect_delivery
+from news_delivery_monitor import inspect_delivery, inspect_ack, inspect_receipt_recovery
 from telegram_release import APPS, BASELINES
 from public_release_observation import observation, stamp
 
@@ -108,5 +108,88 @@ class Tests(unittest.TestCase):
         self.assertNotIn("SECRET-FIXTURE",rendered)
         self.assertNotIn(NEW["notes"],rendered)
         self.assertNotIn(str(APPS[SLUG][0]),rendered)
+
+class ReceiptRehearsalTests(unittest.TestCase):
+    def setUp(self):
+        self.target={k:NEW[k] for k in ("version","date")}
+        self.record={"last":BASELINES[SLUG].copy(),"pending":self.target.copy()}
+        self.chat=-1001234567890
+        self.text="Synthetic fixture only"
+        self.start=NOW-timedelta(seconds=5)
+        self.message={"chat":{"id":self.chat,"type":"channel"},"message_id":7,
+                      "date":int((NOW-timedelta(seconds=2)).timestamp()),"text":self.text}
+    def ack(self, message=None, chat=None, text=None, start=None, end=None):
+        return inspect_ack(self.message if message is None else message,
+                           self.chat if chat is None else chat,
+                           self.text if text is None else text,
+                           self.start if start is None else start,
+                           NOW if end is None else end)
+    def recovery(self, label, record=None, target=None):
+        r=inspect_receipt_recovery(self.record if record is None else record,
+                                   self.target if target is None else target,label,NOW)
+        for key in ("authorization","deliveryConfirmed","resendAllowed","finalizeAllowed","clearPendingAllowed"):
+            self.assertIs(r[key],False)
+        return r
+    def test_ack_match_not_durable_receipt(self):
+        r=self.ack()
+        self.assertEqual(r["status"],"PENDING")
+        self.assertFalse(r["authorization"])
+        self.assertFalse(r["deliveryConfirmed"])
+    def test_wrong_channel_or_type(self):
+        for chat in ({"id":-1001,"type":"channel"},{"id":self.chat,"type":"private"},{"id":str(self.chat),"type":"channel"}):
+            self.assertEqual(self.ack(dict(self.message,chat=chat))["status"],"HOLD")
+    def test_message_id_strict(self):
+        for mid in (0,-1,True,"7",None,2**63):
+            self.assertEqual(self.ack(dict(self.message,message_id=mid))["reason"],"invalid-message-id")
+    def test_ack_content_exact(self):
+        self.assertEqual(self.ack(dict(self.message,text="Changed"))["reason"],"message-content-mismatch")
+    def test_ack_time_bounds(self):
+        for date in (int(self.start.timestamp())-1,int(NOW.timestamp())+1):
+            self.assertEqual(self.ack(dict(self.message,date=date))["reason"],"server-time-outside-request-window")
+        for date in (True,0,"123",None):
+            self.assertEqual(self.ack(dict(self.message,date=date))["status"],"HOLD")
+    def test_bad_expected_context(self):
+        for chat in (1,True,str(self.chat)):
+            self.assertEqual(self.ack(chat=chat)["status"],"HOLD")
+        self.assertEqual(self.ack(start=NOW+timedelta(seconds=1))["status"],"HOLD")
+        self.assertEqual(self.ack(start=NOW.replace(tzinfo=None))["status"],"HOLD")
+        self.assertEqual(self.ack(text="x"*4097)["status"],"HOLD")
+    def test_ack_redacted_and_immutable(self):
+        before=copy.deepcopy(self.message)
+        r=self.ack(dict(self.message,extra="SECRET-FIXTURE"))
+        self.assertEqual(before,self.message)
+        for value in (str(self.chat),self.text,"SECRET-FIXTURE"):
+            self.assertNotIn(value,json.dumps(r))
+    def test_lost_ack_and_store_outage(self):
+        for label in ("ABSENT","UNAVAILABLE"):
+            self.assertEqual(self.recovery(label)["status"],"UNCERTAIN")
+    def test_receipt_saved_finalize_lost(self):
+        self.assertEqual(self.recovery("MATCHED")["reason"],"owner-review-finalization-only")
+    def test_finalize_readback_matching_not_live_confirmation(self):
+        self.record={"last":self.target.copy(),"pending":None}
+        self.assertEqual(self.recovery("MATCHED")["status"],"PENDING")
+        self.assertEqual(self.recovery("ABSENT")["status"],"UNKNOWN")
+    def test_conflicting_receipt(self):
+        self.assertEqual(self.recovery("CONFLICT")["status"],"HOLD")
+    def test_lost_reservation_push(self):
+        self.record["pending"]=None
+        self.assertEqual(self.recovery("ABSENT")["status"],"UNKNOWN")
+        self.assertEqual(self.recovery("MATCHED")["reason"],"receipt-without-matching-ledger-state")
+    def test_other_reservation(self):
+        self.record["pending"]={"version":"1.16.0","date":NEW["date"]}
+        self.assertEqual(self.recovery("MATCHED")["reason"],"different-reservation")
+    def test_invalid_reservation_and_bad_input(self):
+        self.record["pending"]=self.record["last"].copy()
+        self.assertEqual(self.recovery("MATCHED")["reason"],"invalid-reservation")
+        self.assertEqual(self.recovery("unrecognized")["status"],"HOLD")
+    def test_historical_target(self):
+        self.record={"last":{"version":"1.16.0","date":"2026-12-04T07:00:00Z"},"pending":None}
+        self.assertEqual(self.recovery("MATCHED")["reason"],"historical-or-conflicting-target")
+    def test_recovery_redacted_and_immutable(self):
+        before=copy.deepcopy((self.record,self.target))
+        r=self.recovery("MATCHED")
+        self.assertEqual((self.record,self.target),before)
+        self.assertNotIn(self.target["version"],json.dumps(r))
+
 if __name__=="__main__":
     unittest.main()

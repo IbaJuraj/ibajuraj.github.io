@@ -83,3 +83,92 @@ def inspect_delivery(catalog, state, observation=None, run_id=None, run_attempt=
     statuses = {row["status"] for row in result["apps"].values()}
     result["status"] = "HOLD" if statuses & {"HOLD", "UNCERTAIN"} else "UNKNOWN" if "UNKNOWN" in statuses else "PENDING"
     return result
+
+
+def inspect_ack(message, expected_channel_id, expected_text, request_started, response_observed):
+    """Pure check of an already received Bot API Message; never a durable receipt.
+
+    Expected destination must be independently pinned by a future authorized
+    runner, not copied from the response. Datetimes are trusted caller
+    observations; Telegram date is a whole-second Unix timestamp.
+    """
+    def hold(reason):
+        return outcome("HOLD", reason, authorization=False, deliveryConfirmed=False)
+    try:
+        if (type(expected_channel_id) is not int or expected_channel_id >= 0
+                or not isinstance(expected_text, str) or not expected_text.strip()
+                or len(expected_text.encode("utf-16-le")) // 2 > 4096
+                or not isinstance(request_started, datetime)
+                or not isinstance(response_observed, datetime)
+                or request_started.tzinfo is None or response_observed.tzinfo is None
+                or response_observed < request_started):
+            return hold("invalid-expected-context")
+        if not isinstance(message, dict):
+            return hold("missing-message-ack")
+        chat = message.get("chat")
+        if (not isinstance(chat, dict) or type(chat.get("id")) is not int
+                or chat["id"] != expected_channel_id or chat.get("type") != "channel"):
+            return hold("destination-mismatch")
+        mid, sent = message.get("message_id"), message.get("date")
+        if type(mid) is not int or mid <= 0 or mid > 2**63-1:
+            return hold("invalid-message-id")
+        if type(sent) is not int or sent <= 0:
+            return hold("invalid-server-time")
+        # Reject events outside the actual request window, allowing only
+        # whole-second truncation. No arbitrary clock-skew allowance.
+        if not int(request_started.timestamp()) <= sent <= int(response_observed.timestamp()):
+            return hold("server-time-outside-request-window")
+        if message.get("text") != expected_text:
+            return hold("message-content-mismatch")
+    except (ValueError, KeyError, TypeError, AttributeError, OverflowError, OSError):
+        return hold("invalid-ack-evidence")
+    return outcome("PENDING", "ack-fields-match-durable-receipt-not-established",
+                   authorization=False, deliveryConfirmed=False)
+
+
+def inspect_receipt_recovery(record, target, receipt_observation, now=None):
+    """Offline decision rehearsal for one app's EXISTING ledger record.
+
+    receipt_observation is an internal scenario label, NOT a receipt schema,
+    authentication proof, transport or a live write authorization. A future
+    authorized adapter must establish exact receipt identity/integrity itself.
+    Even matching evidence requires owner review; no action is executable here.
+    """
+    def report(status, reason):
+        return outcome(status, reason, authorization=False, deliveryConfirmed=False,
+                       resendAllowed=False, finalizeAllowed=False, clearPendingAllowed=False)
+    now = now or datetime.now(timezone.utc)
+    try:
+        if (not isinstance(now, datetime) or now.tzinfo is None
+                or not isinstance(record, dict) or set(record) != {"last", "pending"}
+                or receipt_observation not in ("MATCHED", "ABSENT", "UNAVAILABLE", "CONFLICT")):
+            return report("HOLD", "invalid-recovery-input")
+        last, wanted = release_identity(record["last"]), release_identity(target)
+        if last[1] > now or wanted[1] > now:
+            return report("HOLD", "future-release-identity")
+        pending = record["pending"]
+        if pending is not None:
+            reserved = release_identity(pending)
+            if reserved[0] <= last[0] or reserved[1] <= last[1] or reserved[1] > now:
+                return report("HOLD", "invalid-reservation")
+            if pending != target:
+                return report("HOLD", "different-reservation")
+            if receipt_observation == "CONFLICT":
+                return report("HOLD", "receipt-conflict")
+            if receipt_observation == "MATCHED":
+                return report("HOLD", "owner-review-finalization-only")
+            return report("UNCERTAIN", "reservation-without-verified-receipt")
+        if receipt_observation == "CONFLICT":
+            return report("HOLD", "receipt-conflict")
+        if record["last"] == target:
+            if receipt_observation == "MATCHED":
+                return report("PENDING", "matching-scenario-requires-authenticated-readback")
+            return report("UNKNOWN", "floor-without-verified-receipt")
+        if wanted[0] <= last[0] or wanted[1] <= last[1]:
+            return report("HOLD", "historical-or-conflicting-target")
+        if receipt_observation == "MATCHED":
+            return report("HOLD", "receipt-without-matching-ledger-state")
+        # A lost reservation write or missing receipt cannot grant permission.
+        return report("UNKNOWN", "no-matching-reservation-or-receipt")
+    except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
+        return report("HOLD", "invalid-recovery-input")
