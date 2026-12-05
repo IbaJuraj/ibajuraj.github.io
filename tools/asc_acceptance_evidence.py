@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from asc_localization_preview import BASE, PUBLIC_IDS, LANGUAGES
 from language_profile import load_profile
+from asc_diagnostics import diagnostic_stage, diagnostic_record
 
 MAX_JSON = 16 * 1024 * 1024
 
@@ -51,45 +52,48 @@ def validate_evidence(report, public, candidate, cfg=None):
     require(set(apps)==set(PUBLIC_IDS))
     summary={}
     for slug, app_id in PUBLIC_IDS.items():
-        a=apps[slug]; before=public["apps"][slug]; after=candidate["apps"][slug]
-        require(before["id"]==after["id"]==app_id)
-        stamp=release_stamp(before["locales"]["sk"])
-        require(release_stamp(after["locales"]["sk"])==stamp and before["locales"]==after["locales"])
-        verified=codes(a["verified"],active); missing=codes(a["missing"],active)
-        require("sk" in verified and not verified & missing and verified|missing==active)
-        inventory=a["languageInventory"]
-        require(set(inventory)=={"observedActive","missingActive","observedPendingWeb","unmappedASC"})
-        observed=codes(inventory["observedActive"],active); absent=codes(inventory["missingActive"],active)
-        pending_seen=codes(inventory["observedPendingWeb"],pending)
-        unmapped=codes(inventory["unmappedASC"])
-        require(len(unmapped)<=200 and all(re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}",v) for v in unmapped))
-        # Locale exists but text is incomplete is a HOLD, not a missing localization.
-        require(observed==verified and absent==missing)
+        with diagnostic_stage("evidence-app", slug, None):
+            a=apps[slug]; before=public["apps"][slug]; after=candidate["apps"][slug]
+            require(before["id"]==after["id"]==app_id)
+            stamp=release_stamp(before["locales"]["sk"])
+            require(release_stamp(after["locales"]["sk"])==stamp and before["locales"]==after["locales"])
+            verified=codes(a["verified"],active); missing=codes(a["missing"],active)
+            require("sk" in verified and not verified & missing and verified|missing==active)
+            inventory=a["languageInventory"]
+            require(set(inventory)=={"observedActive","missingActive","observedPendingWeb","unmappedASC"})
+            observed=codes(inventory["observedActive"],active); absent=codes(inventory["missingActive"],active)
+            pending_seen=codes(inventory["observedPendingWeb"],pending)
+            unmapped=codes(inventory["unmappedASC"])
+            require(len(unmapped)<=200 and all(re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}",v) for v in unmapped))
+            # Locale exists but text is incomplete is a HOLD, not a missing localization.
+            require(observed==verified and absent==missing)
         for lang in active:
-            record=after.get("verifiedLocalizations",{}).get(lang,{}).get(stamp[0])
-            if lang in verified:
-                require(current(record,stamp) and record.get("source")=="app-store-connect" and record.get("language")==lang)
-                for key in ("notes","description"):
-                    require(isinstance(record.get(key),str) and bool(record[key].strip()) and len(record[key])<=4000)
-            else: require(record is None)
-        media=a["media"]
-        require(media.get("icon")=="verified" and "held" not in media and set(media["locales"])==active)
-        records=after["verifiedMedia"]
-        icon=records["icon"]
-        require(current(icon,stamp) and icon.get("source")=="public-app-store")
-        galleries=records.get("galleries",{})
-        images=0
-        for lang,status in media["locales"].items():
-            gallery=galleries.get(lang)
-            if lang in verified:
-                require(status.get("status")=="verified" and type(status.get("count")) is int and 1<=status["count"]<=8)
-                require(current(gallery,stamp) and gallery.get("source")=="app-store-connect" and gallery.get("language")==lang)
-                require(isinstance(gallery.get("images"),list) and len(gallery["images"])==status["count"])
-                require(gallery.get("method")==status.get("method") and gallery.get("displayGroup")==status.get("group"))
-                images+=status["count"]
-            else:
-                require(status.get("status")=="missing" and not current(gallery,stamp))
-        require(not (set(after.get("verifiedLocalizations",{}))|set(galleries)) - active)
+            with diagnostic_stage("evidence-text", slug, lang):
+                record=after.get("verifiedLocalizations",{}).get(lang,{}).get(stamp[0])
+                if lang in verified:
+                    require(current(record,stamp) and record.get("source")=="app-store-connect" and record.get("language")==lang)
+                    for key in ("notes","description"):
+                        require(isinstance(record.get(key),str) and bool(record[key].strip()) and len(record[key])<=4000)
+                else: require(record is None)
+        with diagnostic_stage("evidence-media", slug, None):
+            media=a["media"]
+            require(media.get("icon")=="verified" and "held" not in media and set(media["locales"])==active)
+            records=after["verifiedMedia"]
+            icon=records["icon"]
+            require(current(icon,stamp) and icon.get("source")=="public-app-store")
+            galleries=records.get("galleries",{})
+            images=0
+            for lang,status in media["locales"].items():
+                gallery=galleries.get(lang)
+                if lang in verified:
+                    require(status.get("status")=="verified" and type(status.get("count")) is int and 1<=status["count"]<=8)
+                    require(current(gallery,stamp) and gallery.get("source")=="app-store-connect" and gallery.get("language")==lang)
+                    require(isinstance(gallery.get("images"),list) and len(gallery["images"])==status["count"])
+                    require(gallery.get("method")==status.get("method") and gallery.get("displayGroup")==status.get("group"))
+                    images+=status["count"]
+                else:
+                    require(status.get("status")=="missing" and not current(gallery,stamp))
+            require(not (set(after.get("verifiedLocalizations",{}))|set(galleries)) - active)
         summary[slug]={"version":stamp[0],"date":stamp[1],"verified":sorted(verified),"missing":sorted(missing),
                        "observedPendingWebCount":len(pending_seen),"unmappedASCCount":len(unmapped),
                        "verifiedGalleryImages":images,"iconVerified":True}
@@ -105,5 +109,5 @@ def main():
 if __name__=="__main__":
     try: main()
     except Exception as exc:
-        print("ASC acceptance evidence HOLD ("+type(exc).__name__+")",file=sys.stderr)
+        print("ASC acceptance evidence HOLD "+json.dumps(diagnostic_record(exc,"acceptance-evidence"),sort_keys=True),file=sys.stderr)
         sys.exit(1)

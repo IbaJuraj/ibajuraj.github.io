@@ -134,6 +134,15 @@ def screenshot_url(asset):
         raise ValueError("Unknown image template")
     return image_url(template.replace("{w}",str(width)).replace("{h}",str(height)).replace("{f}","png"))
 
+from asc_diagnostics import diagnostic_record
+
+def media_diagnostic(exc,stage,slug,lang=None):
+    record=diagnostic_record(exc,stage,slug,lang)
+    # The private report remains on the runner; expose only finite safe codes
+    # so a later acceptance HOLD can be diagnosed without uploading that report.
+    print("ASC media HOLD "+json.dumps(record,sort_keys=True),file=sys.stderr)
+    return record
+
 class MediaHold(ValueError):
     def __init__(self, stage, state):
         super().__init__(stage)
@@ -247,8 +256,9 @@ def collect(cache, signer, request=get_json, fetch=download):
         status={"icon":"held","locales":{}};report[slug]=status
         try:
             rows=request("itunes.apple.com","/lookup",{"id":app_id,"country":"sk","entity":"software"}).get("results",[])
-            public=[x for x in rows if current_public(x,app_id,release)]
-            if len(public)!=1:raise ValueError("Public release mismatch")
+            public=[x for x in rows if isinstance(x,dict) and current_public(x,app_id,release)] if isinstance(rows,list) else []
+            if len(public)!=1 or sum(isinstance(x,dict) and x.get("trackId")==app_id for x in rows)!=1:
+                raise ValueError("Public release mismatch")
             versions=get_complete(request(ASC,f"/v1/apps/{app_id}/appStoreVersions",
                         {"filter[platform]":"IOS","filter[versionString]":release["version"],"limit":200},signer))
             vid=published_version(versions,release["version"])
@@ -262,6 +272,7 @@ def collect(cache, signer, request=get_json, fetch=download):
                 exact[lang]=rid
         except Exception as exc:
             status["held"]=type(exc).__name__
+            status["diagnostic"]=media_diagnostic(exc,"media-inventory",slug)
             if isinstance(exc,HTTPError):status["http"]=exc.code
             continue
         media=app.setdefault("verifiedMedia",{})
@@ -272,6 +283,7 @@ def collect(cache, signer, request=get_json, fetch=download):
             blobs[item["path"]]=data;status["icon"]="verified"
         except Exception as exc:
             status["icon"]="held:"+type(exc).__name__
+            status["iconDiagnostic"]=media_diagnostic(exc,"media-icon",slug)
         galleries=media.setdefault("galleries",{})
         for lang in LANGUAGES:
             if lang not in exact:
@@ -292,7 +304,8 @@ def collect(cache, signer, request=get_json, fetch=download):
                 blobs.update({item["path"]:data for item,data in batch})
                 status["locales"][lang]={"status":"verified","count":len(batch),"method":method,"group":group}
             except Exception as exc:
-                result={"status":"held","reason":type(exc).__name__}
+                result={"status":"held","reason":type(exc).__name__,
+                        "diagnostic":media_diagnostic(exc,"media-gallery",slug,lang)}
                 if isinstance(exc,HTTPError):result["http"]=exc.code
                 if isinstance(exc,MediaHold):result.update(stage=exc.stage,state=exc.state)
                 status["locales"][lang]=result

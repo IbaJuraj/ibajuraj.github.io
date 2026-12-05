@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from publication_guidelines import warnings_for
+from asc_diagnostics import diagnostic_stage
 from language_profile import active_asc_languages, observed_locale_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -185,29 +186,39 @@ def get_complete(doc):
 
 def preview(cache, token, request=get_json, include_history=False):
     out = copy.deepcopy(cache)
-    if cache.get("schemaVersion") != 1 or set(cache["apps"]) != set(PUBLIC_IDS):
-        raise ValueError("Unexpected catalog inventory")
+    with diagnostic_stage("catalog-inventory", None, None):
+        if cache.get("schemaVersion") != 1 or set(cache["apps"]) != set(PUBLIC_IDS):
+            raise ValueError("Unexpected catalog inventory")
     counts = {}
     for slug, app_id in PUBLIC_IDS.items():
-        app = out["apps"][slug]
-        if app.get("id") != app_id:
-            raise ValueError("App ID mismatch")
-        release = app["locales"].get("sk")
-        if not release:
-            raise ValueError("Missing Slovak public release")
-        data = request("itunes.apple.com", "/lookup", {"id":app_id,"country":"sk","entity":"software"})
-        rows = data.get("results", [])
-        if len([r for r in rows if current_public(r,app_id,release)]) != 1:
-            raise ValueError("Public release and catalog differ; refresh first")
-        versions = request("api.appstoreconnect.apple.com", f"/v1/apps/{app_id}/appStoreVersions",
-                           {"filter[platform]":"IOS","filter[versionString]":release["version"],
-                            "limit":200}, token)
-        vid = published_version(get_complete(versions), release["version"])
-        locs = request("api.appstoreconnect.apple.com", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",
-                       {"limit":200}, token)
-        locale_rows = get_complete(locs)
-        locale_inventory = observed_locale_inventory(locale_rows)
-        selected = select_localizations(locale_rows, release)
+        with diagnostic_stage("app-identity", slug, None):
+            app = out["apps"][slug]
+            if app.get("id") != app_id:
+                raise ValueError("App ID mismatch")
+            release = app["locales"].get("sk")
+            if not release:
+                raise ValueError("Missing Slovak public release")
+        with diagnostic_stage("public-release", slug, None):
+            data = request("itunes.apple.com", "/lookup", {"id":app_id,"country":"sk","entity":"software"})
+            rows = data.get("results", [])
+            if (not isinstance(rows,list) or
+                    sum(isinstance(r,dict) and r.get("trackId")==app_id for r in rows)!=1 or
+                    len([r for r in rows if isinstance(r,dict) and current_public(r,app_id,release)]) != 1):
+                raise ValueError("Public release and catalog differ; refresh first")
+        with diagnostic_stage("version-list", slug, None):
+            versions = request("api.appstoreconnect.apple.com", f"/v1/apps/{app_id}/appStoreVersions",
+                               {"filter[platform]":"IOS","filter[versionString]":release["version"],
+                                "limit":200}, token)
+        with diagnostic_stage("version-selection", slug, None):
+            vid = published_version(get_complete(versions), release["version"])
+        with diagnostic_stage("localization-list", slug, None):
+            locs = request("api.appstoreconnect.apple.com", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",
+                           {"limit":200}, token)
+            locale_rows = get_complete(locs)
+        with diagnostic_stage("locale-inventory", slug, None):
+            locale_inventory = observed_locale_inventory(locale_rows)
+        with diagnostic_stage("locale-text", slug, None):
+            selected = select_localizations(locale_rows, release)
         # A complete, successful locale inventory is authoritative for this version.
         # Keep older verified history; never remove records on a failed API request.
         verified = app.setdefault("verifiedLocalizations", {})
