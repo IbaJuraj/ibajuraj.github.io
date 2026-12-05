@@ -485,4 +485,66 @@ class Tests(unittest.TestCase):
         self.assertEqual(sum(len(x) for x in runtime["en"].values()),24)
         self.assertEqual(json.loads((ROOT/"locales/pt.json").read_text())["meta"]["ogLocale"],"pt_BR")
 
+
+    def test_cloud_acceptance_evidence_is_current_and_redacted(self):
+        import copy
+        from asc_acceptance_evidence import validate_evidence
+        from language_profile import load_profile
+        public={"schemaVersion":1,"apps":{}}
+        staged={"schemaVersion":1,"apps":{}}
+        report={"appleWrites":0,"mediaCandidatePrepared":True,"catalogUpdatedLocally":False,"apps":{}}
+        stamp={"version":"1.0.0","date":"2026-12-01T10:00:00Z"}
+        missing=sorted(set(LANGUAGES)-{"sk"})
+        for slug,aid in PUBLIC_IDS.items():
+            public["apps"][slug]={"id":aid,"locales":{"sk":dict(stamp)}}
+            a=copy.deepcopy(public["apps"][slug])
+            a["verifiedLocalizations"]={"sk":{stamp["version"]:{**stamp,"source":"app-store-connect","language":"sk",
+                    "notes":"SECRET_FIXTURE_NOTE","description":"SECRET_FIXTURE_DESCRIPTION"}}}
+            a["verifiedMedia"]={"icon":{**stamp,"source":"public-app-store","image":{}},
+                "galleries":{"sk":{**stamp,"source":"app-store-connect","language":"sk","method":"asset-library",
+                                   "displayGroup":"fixture-group","images":[{}]}}}
+            staged["apps"][slug]=a
+            report["apps"][slug]={"verified":["sk"],"missing":missing,
+                "languageInventory":{"observedActive":["sk"],"missingActive":missing,
+                                     "observedPendingWeb":["fr"],"unmappedASC":["ja"]},
+                "media":{"icon":"verified","locales":{lang:({"status":"verified","count":1,"method":"asset-library","group":"fixture-group"} if lang=="sk" else {"status":"missing"}) for lang in LANGUAGES}}}
+        cfg=load_profile(ROOT)
+        summary=validate_evidence(report,public,staged,cfg)
+        self.assertEqual(set(summary),set(PUBLIC_IDS))
+        self.assertEqual(summary["jurajcalc"]["version"],"1.0.0")
+        self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],1)
+        self.assertNotIn("SECRET_FIXTURE",json.dumps(summary))
+        for mutation in ("appleWrite","staleText","staleIcon","staleGallery","held","missingSK","incompleteLocale","extraLocale","wrongID","duplicate","galleryCount","changedStorefront"):
+            with self.subTest(mutation=mutation):
+                r,p,c=copy.deepcopy((report,public,staged))
+                a=r["apps"]["jurajcalc"]; row=c["apps"]["jurajcalc"]
+                if mutation=="appleWrite":r["appleWrites"]=1
+                elif mutation=="staleText":row["verifiedLocalizations"]["sk"]["1.0.0"]["date"]="2026-11-01T00:00:00Z"
+                elif mutation=="staleIcon":row["verifiedMedia"]["icon"]["version"]="0.9"
+                elif mutation=="staleGallery":row["verifiedMedia"]["galleries"]["sk"]["version"]="0.9"
+                elif mutation=="held":a["media"]["held"]="ValueError"
+                elif mutation=="missingSK":a["verified"]=[];a["missing"]=sorted(LANGUAGES)
+                elif mutation=="incompleteLocale":a["languageInventory"]["observedActive"].append("en");a["languageInventory"]["missingActive"].remove("en")
+                elif mutation=="extraLocale":row["verifiedLocalizations"]["fr"]={}
+                elif mutation=="wrongID":row["id"]=123
+                elif mutation=="duplicate":a["verified"].append("sk")
+                elif mutation=="galleryCount":a["media"]["locales"]["sk"]["count"]=2
+                elif mutation=="changedStorefront":row["locales"]["sk"]["date"]="2026-12-02T00:00:00Z"
+                with self.assertRaises((ValueError,KeyError,TypeError)):
+                    validate_evidence(r,p,c,cfg)
+
+    def test_cloud_acceptance_workflow_is_pinned_and_nonpublishing(self):
+        w=(ROOT/".github/workflows/asc-readonly-acceptance.yml").read_text()
+        self.assertIn("workflow_dispatch:",w)
+        self.assertIn("expected_sha:",w)
+        self.assertIn('test "$GITHUB_SHA" = "$EXPECTED_SHA"',w)
+        self.assertIn("contents: read",w)
+        self.assertIn("persist-credentials: false",w)
+        for flag in ("DEPLOY_ENABLED","METADATA_ENABLED","MEDIA_ENABLED","NEWS_ENABLED"):
+            self.assertIn('test "
++flag+'" = false',w)
+        for prohibited in ("git push","deploy-pages@","upload-pages-artifact@","upload-artifact@","--mode publish","contents: write"):
+            self.assertNotIn(prohibited,w)
+        self.assertIn("python3 tools/asc_acceptance_evidence.py",w)
+
 if __name__=="__main__":unittest.main()
