@@ -1,12 +1,12 @@
 (() => {
-  const SUPPORTED = {
-    sk: "Slovenčina",
-    cs: "Čeština",
-    en: "English",
-    de: "Deutsch",
-    pl: "Polski",
-    hu: "Magyar"
-  };
+  const APPEARANCE_KEY = "ibajuraj-appearance";
+  let appearance = "auto";
+  try { const saved = localStorage.getItem(APPEARANCE_KEY); if(["auto","light","dark"].includes(saved))appearance=saved; }catch(_){}
+  const applyAppearance = () => {if(appearance==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=appearance;};
+  applyAppearance();
+  // Public projection of assets/appstore/config.json; validated by language_profile.py.
+  const LANGUAGE_PROFILE = {"sk":{"name":"Slovenčina","storefront":"sk","appleLanguage":"sk","autoLabel":"Automaticky"},"cs":{"name":"Čeština","storefront":"cz","appleLanguage":"cs","autoLabel":"Automaticky"},"en":{"name":"English","storefront":"us","appleLanguage":"en","autoLabel":"Automatic"},"de":{"name":"Deutsch","storefront":"de","appleLanguage":"de","autoLabel":"Automatisch"},"pl":{"name":"Polski","storefront":"pl","appleLanguage":"pl","autoLabel":"Automatycznie"},"hu":{"name":"Magyar","storefront":"hu","appleLanguage":"hu","autoLabel":"Automatikus"}};
+  const SUPPORTED = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.name]));
   const SK_META = {
     siteTitle: "IbaJuraj Apps",
     siteDescription: "Praktické aplikácie na každý deň – pre termíny, právnu orientáciu, výpočty a vernostné karty.",
@@ -19,8 +19,8 @@
     success: "Správa bola úspešne odoslaná. Ďakujeme.",
     error: "Správu sa nepodarilo odoslať. Skúste to, prosím, znova."
   };
-  const STOREFRONT = { sk: "sk", cs: "cz", en: "us", de: "de", pl: "pl", hu: "hu" };
-  const APPLE_LANG = { sk: "sk", cs: "cs", en: "en", de: "de", pl: "pl", hu: "hu" };
+  const STOREFRONT = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.storefront]));
+  const APPLE_LANG = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.appleLanguage]));
   const STORAGE_KEY = "ibajuraj-language";
 
   const normalizeLanguage = (value) => {
@@ -33,11 +33,12 @@
   const isPrivacyPage = /privacy\.html$/i.test(window.location.pathname);
 
   const params = new URLSearchParams(window.location.search);
-  const explicit = normalizeLanguage(params.get("lang"));
+  const explicit = params.get("lang") === "auto" ? "auto" : normalizeLanguage(params.get("lang"));
   let saved = null;
-  try { saved = normalizeLanguage(localStorage.getItem(STORAGE_KEY)); } catch (_) {}
-  const browser = normalizeLanguage(navigator.language);
-  let currentLanguage = explicit || saved || browser || "sk";
+  try { const stored = localStorage.getItem(STORAGE_KEY); saved = stored === "auto" ? "auto" : normalizeLanguage(stored); } catch (_) {}
+  const browser = (navigator.languages || [navigator.language]).map(normalizeLanguage).find(Boolean) || "en";
+  const preference = explicit || saved || "auto";
+  let currentLanguage = preference === "auto" ? browser : preference;
   let localeLoaded = currentLanguage === "sk";
   let privacyLoaded = !isPrivacyPage || currentLanguage === "sk";
   let translationFallback = false;
@@ -52,7 +53,8 @@
     language: currentLanguage,
     t,
     message,
-    supported: { ...SUPPORTED }
+    supported: { ...SUPPORTED },
+    storefronts: { ...STOREFRONT }
   };
 
   const loadLocale = async () => {
@@ -103,7 +105,7 @@
   const shouldSkipNode = (node) => {
     const parent = node.parentElement;
     if (!parent) return true;
-    return ["SCRIPT", "STYLE", "CODE", "PRE"].includes(parent.tagName);
+    return !!parent.closest("[data-fixed-language]") || ["SCRIPT", "STYLE", "CODE", "PRE"].includes(parent.tagName);
   };
 
   const translateTextNodes = () => {
@@ -119,7 +121,7 @@
   const translateAttributes = () => {
     document.querySelectorAll("[placeholder], [aria-label], [title]").forEach((element) => {
       ["placeholder", "aria-label", "title"].forEach((attribute) => {
-        if (!element.hasAttribute(attribute)) return;
+        if (element.closest("[data-fixed-language]") || !element.hasAttribute(attribute)) return;
         const value = element.getAttribute(attribute);
         const translated = locale.strings?.[String(value || "").trim()];
         if (translated) element.setAttribute(attribute, translated);
@@ -204,7 +206,7 @@
     if (document.querySelector('link[data-ibajuraj-i18n-style]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "/i18n.css?v=20261022-mobile-correction";
+    link.href = "/i18n.css?v=portal4";
     link.dataset.ibajurajI18nStyle = "true";
     document.head.appendChild(link);
   };
@@ -226,20 +228,23 @@
     select.className = "language-select";
     select.setAttribute("aria-label", locale.meta?.languageLabel || "Jazyk");
 
-    Object.entries(SUPPORTED).forEach(([code, name]) => {
+    Object.entries({auto: LANGUAGE_PROFILE[currentLanguage].autoLabel, ...SUPPORTED}).forEach(([code, name]) => {
       const option = document.createElement("option");
       option.value = code;
       option.textContent = name;
-      option.selected = code === currentLanguage;
+      if(code==="auto"){
+        option.title=t("Automaticky (podľa zariadenia)");
+        option.setAttribute("aria-label",t("Automaticky (podľa zariadenia)"));
+      }
+      option.selected = code === preference;
       select.appendChild(option);
     });
 
     select.addEventListener("change", () => {
-      const next = normalizeLanguage(select.value) || "sk";
+      const next = select.value === "auto" ? "auto" : normalizeLanguage(select.value) || "auto";
       try { localStorage.setItem(STORAGE_KEY, next); } catch (_) {}
       const url = new URL(window.location.href);
-      if (next === "sk") url.searchParams.delete("lang");
-      else url.searchParams.set("lang", next);
+      url.searchParams.set("lang", next);
       window.location.assign(url.toString());
     });
 
@@ -247,15 +252,27 @@
     navigation.appendChild(wrapper);
   };
 
+  const addAppearanceSwitcher = () => {
+    const footer=document.querySelector(".footer");
+    if(!footer || document.getElementById("site-appearance"))return;
+    const label=document.createElement("label");label.className="appearance-control";label.htmlFor="site-appearance";label.textContent=t("Vzhľad");
+    const select=document.createElement("select");select.id="site-appearance";select.className="appearance-select";
+    for(const [code,key] of [["auto","Automatický"],["light","Svetlý"],["dark","Tmavý"]]){
+      const option=document.createElement("option");option.value=code;option.textContent=t(key);select.append(option);
+    }
+    select.value=appearance;
+    select.addEventListener("change",()=>{appearance=select.value;try{localStorage.setItem(APPEARANCE_KEY,appearance);}catch(_){}applyAppearance();});
+    label.append(select);footer.append(label);
+  };
   const updateLocalizedInternalLinks = () => {
-    if (currentLanguage === "sk") return;
+    if (preference === "auto") return;
     document.querySelectorAll('a[href]').forEach((link) => {
       const raw = link.getAttribute("href");
       if (!raw) return;
       try {
         const url = new URL(raw, window.location.href);
         if (url.origin !== location.origin || raw.startsWith("#") || !(/^(\/|\/index\.html|\/privacy\.html|\/support\.html|\/news\.html|\/apps\/[^/]+\/)$/).test(url.pathname)) return;
-        url.searchParams.set("lang", currentLanguage);
+        url.searchParams.set("lang", preference);
         link.href = url.toString();
       } catch (_) {}
     });
@@ -280,6 +297,52 @@
     document.head.appendChild(xDefault);
   };
 
+  const markNavigation = () => {
+    const path = location.pathname === "/index.html" ? "/" : location.pathname;
+    document.querySelectorAll("#mobile-navigation a").forEach(a => {
+      const target = new URL(a.href, location.href);
+      if (target.origin !== location.origin) return;
+      const active = target.pathname === path || (target.pathname === "/" && path.startsWith("/apps/"));
+      if (active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  // Progressive enhancement; original legal text remains available without JS.
+  const compactPrivacy = () => {
+    if (!isPrivacyPage) return;
+    const grid = document.querySelector(".legal-grid");
+    if (!grid || grid.dataset.compact) return;
+    grid.dataset.compact = "true";
+    const cards = [...grid.querySelectorAll(".legal-card")], details = [];
+    for (const card of cards) {
+      const heading = card.querySelector("h2");
+      if (!heading) continue;
+      const d = document.createElement("details"), summary = document.createElement("summary");
+      summary.append(heading); d.append(summary);
+      const body = document.createElement("div"); body.className = "legal-content";
+      while (card.firstChild) body.append(card.firstChild);
+      d.append(body); card.append(d); details.push(d);
+    }
+    const controls = document.createElement("div"); controls.className = "privacy-controls";
+    for (const [label, open] of [["Rozbaliť všetko", true], ["Zbaliť všetko", false]]) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "button secondary"; b.textContent = t(label);
+      b.addEventListener("click", () => details.forEach(d => d.open = open));
+      controls.append(b);
+    }
+    grid.before(controls);
+    function revealHash() {
+      let id = location.hash.slice(1);
+      id = ({"lexdrive":"lex-drive","jurajcalc":"kalkulacka-2v1"})[id] || id;
+      const card = cards.find(c => c.id === id);
+      if (!card) return;
+      card.querySelector("details").open = true;
+      requestAnimationFrame(() => card.scrollIntoView({block:"start"}));
+    }
+    addEventListener("hashchange", revealHash);
+    document.querySelectorAll(".legal-quicklinks a").forEach(a=>a.addEventListener("click",()=>requestAnimationFrame(revealHash)));
+    revealHash();
+  };
   const apply = async () => {
     await loadLocale();
     await loadPrivacyLocale();
@@ -290,6 +353,7 @@
       translationFallback = true;
     }
     window.IbaJurajI18n.language = currentLanguage;
+    window.IbaJurajI18n.preference = preference;
     window.IbaJurajI18n.t = t;
     window.IbaJurajI18n.message = message;
 
@@ -301,10 +365,13 @@
     updateAppStoreLinks();
     updateLocalizedInternalLinks();
     addLanguageSwitcher();
+    addAppearanceSwitcher();
+    compactPrivacy();
+    markNavigation();
     setCanonicalAlternates();
     document.dispatchEvent(new Event("ibajuraj:language-ready"));
     if (!translationFallback) {
-      try { localStorage.setItem(STORAGE_KEY, currentLanguage); } catch (_) {}
+      if (explicit) { try { localStorage.setItem(STORAGE_KEY, preference); } catch (_) {} }
     }
   };
 
