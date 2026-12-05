@@ -124,7 +124,432 @@
           "version": "1.15.0"
         }
       },
-      "name": "Kalkulačka 2v1"
+      "name": "Kalkulačka 2v1",
+      "verifiedLocalizations": {
+        "cs": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulačka 2v1 spojuje klasickou kalkulačku a praktické procentuální výpočty v jedné jednoduché aplikaci.\nAť už potřebujete rychle spočítat běžný příklad, vypočítat procenta, slevu nebo rozdíl ceny, vše máte na jednom místě.\nKlasická kalkulačka\n• základní matematické operace\n• procenta\n• přehledné zobrazení výpočtu a výsledku\n• historie výpočtů\n• čitelné formátování velkých čísel\nProcenta\n• rychlý výpočet procent z ceny nebo hodnoty\n• okamžité zobrazení výsledné hodnoty a rozdílu\n• vlastní rychlá procenta\n• praktické použití při slevách, cenách a každodenních výpočtech\nPřizpůsobení vzhledu\n• několik barevných motivů včetně tmavých variant\n• vlastní barva tlačítek\n• alternativní ikony aplikace\n• světlý, tmavý nebo automatický vzhled\n• možnost obnovit výchozí vzhled\nKalkulačka 2v1 je navržena tak, aby byla rychlá, přehledná a pohodlná pro každodenní používání.",
+            "language": "cs",
+            "notes": "Novinky ve verzi 1.14.0\n• Srozumitelnější vysvětlení výpočtů u procent a kombinovaných operací.\n• Původní zadaný výraz zůstává viditelný i při použití procent.\n• Vylepšené zobrazování závorek a pořadí matematických operací.\n• Jednotnější formátování velkých a desetinných čísel.\n• Vylepšená Historie výpočtů.\n• Téma „Výchozí“ byla přejmenována na „Ledová“.\n• Další drobné úpravy uživatelského rozhraní a stability.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "de": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulačka 2v1 vereint einen klassischen Taschenrechner mit praktischen Prozentberechnungen in einer einfachen App.\nEgal, ob Sie schnell eine alltägliche Rechnung durchführen, Prozente berechnen, einen Rabatt ermitteln oder einen Preisunterschied feststellen möchten – alles finden Sie an einem Ort.\nKlassischer Taschenrechner\n• grundlegende Rechenoperationen\n• Prozentberechnungen\n• übersichtliche Darstellung von Rechenweg und Ergebnis\n• Berechnungsverlauf\n• gut lesbare Formatierung großer Zahlen\nProzentberechnungen\n• schnelle Berechnung von Prozenten aus einem Preis oder Wert\n• sofortige Anzeige des Endwerts und der Differenz\n• eigene Schnellprozentwerte\n• praktisch für Rabatte, Preise und alltägliche Berechnungen\nAnpassung des Erscheinungsbilds\n• mehrere Farbthemen einschließlich dunkler Varianten\n• eigene Tastenfarbe\n• alternative App-Symbole\n• heller, dunkler oder automatischer Darstellungsmodus\n• Möglichkeit, das Standarddesign wiederherzustellen\nKalkulačka 2v1 wurde so entwickelt, dass sie schnell, übersichtlich und bequem im Alltag zu verwenden ist.",
+            "language": "de",
+            "notes": "Neu in Version 1.14.0\n• Verständlichere Erklärungen bei Prozentrechnungen und kombinierten Rechenoperationen.\n• Der ursprünglich eingegebene Ausdruck bleibt auch bei Verwendung von Prozenten sichtbar.\n• Verbesserte Darstellung von Klammern und der Reihenfolge der Rechenoperationen.\n• Einheitlichere Formatierung großer Zahlen und Dezimalzahlen.\n• Verbesserter Berechnungsverlauf.\n• Das Design „Standard“ wurde in „Eisblau“ umbenannt.\n• Weitere kleinere Verbesserungen an Benutzeroberfläche und Stabilität.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "en": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Calculator 2-in-1 combines a classic calculator with practical percentage calculations in one simple app.\nWhether you need to solve a quick calculation, work out a percentage, calculate a discount, or compare values, everything is available in one place.\nClassic Calculator\n• basic arithmetic operations\n• percentage calculations\n• clear display of expressions and results\n• calculation history\n• easy-to-read formatting for large numbers\nPercentages\n• quickly calculate a percentage of any value\n• instantly see the final value and the difference\n• create your own quick percentage presets\n• useful for discounts, prices, and everyday calculations\nPersonalization\n• multiple color themes, including dark options\n• customizable button colors\n• alternative app icons\n• Light, Dark, or Automatic appearance\n• restore the default appearance at any time\nCalculator 2-in-1 is designed to be fast, clear, and comfortable to use every day.",
+            "language": "en",
+            "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "hu": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "A Számológép 2 az 1-ben egy klasszikus számológépet és praktikus százalékszámítást egyesít egy egyszerű alkalmazásban.\nAkár gyors számítást szeretnél végezni, százalékot számolni, kedvezményt meghatározni vagy értékeket összehasonlítani, mindent egy helyen megtalálsz.\nKlasszikus számológép\n• alapvető matematikai műveletek\n• százalékszámítás\n• a művelet és az eredmény áttekinthető megjelenítése\n• számítási előzmények\n• nagy számok jól olvasható formázása\nSzázalékok\n• bármilyen érték százalékának gyors kiszámítása\n• a végső érték és a különbség azonnali megjelenítése\n• saját gyors százalékértékek létrehozása\n• praktikus kedvezményekhez, árakhoz és mindennapi számításokhoz\nSzemélyre szabás\n• többféle színtéma, sötét változatokkal együtt\n• testreszabható gombszínek\n• alternatív alkalmazásikonok\n• világos, sötét vagy automatikus megjelenés\n• az alapértelmezett megjelenés bármikor visszaállítható\nA Számológép 2 az 1-ben gyors, átlátható és kényelmes mindennapi használatra készült.\n",
+            "language": "hu",
+            "notes": "Újdonságok az 1.14.0 verzióban\n• Érthetőbb magyarázatok a százalékos számításokhoz és az összetett műveletekhez.\n• A százalék használatakor az eredetileg megadott kifejezés továbbra is látható marad.\n• Javított zárójel-megjelenítés és műveleti sorrend.\n• Egységesebb nagy szám- és tizedesszám-formázás.\n• Továbbfejlesztett számítási előzmények.\n• Az „Alapértelmezett” téma neve „Jeges” lett.\n• További kisebb felhasználói felület- és stabilitási fejlesztések.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "pl": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulator 2w1 łączy klasyczny kalkulator z praktycznymi obliczeniami procentowymi w jednej prostej aplikacji.\nNiezależnie od tego, czy chcesz szybko wykonać zwykłe obliczenie, policzyć procent, rabat czy porównać wartości, wszystko znajdziesz w jednym miejscu.\nKlasyczny kalkulator\n• podstawowe działania matematyczne\n• obliczenia procentowe\n• czytelne wyświetlanie działania i wyniku\n• historia obliczeń\n• przejrzyste formatowanie dużych liczb\nProcenty\n• szybkie obliczanie procentu dowolnej wartości\n• natychmiastowe wyświetlanie wartości końcowej i różnicy\n• własne szybkie wartości procentowe\n• praktyczne zastosowanie przy rabatach, cenach i codziennych obliczeniach\nPersonalizacja\n• wiele motywów kolorystycznych, w tym warianty ciemne\n• możliwość zmiany koloru przycisków\n• alternatywne ikony aplikacji\n• jasny, ciemny lub automatyczny wygląd\n• możliwość przywrócenia domyślnego wyglądu\nKalkulator 2w1 został zaprojektowany tak, aby był szybki, czytelny i wygodny w codziennym użyciu.",
+            "language": "pl",
+            "notes": "Nowości w wersji 1.14.0\n• Czytelniejsze wyjaśnienia obliczeń procentowych i złożonych działań.\n• Pierwotnie wprowadzone wyrażenie pozostaje widoczne także przy użyciu procentów.\n• Ulepszone wyświetlanie nawiasów i kolejności wykonywania działań.\n• Bardziej spójne formatowanie dużych liczb i liczb dziesiętnych.\n• Ulepszona historia obliczeń.\n• Motyw „Domyślna” został przemianowany na „Lodowa”.\n• Dodatkowe drobne usprawnienia interfejsu i stabilności.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "sk": {
+          "1.14.0": {
+            "date": "2026-09-05T01:33:49Z",
+            "description": "Kalkulačka 2v1 spája klasickú kalkulačku a praktické percentuálne výpočty v jednej jednoduchej aplikácii.\nČi už potrebujete rýchlo spočítať bežný príklad, vypočítať percentá, zľavu alebo rozdiel ceny, všetko máte na jednom mieste.\nKlasická kalkulačka\n• základné matematické operácie\n• percentá\n• prehľadné zobrazenie výpočtu a výsledku\n• história výpočtov\n• čitateľné formátovanie veľkých čísel\nPercentá\n• rýchly výpočet percent z ceny alebo hodnoty\n• okamžité zobrazenie výslednej hodnoty a rozdielu\n• vlastné rýchle percentá\n• praktické použitie pri zľavách, cenách a každodenných výpočtoch\nPrispôsobenie vzhľadu\n• viacero farebných tém vrátane tmavých variantov\n• vlastná farba tlačidiel\n• alternatívne ikony aplikácie\n• svetlý, tmavý alebo automatický vzhľad\n• možnosť obnoviť predvolený vzhľad\nKalkulačka 2v1 je navrhnutá tak, aby bola rýchla, prehľadná a pohodlná na každodenné používanie.",
+            "language": "sk",
+            "notes": "Novinky vo verzii 1.14.0\n• Zrozumiteľnejšie vysvetlenie výpočtov pri percentách a kombinovaných operáciách.\n• Pôvodný zadaný výraz zostáva viditeľný aj pri použití percent.\n• Vylepšené zobrazovanie zátvoriek a poradia matematických operácií.\n• Jednotnejšie formátovanie veľkých a desatinných čísel.\n• Vylepšená História výpočtov.\n• Téma „Predvolená“ bola premenovaná na „Ľadová“.\n• Ďalšie drobné úpravy používateľského rozhrania a stability.",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        }
+      },
+      "verifiedMedia": {
+        "galleries": {
+          "cs": {
+            "date": "2026-09-05T01:33:49Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/69dfabc8779a40c59eb429a12eb7a749efb01e162db150d24a33fe8a747d6ee9.webp",
+                "sha256": "69dfabc8779a40c59eb429a12eb7a749efb01e162db150d24a33fe8a747d6ee9",
+                "sourceSha256": "fb4feee8450ca0381546e93e81a65684dabb22bb75b9f99ac744e57780cec8e7",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/c4c457aee1777b306f523fc14de959350ddc5ad38fb15f618232ecb40587f303.webp",
+                "sha256": "c4c457aee1777b306f523fc14de959350ddc5ad38fb15f618232ecb40587f303",
+                "sourceSha256": "7f954452b74be3d010db1e58dc9d1462255bae3dd347960baf7d4d92626880aa",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/1554aae65994bb46aff10ea9d09d7c78b8139c5c24c47c5aa78ce2973458a2bc.webp",
+                "sha256": "1554aae65994bb46aff10ea9d09d7c78b8139c5c24c47c5aa78ce2973458a2bc",
+                "sourceSha256": "a179cb534d90b7eb5c2d3e71a9de166a3e61fe86318a93484c069018bb875341",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/410577655718b2d0aef65b46a11da3bc59991ba529a410da5fd3e773c724e6d8.webp",
+                "sha256": "410577655718b2d0aef65b46a11da3bc59991ba529a410da5fd3e773c724e6d8",
+                "sourceSha256": "447ed12376cac5943efb84d1eaac96e7525e5a3d252984e31ef26b6e0d4e244b",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/d7502623686d34b07371bcb4888898a27b5b232b7759ad81a232c2751d33c16a.webp",
+                "sha256": "d7502623686d34b07371bcb4888898a27b5b232b7759ad81a232c2751d33c16a",
+                "sourceSha256": "74e9ec4c8b1a8a4294ac330982d601ee6c7de915e066a355d4c0165d2df3b28d",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/48c2aa4267d98540b1dc3c752162dad6dc0324115d85d4d2fcbaa469745de240.webp",
+                "sha256": "48c2aa4267d98540b1dc3c752162dad6dc0324115d85d4d2fcbaa469745de240",
+                "sourceSha256": "21e33aa1d224dfffc36834f1236bee2f719c0452b5dd6ffeddf86ddf9ea1b114",
+                "width": 820
+              }
+            ],
+            "language": "cs",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          },
+          "de": {
+            "date": "2026-09-05T01:33:49Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/1eed9ef85a71705b31a9cbccb021dc0549ca72da361cab3bb230b510db97e77b.webp",
+                "sha256": "1eed9ef85a71705b31a9cbccb021dc0549ca72da361cab3bb230b510db97e77b",
+                "sourceSha256": "1ca8f7fd624a25744aa6daa854f254d5b96e45fd01ef3a3dbe9646742aae2be4",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/287f8f0bda54c2eee2d8994e5eedc7474697027905ac78b0ff2eef30aed18a9d.webp",
+                "sha256": "287f8f0bda54c2eee2d8994e5eedc7474697027905ac78b0ff2eef30aed18a9d",
+                "sourceSha256": "fa313b8b5958ca4d90aad926296681c97bff4e9df7fdb66d4cac60da175f18d4",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/62cff122fc673762508fd257c824c836b32617f4b48890faf3b11bb7d00ca556.webp",
+                "sha256": "62cff122fc673762508fd257c824c836b32617f4b48890faf3b11bb7d00ca556",
+                "sourceSha256": "616dd6bd8d74e9f230fc2fbc811dd5fd15aff28e7e8439af27ba8f8e7d2bbf46",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/bd3656ff50d969063aeb9130fd84364fbccde8251b9dd9568cf7629af57092d9.webp",
+                "sha256": "bd3656ff50d969063aeb9130fd84364fbccde8251b9dd9568cf7629af57092d9",
+                "sourceSha256": "c1dd972b873743bcf3f09d80b9dd351ac0e2a1e98f25d173e01e3b2e0baab62a",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/44562565f26115bbdaf8d854928c39d4b9a970836b3915041577cbdbbf03b5c3.webp",
+                "sha256": "44562565f26115bbdaf8d854928c39d4b9a970836b3915041577cbdbbf03b5c3",
+                "sourceSha256": "20a5fdbe904676d336d688ef327dad306a2ec00776db1685e01dd9038a3699fe",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/7146a95dd71153264dba920bde4d9c3db32ac5aad48759515bdda8965ca9d7b4.webp",
+                "sha256": "7146a95dd71153264dba920bde4d9c3db32ac5aad48759515bdda8965ca9d7b4",
+                "sourceSha256": "4021e8bdf6d3dd6e2e5b41c588b41a49a842cfaa14cb8288695889a196690a6e",
+                "width": 820
+              }
+            ],
+            "language": "de",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          },
+          "en": {
+            "date": "2026-09-05T01:33:49Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/95dc121146805528a84d49f6f177f83972c85f64cd0ef237a82ca77eadb3132d.webp",
+                "sha256": "95dc121146805528a84d49f6f177f83972c85f64cd0ef237a82ca77eadb3132d",
+                "sourceSha256": "e831ed9ac90a9ad8fa84c0adae12d30b55a00a5ac8c90b81f1004a4e2e1b61f5",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/cc257e167caa42d34ee6e6488d5868d6126af6806aa67d9a0382ec3047dc9777.webp",
+                "sha256": "cc257e167caa42d34ee6e6488d5868d6126af6806aa67d9a0382ec3047dc9777",
+                "sourceSha256": "6c4a34cfd3f3678512e51404ad0d2ef3c27cabd15fa49d185d0add68393ef550",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/3e8c2931a81a73cb7822045d6fe584aaf2ae07484365eebacf84d7266fdf4dc0.webp",
+                "sha256": "3e8c2931a81a73cb7822045d6fe584aaf2ae07484365eebacf84d7266fdf4dc0",
+                "sourceSha256": "64af7c9cfa5972fdcdb44f78a1091446d79cd4929b2b920dcbad26c45b1e88ff",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/2f25f50cb1b5459c6efbe4af571311dfe42d1a40f2394880f74f9fc8e25940ed.webp",
+                "sha256": "2f25f50cb1b5459c6efbe4af571311dfe42d1a40f2394880f74f9fc8e25940ed",
+                "sourceSha256": "a8f6592a8a3804dcfd3ddf0c23da4fbf0c29b721886db9495266615aead7e90c",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/12693a07167612c78ec03589990ae84ca23fff207b021a0324bf295a06e62c43.webp",
+                "sha256": "12693a07167612c78ec03589990ae84ca23fff207b021a0324bf295a06e62c43",
+                "sourceSha256": "8ccfb394a6f1cad7768b2f243b2d42e74521d207f2ee4884583253244f21934e",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/e854c6bea4dfa6f55da798990b1a4e08027a70cb48fc5b4c683eaf956db09f49.webp",
+                "sha256": "e854c6bea4dfa6f55da798990b1a4e08027a70cb48fc5b4c683eaf956db09f49",
+                "sourceSha256": "588a3daa4f7f01a2ce96299c494072ce84982fba62ade3f820ca32a60e210c82",
+                "width": 820
+              }
+            ],
+            "language": "en",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          },
+          "hu": {
+            "date": "2026-09-05T01:33:49Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/10ec9292b4676f6b137f38e21ef20b3f7701d6561dbce763b726bf110d1e3d0a.webp",
+                "sha256": "10ec9292b4676f6b137f38e21ef20b3f7701d6561dbce763b726bf110d1e3d0a",
+                "sourceSha256": "e97e89b0c619e589352e6d57badcc43dc4abec84164e7b6cb7dfbc112dae62e3",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/d14191e83f68d3c273bef05d38b4f87c02c2a9e3c1f91a89ca91926cc3747cca.webp",
+                "sha256": "d14191e83f68d3c273bef05d38b4f87c02c2a9e3c1f91a89ca91926cc3747cca",
+                "sourceSha256": "60e7cc0b85a6f675cade0e3bbb076ccc7c702ca5767be93d7a7b7755ae8a77c1",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/8734a6533ca8231171521a0fa220a86bbd2f7b2df0b3f16e2d029615e231a221.webp",
+                "sha256": "8734a6533ca8231171521a0fa220a86bbd2f7b2df0b3f16e2d029615e231a221",
+                "sourceSha256": "b522463b567424ae85e9166b3f711f15e904f10bda630138394e175fb36f7b5f",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/1317e9595638b7e0e2aba1575f4d19aaa75bcbc57cb6c00f288c694b08778d75.webp",
+                "sha256": "1317e9595638b7e0e2aba1575f4d19aaa75bcbc57cb6c00f288c694b08778d75",
+                "sourceSha256": "0b9f7aacb5f9909ccbf2104bb803f15218026252e2b95b3d1d016d9f48c009a9",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/c2f3d11f7900bc02c0890307f9434ee5dbfa31b54f1b09b0504e4b030129f1d8.webp",
+                "sha256": "c2f3d11f7900bc02c0890307f9434ee5dbfa31b54f1b09b0504e4b030129f1d8",
+                "sourceSha256": "eafe4c9d3046219cbe854311cf8309c6afd1ff48045f0f50fae339fa68b6b99d",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/fa4018a2fec80c4e8dec02816dd257510c668efef582066a9df8324aa831e64d.webp",
+                "sha256": "fa4018a2fec80c4e8dec02816dd257510c668efef582066a9df8324aa831e64d",
+                "sourceSha256": "d3a1cb80a15e8304c32d498c0eae220b7341131a9294a13eae8ea8c42ffef8d8",
+                "width": 820
+              }
+            ],
+            "language": "hu",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          },
+          "pl": {
+            "date": "2026-09-05T01:33:49Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/54382cb5d5aa00de46f80ce06cbbaf8a2539a312f2ecf9bc67ae5b981e6711bd.webp",
+                "sha256": "54382cb5d5aa00de46f80ce06cbbaf8a2539a312f2ecf9bc67ae5b981e6711bd",
+                "sourceSha256": "4414fd99275146288b6dccd91221c99736cbfb8603f05db7823478eab145b25b",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/b68bc6225aac6b9da214241e014dd2c4662cbf91d896dca0b0fea6488518b7d5.webp",
+                "sha256": "b68bc6225aac6b9da214241e014dd2c4662cbf91d896dca0b0fea6488518b7d5",
+                "sourceSha256": "62dbc678635e220207008398745b909bcde1ffa3305d5e538bbd39da5674bd6a",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/9747af79ce5ac47b95263c7b63cf3b58e4202979e922f2bbd46e0d24e2d1bb33.webp",
+                "sha256": "9747af79ce5ac47b95263c7b63cf3b58e4202979e922f2bbd46e0d24e2d1bb33",
+                "sourceSha256": "488642b8a9a1268207cd6ad44415c793ae84fad9368756c117ad5155147dffe3",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/3ea1c0f6332fdedb26831ff8695c4a41d5f6c51bdc3b204bcaaed13da8e35478.webp",
+                "sha256": "3ea1c0f6332fdedb26831ff8695c4a41d5f6c51bdc3b204bcaaed13da8e35478",
+                "sourceSha256": "5c40ea2039d85d374d49ea7a00e494103ff82b8d8c1b3c07bbad41a39a779ff4",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/9e5808e9233572754f14ca5c5e0173280480ee0e5a688f7070926a32433973e4.webp",
+                "sha256": "9e5808e9233572754f14ca5c5e0173280480ee0e5a688f7070926a32433973e4",
+                "sourceSha256": "2612de9892a4ea97011d00334dd02e0a7b14c4c7801687d5712c04628c990cb6",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/4b4daef2d812a508667b0c03cdf35c5c48067d944d35ec7e7cb8f32b0cf3e33f.webp",
+                "sha256": "4b4daef2d812a508667b0c03cdf35c5c48067d944d35ec7e7cb8f32b0cf3e33f",
+                "sourceSha256": "1d8a2532e9c628bdfd86b62a4b7a181c6cfee70342828fee5a30ebcdf172b41b",
+                "width": 820
+              }
+            ],
+            "language": "pl",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          },
+          "sk": {
+            "date": "2026-09-05T01:33:49Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/5c2ad9ba33a7de7d84f36289aed7f1b4bc2e49e9103354ecff6d917dd82a42fe.webp",
+                "sha256": "5c2ad9ba33a7de7d84f36289aed7f1b4bc2e49e9103354ecff6d917dd82a42fe",
+                "sourceSha256": "ba13fbda7a03b054e9e11f7326fba66cf4a81b8f47ff172a13d320b39a16ca4e",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/30eac381c9c9b81400cf31219c8e683ca9e420abf226481546802e4c35f8bdf5.webp",
+                "sha256": "30eac381c9c9b81400cf31219c8e683ca9e420abf226481546802e4c35f8bdf5",
+                "sourceSha256": "7d1047b3f8dd24565c16b6b559570fdfc80bb362cc71c9605b741dfdf7770c01",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/474f7f66ec2c6a488aec749e795578748a0d6f26bf1e8291889f0d2c2ab75ea9.webp",
+                "sha256": "474f7f66ec2c6a488aec749e795578748a0d6f26bf1e8291889f0d2c2ab75ea9",
+                "sourceSha256": "f8de2442b6f99c54c0102b297578470939758072eb0e26fafd1d45bc419f958d",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/a0a9ce4f67d76572c2c62e56f2689d0e9f6cd17003d1a9c5aa044b183998fb12.webp",
+                "sha256": "a0a9ce4f67d76572c2c62e56f2689d0e9f6cd17003d1a9c5aa044b183998fb12",
+                "sourceSha256": "2c73836752305f10728f6659622953f1b98b39a56ab62918dae63bb06c3071fa",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/002eca227107d9fb208e5c48ecf30f95c186b97ab01f0380271360acf6f5462d.webp",
+                "sha256": "002eca227107d9fb208e5c48ecf30f95c186b97ab01f0380271360acf6f5462d",
+                "sourceSha256": "e3755e77349f361b70cf589b15f6f295f085727026ea97347067891c2bf9a9c8",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/jurajcalc/16ab2339bae49f86131976065aff47eddb388af799bec54f4b57f22bc79843c6.webp",
+                "sha256": "16ab2339bae49f86131976065aff47eddb388af799bec54f4b57f22bc79843c6",
+                "sourceSha256": "7f983cd2ea565c109a7e9a3aa6b387b850e12341fc9d157fde1448695d5def98",
+                "width": 820
+              }
+            ],
+            "language": "sk",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.14.0"
+          }
+        },
+        "icon": {
+          "date": "2026-09-05T01:33:49Z",
+          "image": {
+            "height": 512,
+            "path": "assets/appstore/verified-media/jurajcalc/fde85bd17b3c11f2b1c843edabbafc92c6e5c0e47ce99240d4315a68d136136b.jpg",
+            "sha256": "fde85bd17b3c11f2b1c843edabbafc92c6e5c0e47ce99240d4315a68d136136b",
+            "width": 512
+          },
+          "source": "public-app-store",
+          "version": "1.14.0"
+        }
+      }
     },
     "lexdrive": {
       "id": 6794546464,
@@ -160,7 +585,76 @@
           "version": "1.25.0"
         }
       },
-      "name": "Lex Drive"
+      "name": "Lex Drive",
+      "verifiedLocalizations": {
+        "sk": {
+          "1.25.0": {
+            "date": "2026-11-15T20:48:14Z",
+            "description": "Lex Drive – dopravné priestupky, právne predpisy a praktické situácie prehľadne na jednom mieste.\n\nPotrebujete rýchlo zistiť, aké pravidlá platia v konkrétnej dopravnej situácii, aké povinnosti má vodič alebo ktoré právne ustanovenie sa vzťahuje na daný priestupok?\n\nLex Drive vám pomôže zorientovať sa v dopravných predpisoch, vyhľadávať právne informácie a porozumieť ich praktickému významu.\n\nČO V APLIKÁCII NÁJDETE\n\n• Dopravné priestupky a správne delikty s právnou kvalifikáciou.\n• Pravidlá cestnej premávky a povinnosti vodičov.\n• Povinnosti držiteľov a prevádzkovateľov vozidiel.\n• Taxislužbu, cestnú dopravu a súvisiace predpisy.\n• Pobyt cudzincov a súvisiace priestupky.\n• Diaľničné známky, mýto, PZP a technické kontroly.\n• Právne ustanovenia, sankcie a súvisiace zákony.\n• Praktické vysvetlenia a prepojenia medzi jednotlivými právnymi informáciami.\n\nRÝCHLE VYHĽADÁVANIE\n\nVyhľadávajte podľa bežných výrazov, názvov priestupkov, konkrétnych situácií, paragrafov alebo odborných skratiek, napríklad ADR a OBU.\n\nNemusíte vždy poznať presné číslo zákona alebo ustanovenia.\n\nPREHĽADNÉ USPORIADANIE\n\nAplikácia obsahuje štyri hlavné časti:\n\n• Domov – rýchly prístup k vyhľadávaniu a najdôležitejším funkciám.\n• Situácie – praktické dopravné situácie a ich vysvetlenia.\n• Priestupky – prehľad priestupkov, právnych kvalifikácií a sankcií.\n• Knižnica – právne predpisy a súvisiace ustanovenia.\n\nHISTÓRIA A OBĽÚBENÉ\n\nČasto používané informácie si môžete uložiť medzi Obľúbené. História vám umožní vrátiť sa k predtým otvoreným výsledkom.\n\nVYBRANÉ INFORMÁCIE AJ OFFLINE\n\nČasť právneho obsahu je dostupná aj bez internetového pripojenia. Užitočné informácie tak môžete mať poruke aj v teréne.\n\nDÔLEŽITÉ UPOZORNENIE\n\nLex Drive je nezávislá informačná pomôcka. Nenahrádza oficiálne znenie právnych predpisov, právne poradenstvo ani rozhodnutie príslušného orgánu.\n\nPri posudzovaní konkrétneho prípadu je rozhodujúce znenie právnych predpisov účinné k príslušnému dátumu.",
+            "language": "sk",
+            "notes": "Verzia 1.25.0 prináša prehľadnejšie používateľské prostredie a jednoduchší prístup k dopravným predpisom.\n\n**Novinky a vylepšenia:**\n- Nové rozbaľovacie karty pre PZP, technickú a emisnú kontrolu.\n- Prehľadnejšie spracovanie zadržania vodičského preukazu, osvedčenia o evidencii a tabuliek s evidenčným číslom.\n- Rýchlejšie prechody medzi súvisiacimi priestupkami a právnymi ustanoveniami.\n- Zrozumiteľnejšie rozlíšenie policajných pokút a sankcií okresného úradu.\n- Nová možnosť nahlásiť problém priamo z vybraných kariet s automatickým uvedením identifikátora karty.\n- Vylepšené vyhľadávanie, navigácia a používateľská prehľadnosť.\n- Opravy chýb a zvýšenie stability aplikácie.\n\nĎakujeme, že používate Lex Drive.",
+            "source": "app-store-connect",
+            "version": "1.25.0"
+          }
+        }
+      },
+      "verifiedMedia": {
+        "galleries": {
+          "sk": {
+            "date": "2026-11-15T20:48:14Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/lexdrive/17bb73b0b19fe895e77f12f1606c49a4fdf70faa71364d9b2d937ccd47626e2f.webp",
+                "sha256": "17bb73b0b19fe895e77f12f1606c49a4fdf70faa71364d9b2d937ccd47626e2f",
+                "sourceSha256": "4cdc848088ecd0438658c23514e4e2ef18ea7a6053b0091764af4b5e3f3eb22d",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/lexdrive/e095b60a474edaac41151441287d746ca5a36906754c6227546c650d27b2475d.webp",
+                "sha256": "e095b60a474edaac41151441287d746ca5a36906754c6227546c650d27b2475d",
+                "sourceSha256": "147ba9e5f3f6fc2351b455bd6b47a7a70e20b58e788879f746e2f849bba7a5eb",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/lexdrive/aa5b0197b790dd3537bede59648eeb52e7330895f852bc9f4ee43f8f95df8e22.webp",
+                "sha256": "aa5b0197b790dd3537bede59648eeb52e7330895f852bc9f4ee43f8f95df8e22",
+                "sourceSha256": "dcb9a8c3af049460c67e5ebcef35725ce063e068f46fea7cab9d607b902a7065",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/lexdrive/be0b4ccf178a0337e0aa5eee84bf18155343f5c1205855821020af5e91baa68a.webp",
+                "sha256": "be0b4ccf178a0337e0aa5eee84bf18155343f5c1205855821020af5e91baa68a",
+                "sourceSha256": "a28cae64e44f6d9577b3afbe52b0d7a6f51f95ba96f64495bac4a445873071f1",
+                "width": 820
+              }
+            ],
+            "language": "sk",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.25.0"
+          }
+        },
+        "icon": {
+          "date": "2026-11-15T20:48:14Z",
+          "image": {
+            "height": 512,
+            "path": "assets/appstore/verified-media/lexdrive/e31438c36d12c6b505fb4baea8574105f25b7df16a8ae78b2ce7c7160f289ecf.jpg",
+            "sha256": "e31438c36d12c6b505fb4baea8574105f25b7df16a8ae78b2ce7c7160f289ecf",
+            "width": 512
+          },
+          "source": "public-app-store",
+          "version": "1.25.0"
+        }
+      }
     },
     "penazenka-kariet": {
       "id": 6779166726,
@@ -196,7 +690,288 @@
           "version": "1.5.4"
         }
       },
-      "name": "Peňaženka Kariet"
+      "name": "Peňaženka Kariet",
+      "verifiedLocalizations": {
+        "cs": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Mějte své věrnostní a zákaznické karty vždy po ruce v jedné přehledné aplikaci.\n\nPeněženka Karet vám umožňuje uložit karty, které běžně nosíte v peněžence, a mít je pohodlně dostupné přímo v iPhonu. Karty si můžete jednoduše uspořádat, zobrazit potřebný čárový nebo QR kód a rychle najít tu, kterou právě potřebujete.\n\nSdílejte vybrané karty s rodinou nebo přáteli pomocí odkazu a přijaté karty si jednoduše přidejte do své Peněženky Karet.\n\nDíky společným peněženkám můžete vybrané karty sdílet také dlouhodobě. Vaše osobní karty přitom zůstávají oddělené a pod vaší kontrolou.\n\nSynchronizace přes iCloud pomáhá udržovat vaše údaje dostupné a aktuální na vašich zařízeních.\n\nPeněženka Karet podporuje slovenštinu, češtinu, angličtinu, němčinu, polštinu a maďarštinu. Jazyk si můžete zvolit přímo v aplikaci nebo ponechat automatické nastavení podle systému.\n\nHlavní funkce:\n• ukládání věrnostních a zákaznických karet,\n• čárové a QR kódy připravené k použití,\n• jednoduchá organizace karet,\n• sdílení jednotlivých karet,\n• společné peněženky,\n• synchronizace přes iCloud,\n• podpora šesti jazyků,\n• důraz na soukromí a jednoduché používání.\n\nMějte své karty vždy tam, kde je potřebujete – ve svém iPhonu.\n",
+            "language": "cs",
+            "notes": "Verze 1.5.4 přináší především vylepšení stability, sdílení a lokalizace.\nVylepšili jsme:\nsdílení karet a sdílených peněženek,\npřijímání pozvánek a práci s kódy pozvánek,\nsynchronizaci přes iCloud a související chování aplikace,\npřeklady a konzistenci textů v podporovaných jazycích,\nrozpoznávání karet, včetně opravy pro Terranova,\ntechnickou stabilitu aplikace a interní testy.\nSoučástí verze je také několik menších úprav uživatelského rozhraní a navigace.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "de": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Bewahren Sie Ihre Kunden- und Treuekarten übersichtlich in einer einzigen App auf und haben Sie sie jederzeit griffbereit.\n\nMit Card Wallet können Sie die Karten speichern, die Sie normalerweise in Ihrer Geldbörse mitführen, und bequem direkt auf Ihrem iPhone darauf zugreifen. Organisieren Sie Ihre Karten, zeigen Sie den benötigten Barcode oder QR-Code an und finden Sie schnell die Karte, die Sie gerade brauchen.\n\nTeilen Sie ausgewählte Karten per Link mit Familie oder Freunden und fügen Sie empfangene Karten ganz einfach direkt zu Card Wallet hinzu.\n\nMit gemeinsamen Wallets können Sie ausgewählte Karten auch dauerhaft teilen. Ihre persönlichen Karten bleiben dabei getrennt und unter Ihrer Kontrolle.\n\nDie iCloud-Synchronisierung hilft dabei, Ihre Daten auf Ihren Geräten verfügbar und aktuell zu halten.\n\nCard Wallet unterstützt Slowakisch, Tschechisch, Englisch, Deutsch, Polnisch und Ungarisch. Sie können die Sprache direkt in der App auswählen oder die automatische Einstellung entsprechend Ihren Systemeinstellungen verwenden.\n\nHauptfunktionen:\n• Speichern von Kunden- und Treuekarten,\n• Barcodes und QR-Codes sofort einsatzbereit,\n• einfache Organisation Ihrer Karten,\n• Teilen einzelner Karten,\n• gemeinsame Wallets,\n• iCloud-Synchronisierung,\n• Unterstützung für sechs Sprachen,\n• Fokus auf Datenschutz und einfache Bedienung.\n\nIhre Karten immer dort, wo Sie sie brauchen – auf Ihrem iPhone.\n",
+            "language": "de",
+            "notes": "Version 1.5.4 bringt Verbesserungen bei Stabilität, Teilen und Lokalisierung.\nVerbessert wurden:\ndas Teilen von Karten und gemeinsamen Wallets,\ndas Annehmen von Einladungen und die Verarbeitung von Einladungscodes,\ndie iCloud-Synchronisierung und das damit verbundene Verhalten,\nÜbersetzungen und die Konsistenz der Texte in den unterstützten Sprachen,\ndie Kartenerkennung, einschließlich einer Korrektur für Terranova,\ndie technische Stabilität und interne Tests.\nAußerdem enthält diese Version mehrere kleinere Verbesserungen an Benutzeroberfläche und Navigation.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "en": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Keep all your loyalty and customer cards within easy reach in one clear and convenient app.\n\nCard Wallet lets you store the cards you would normally carry in your physical wallet and keep them easily accessible on your iPhone. Organize your cards, display the required barcode or QR code, and quickly find the card you need.\n\nShare selected cards with family or friends using a link, and easily add received cards directly to your Card Wallet.\n\nWith shared wallets, you can also share selected cards on an ongoing basis. Your personal cards remain separate and under your control.\n\niCloud synchronization helps keep your data available and up to date across your devices.\n\nCard Wallet supports Slovak, Czech, English, German, Polish, and Hungarian. You can choose the language directly in the app or leave it set to automatically follow your system settings.\n\nMain features:\n• storage for loyalty and customer cards,\n• barcodes and QR codes ready to use,\n• simple card organization,\n• sharing of individual cards,\n• shared wallets,\n• iCloud synchronization,\n• support for six languages,\n• focus on privacy and ease of use.\n\nKeep your cards where you need them most – on your iPhone.\n",
+            "language": "en",
+            "notes": "Version 1.5.4 brings improvements to stability, sharing, and localization.\nWe improved:\ncard sharing and shared wallets,\ninvitation acceptance and invite code handling,\niCloud synchronization and related behavior,\ntranslations and text consistency across supported languages,\ncard recognition, including a fix for Terranova,\ntechnical stability and internal test coverage.\nThis version also includes several smaller user interface and navigation improvements.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "hu": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Tartsd hűség- és vásárlói kártyáidat mindig kéznél egyetlen áttekinthető alkalmazásban.\n\nA Card Wallet segítségével elmentheted azokat a kártyákat, amelyeket egyébként a pénztárcádban hordanál, és kényelmesen elérheted őket közvetlenül az iPhone-odon. Egyszerűen rendszerezheted a kártyáidat, megjelenítheted a szükséges vonalkódot vagy QR-kódot, és gyorsan megtalálhatod azt a kártyát, amelyre éppen szükséged van.\n\nOszd meg kiválasztott kártyáidat családtagjaiddal vagy barátaiddal egy hivatkozás segítségével, a kapott kártyákat pedig egyszerűen add hozzá közvetlenül a Card Wallethez.\n\nA közös pénztárcákkal kiválasztott kártyáidat hosszabb távon is megoszthatod. Személyes kártyáid eközben elkülönítve és a saját irányításod alatt maradnak.\n\nAz iCloud-szinkronizálás segít abban, hogy adataid elérhetők és naprakészek maradjanak az eszközeiden.\n\nA Card Wallet támogatja a szlovák, cseh, angol, német, lengyel és magyar nyelvet. A nyelvet közvetlenül az alkalmazásban választhatod ki, vagy használhatod a rendszerbeállításokat követő automatikus módot.\n\nFőbb funkciók:\n• hűség- és vásárlói kártyák tárolása,\n• használatra kész vonalkódok és QR-kódok,\n• a kártyák egyszerű rendszerezése,\n• egyes kártyák megosztása,\n• közös pénztárcák,\n• iCloud-szinkronizálás,\n• hat nyelv támogatása,\n• hangsúly az adatvédelemre és az egyszerű használatra.\n\nTartsd kártyáidat mindig ott, ahol szükséged van rájuk – az iPhone-odon.\n",
+            "language": "hu",
+            "notes": "Az 1.5.4 -es verzió stabilitási, megosztási és lokalizációs fejlesztéseket tartalmaz.\nFejlesztettük:\na kártyák és megosztott tárcák megosztását,\na meghívások elfogadását és a meghívókódok kezelését,\naz iCloud-szinkronizálást és a kapcsolódó működést,\na fordításokat és a szövegek egységességét a támogatott nyelveken,\na kártyafelismerést, beleértve a Terranova javítását,\naz alkalmazás technikai stabilitását és belső tesztjeit.\nA verzió emellett több kisebb felhasználói felület- és navigációs javítást is tartalmaz.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "pl": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Miej wszystkie swoje karty lojalnościowe i karty klienta zawsze pod ręką w jednej przejrzystej aplikacji.\n\nCard Wallet pozwala przechowywać karty, które zwykle nosisz w portfelu, i wygodnie korzystać z nich bezpośrednio na iPhonie. Łatwo uporządkuj swoje karty, wyświetl potrzebny kod kreskowy lub kod QR i szybko znajdź kartę, której właśnie potrzebujesz.\n\nUdostępniaj wybrane karty rodzinie lub znajomym za pomocą linku, a otrzymane karty łatwo dodawaj bezpośrednio do Card Wallet.\n\nDzięki wspólnym portfelom możesz również udostępniać wybrane karty na stałe. Twoje prywatne karty pozostają oddzielone i pod Twoją kontrolą.\n\nSynchronizacja z iCloud pomaga utrzymywać dane dostępne i aktualne na Twoich urządzeniach.\n\nCard Wallet obsługuje język słowacki, czeski, angielski, niemiecki, polski i węgierski. Język możesz wybrać bezpośrednio w aplikacji lub pozostawić ustawienie automatyczne zgodne z ustawieniami systemu.\n\nNajważniejsze funkcje:\n• przechowywanie kart lojalnościowych i kart klienta,\n• gotowe do użycia kody kreskowe i kody QR,\n• łatwa organizacja kart,\n• udostępnianie pojedynczych kart,\n• wspólne portfele,\n• synchronizacja z iCloud,\n• obsługa sześciu języków,\n• nacisk na prywatność i łatwość obsługi.\n\nMiej swoje karty zawsze tam, gdzie ich potrzebujesz – na swoim iPhonie.\n",
+            "language": "pl",
+            "notes": "Wersja 1.5.4 wprowadza ulepszenia stabilności, udostępniania i lokalizacji.\nUlepszyliśmy:\nudostępnianie kart i współdzielonych portfeli,\nprzyjmowanie zaproszeń i obsługę kodów zaproszeń,\nsynchronizację iCloud oraz związane z nią działanie aplikacji,\ntłumaczenia i spójność tekstów w obsługiwanych językach,\nrozpoznawanie kart, w tym poprawkę dla Terranova,\nstabilność techniczną i wewnętrzne testy aplikacji.\nTa wersja zawiera także kilka mniejszych usprawnień interfejsu i nawigacji.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "sk": {
+          "1.5.4": {
+            "date": "2026-09-17T14:42:59Z",
+            "description": "Majte svoje vernostné a zákaznícke karty vždy poruke v jednej prehľadnej aplikácii.\n\nPeňaženka Kariet vám umožňuje uložiť karty, ktoré bežne nosíte v peňaženke, a mať ich pohodlne dostupné priamo v iPhone. Karty si môžete jednoducho organizovať, zobraziť potrebný čiarový alebo QR kód a rýchlo nájsť tú, ktorú práve potrebujete.\n\nZdieľajte vybrané karty s rodinou alebo priateľmi prostredníctvom odkazu a prijaté karty si jednoducho pridajte do svojej Peňaženky Kariet.\n\nVďaka spoločným peňaženkám môžete vybrané karty zdieľať aj dlhodobo. Vaše osobné karty pritom zostávajú oddelené a pod vašou kontrolou.\n\nSynchronizácia cez iCloud pomáha udržiavať vaše údaje dostupné a aktuálne na vašich zariadeniach.\n\nPeňaženka Kariet podporuje slovenčinu, češtinu, angličtinu, nemčinu, poľštinu a maďarčinu. Jazyk si môžete zvoliť priamo v aplikácii alebo ponechať automatické nastavenie podľa systému.\n\nHlavné funkcie:\n• uloženie vernostných a zákazníckych kariet,\n• čiarové a QR kódy pripravené na použitie,\n• jednoduchá organizácia kariet,\n• zdieľanie jednotlivých kariet,\n• spoločné peňaženky,\n• synchronizácia cez iCloud,\n• podpora šiestich jazykov,\n• dôraz na súkromie a jednoduché používanie.\n\nMajte svoje karty vždy tam, kde ich potrebujete – vo svojom iPhone.\n",
+            "language": "sk",
+            "notes": "Verzia 1.5.4 prináša najmä zlepšenia stability, zdieľania a lokalizácie.\nVylepšili sme:\nzdieľanie kariet a zdieľaných peňaženiek,\nprijímanie pozvánok a prácu s pozývacími kódmi,\nsynchronizáciu a správanie pri práci s iCloudom,\npreklady a konzistenciu textov v podporovaných jazykoch,\nrozpoznávanie kariet, vrátane opravy pre značku Terranova,\ntechnickú stabilitu aplikácie a interné testy.\nSúčasťou verzie sú aj viaceré menšie opravy používateľského rozhrania a navigácie.",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        }
+      },
+      "verifiedMedia": {
+        "galleries": {
+          "cs": {
+            "date": "2026-09-17T14:42:59Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/f669db74ce9f668a6bec0e5a86d0b13e4c86881ba2f9b981a21d4286d49b4771.webp",
+                "sha256": "f669db74ce9f668a6bec0e5a86d0b13e4c86881ba2f9b981a21d4286d49b4771",
+                "sourceSha256": "14dd9d146436248ec529831db080a78ef73cf9a15216a60816756605b851880c",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/2d9f796983c6e8d179056450acae60624f31f2031409909449873a389c84e170.webp",
+                "sha256": "2d9f796983c6e8d179056450acae60624f31f2031409909449873a389c84e170",
+                "sourceSha256": "016b542434a1d55912ffde3464d0d54dfbc47e79460bce11a78f5e46d08099dc",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/3459c00a8eab834aec6c85fe7a74407d70224a535ea0c72a9e55d0e867f28c73.webp",
+                "sha256": "3459c00a8eab834aec6c85fe7a74407d70224a535ea0c72a9e55d0e867f28c73",
+                "sourceSha256": "611df90d7989eea26830833ad355b7cd23b98e6f03bfbf9a330795fca8810db1",
+                "width": 820
+              }
+            ],
+            "language": "cs",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          },
+          "de": {
+            "date": "2026-09-17T14:42:59Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/4ed0058776ef4cda6bdadbcfa2f9d2c3f99bab6619c7ea5bcd2ce93290a7b91c.webp",
+                "sha256": "4ed0058776ef4cda6bdadbcfa2f9d2c3f99bab6619c7ea5bcd2ce93290a7b91c",
+                "sourceSha256": "8e1f94b3b075d52567e9c4d56f177bb1447d4f4a6c87139629dab64a01821af9",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/807e2ab520dbbc3c648607bda990c5e191a30689829ef825c67056755a43baa3.webp",
+                "sha256": "807e2ab520dbbc3c648607bda990c5e191a30689829ef825c67056755a43baa3",
+                "sourceSha256": "1db534253becd71a01a36bb97f6f77bdb435c864b921e00c7ae2be28e5dbb7e1",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/56862a3d2dac1e8865162b19d01a479126f74379552a951030e6174e0e4d9714.webp",
+                "sha256": "56862a3d2dac1e8865162b19d01a479126f74379552a951030e6174e0e4d9714",
+                "sourceSha256": "61af29bf1815ce6e41492aff786ca6e73347fd3b34a4ddb1ddb423c8eafd947f",
+                "width": 820
+              }
+            ],
+            "language": "de",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          },
+          "en": {
+            "date": "2026-09-17T14:42:59Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/771647a07ecbdf52b49f4e82feedf0da5eaa2c73c39232e309c393745378d1a9.webp",
+                "sha256": "771647a07ecbdf52b49f4e82feedf0da5eaa2c73c39232e309c393745378d1a9",
+                "sourceSha256": "9a1e8de1c00b19c560334dc3e6e6713698cf3724a68c56989aa88e6e95f6c629",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/a59b33a28d87c10c3dd6145e9beb8446463d159e926b4721a1f4f89f5ac66f3f.webp",
+                "sha256": "a59b33a28d87c10c3dd6145e9beb8446463d159e926b4721a1f4f89f5ac66f3f",
+                "sourceSha256": "ad6c8856d2988b4925599b44ffe926052c15cc55705679b7c950c617ba5b91f1",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/0f92dde9220950ff98b471ac84a5712e3706bd626466e5761e33f72374672638.webp",
+                "sha256": "0f92dde9220950ff98b471ac84a5712e3706bd626466e5761e33f72374672638",
+                "sourceSha256": "7d55bb7a68014d8e8af1bad6363a620ba5991b9eec6a456441e4ffea19ea556e",
+                "width": 820
+              }
+            ],
+            "language": "en",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          },
+          "hu": {
+            "date": "2026-09-17T14:42:59Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/fe7e93da93ecf4b743567c95aa1663c9dfcec5c2277f9faedefdc54837a11e59.webp",
+                "sha256": "fe7e93da93ecf4b743567c95aa1663c9dfcec5c2277f9faedefdc54837a11e59",
+                "sourceSha256": "0d128fcdb63a680cc34a7fd66dae87108ddb6c502f55181b9b64eafe17dff657",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/cf33b2b00a3b01822ccb6164f5a1753ee57f831b366444e1f4898304c642b334.webp",
+                "sha256": "cf33b2b00a3b01822ccb6164f5a1753ee57f831b366444e1f4898304c642b334",
+                "sourceSha256": "be9e38ab7bd1a0b2eee606a012defe19c3ea37365071c7ae65123e32b33ef512",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/b86b6f9c42f0cbca7ab88ef47e566d8e558273508e3ec4b1e56f274b4849bbfd.webp",
+                "sha256": "b86b6f9c42f0cbca7ab88ef47e566d8e558273508e3ec4b1e56f274b4849bbfd",
+                "sourceSha256": "489b1b79cab37e6d4c7e767c545cf1f0de4906242bd3971c478c8867033afd4a",
+                "width": 820
+              }
+            ],
+            "language": "hu",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          },
+          "pl": {
+            "date": "2026-09-17T14:42:59Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/d9c0e6cff219f38e97d29cf1aa830c5dd28912c286ad5c251db1a265aab4ebc1.webp",
+                "sha256": "d9c0e6cff219f38e97d29cf1aa830c5dd28912c286ad5c251db1a265aab4ebc1",
+                "sourceSha256": "d0a66b1496a3c826babc3219feb36530de49ba1202dfcad61b6b2f6611612643",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/e5ba527b9fc51d2ae26537fd7059fc8317c898e6af2622a6275bf1beb20b89d5.webp",
+                "sha256": "e5ba527b9fc51d2ae26537fd7059fc8317c898e6af2622a6275bf1beb20b89d5",
+                "sourceSha256": "08a70a622fb74f73eb7ec5cf0490ccdf5b5642d4cd52be9fcc64ae94f96180df",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/94742888611aa7edd681bea77671a5feb643ca714786a67afe2cbdc52fc35c57.webp",
+                "sha256": "94742888611aa7edd681bea77671a5feb643ca714786a67afe2cbdc52fc35c57",
+                "sourceSha256": "5bbcd64bc14310ccf12a15f7909ad40363f4db57c284c9d595f43bf29314ac76",
+                "width": 820
+              }
+            ],
+            "language": "pl",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          },
+          "sk": {
+            "date": "2026-09-17T14:42:59Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/4bbc29f243129a72849ac4ee18c5016fe99a6661569c50093af1817ac0d21b32.webp",
+                "sha256": "4bbc29f243129a72849ac4ee18c5016fe99a6661569c50093af1817ac0d21b32",
+                "sourceSha256": "7ad4aca115a48890ab667f9c4ec68282a1ff077ca117ccd21c9f2386db639ec9",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/31e7182ac4cd3e85ed075b14032bedb47502d776105aeecd903e755288899cf3.webp",
+                "sha256": "31e7182ac4cd3e85ed075b14032bedb47502d776105aeecd903e755288899cf3",
+                "sourceSha256": "0b0597b889023d3403896a36afc971c4442f1714a46200388db14aa9a6433a90",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/penazenka-kariet/f8a2100ee971fc569bad94d6a4816f9b3596249b6ae8eb18d2596e0a9a0c3380.webp",
+                "sha256": "f8a2100ee971fc569bad94d6a4816f9b3596249b6ae8eb18d2596e0a9a0c3380",
+                "sourceSha256": "3823c23898da2efddb702551c7445ba750186c35d5ea1b2aebc5f2c50f4d7cc1",
+                "width": 820
+              }
+            ],
+            "language": "sk",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.5.4"
+          }
+        },
+        "icon": {
+          "date": "2026-09-17T14:42:59Z",
+          "image": {
+            "height": 512,
+            "path": "assets/appstore/verified-media/penazenka-kariet/ecebcd93616b938d7884eb2d70633875ee374b389798dd8deddf999e806bb785.jpg",
+            "sha256": "ecebcd93616b938d7884eb2d70633875ee374b389798dd8deddf999e806bb785",
+            "width": 512
+          },
+          "source": "public-app-store",
+          "version": "1.5.4"
+        }
+      }
     },
     "strazca-terminov": {
       "id": 6779741336,
@@ -242,7 +1017,84 @@
           "version": "1.62.0"
         }
       },
-      "name": "Strážca Termínov"
+      "name": "Strážca Termínov",
+      "verifiedLocalizations": {
+        "sk": {
+          "1.61.0": {
+            "date": "2026-10-08T15:10:35Z",
+            "description": "Strážca Termínov je osobný administratívny asistent, ktorý vám pomáha mať dôležité termíny, dokumenty a povinnosti na jednom mieste.\nNamiesto poznámok, kalendára a viacerých aplikácií môžete prehľadne evidovať veci, na ktoré nechcete zabudnúť.\nV Strážcovi Termínov môžete sledovať napríklad:\nvozidlá, technické a emisné kontroly či diaľničné známky,\nPZP, havarijné a ďalšie poistenia,\nosobné doklady a dokumenty,\nzáruky a doklady o kúpe,\nzmluvy, služby, predplatné a viazanosti,\npracovné povinnosti, školenia a oprávnenia,\nzdravotné termíny,\nvlastné termíny a opakované povinnosti.\nAplikácia vás upozorní na blížiace sa a zmeškané termíny a na domovskej obrazovke zvýrazní to, čomu je vhodné venovať pozornosť.\nDokumenty a záznamy môžete priraďovať osobám, vozidlám a skupinám, napríklad Osobné, Rodina alebo Firma. Vďaka tomu zostáva evidencia prehľadná aj pri väčšom množstve údajov.\nK dispozícii je tiež globálne vyhľadávanie, kategórie, widgety, zálohy a export údajov.\nSúkromie a zabezpečenie\nAplikáciu môžete chrániť pomocou Face ID alebo vlastného PIN-u aplikácie. Synchronizácia cez iCloud pomáha udržiavať údaje dostupné na vašich zariadeniach.\nStrážca Termínov je navrhnutý tak, aby vám pripomenul dôležité veci v správny čas a zároveň zostal jednoduchý na každodenné používanie.",
+            "language": "sk",
+            "notes": "Nová verzia zlepšuje zdieľanie skupín a spoluprácu medzi členmi.\n\n• spoľahlivejšie vytváranie a prijímanie pozvánok\n• vylepšená synchronizácia obsahu zdieľaných skupín\n• opravy prenosu vozidiel, termínov a ďalších spoločných údajov\n• lepšie obnovenie synchronizácie pri dočasnom probléme s iCloudom\n• vylepšená stabilita a ďalšie opravy chýb",
+            "source": "app-store-connect",
+            "version": "1.61.0"
+          },
+          "1.62.0": {
+            "date": "2026-11-28T23:45:52Z",
+            "description": "Majte dôležité termíny, dokumenty a vozidlá na jednom mieste.\n\n• Doklady, poistenia, zmluvy a záruky\n• Upozornenia na termíny a povinnosti\n• Tachometer, servisná knižka a kniha jázd\n• Tankovanie, spotreba a náklady\n• Osobné a zdieľané skupiny\n• iCloud, widgety, zálohy a export\n• Ochrana pomocou Face ID alebo PIN-u\n\nMenej starostí. Viac prehľadu.",
+            "language": "sk",
+            "notes": "• Tachometer a história kilometrov\n• Servisná knižka a servisné intervaly\n• Kniha jázd, tankovanie a spotreba\n• Evidencia nákladov a faktúr\n• Vylepšený dizajn a stabilita",
+            "source": "app-store-connect",
+            "version": "1.62.0"
+          }
+        }
+      },
+      "verifiedMedia": {
+        "galleries": {
+          "sk": {
+            "date": "2026-11-28T23:45:52Z",
+            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/strazca-terminov/00f2ecee4b4c1391c657624de2ef1597d69125d53a6b961f1ff17ac6a716be1a.webp",
+                "sha256": "00f2ecee4b4c1391c657624de2ef1597d69125d53a6b961f1ff17ac6a716be1a",
+                "sourceSha256": "9121224dad724458aa2701f76c6360fa640e765e2926128293174d3c4ebf411a",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/strazca-terminov/6f1554d2ee1c40f036be83bd493fa1ac0b6bda97ad964d621b56f5a7eb12004a.webp",
+                "sha256": "6f1554d2ee1c40f036be83bd493fa1ac0b6bda97ad964d621b56f5a7eb12004a",
+                "sourceSha256": "7568e38d3e561af421df7aff5e1095413b3f4e51961874bda61b6521ccb7524e",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/strazca-terminov/e93cd549cabb6bba2b40bdcd72e9ef7b739921ec7815e2aab7017cd7ecb875ff.webp",
+                "sha256": "e93cd549cabb6bba2b40bdcd72e9ef7b739921ec7815e2aab7017cd7ecb875ff",
+                "sourceSha256": "021d44929acb8b91cbb23e5d4ff49e037d4e4452a6b852838ece354e48a39480",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1775,
+                "path": "assets/appstore/verified-media/strazca-terminov/0e3bc2e6bb0f88d593fd50cad780f9aa773345cb7e4387e6bd2410b54bf8476e.webp",
+                "sha256": "0e3bc2e6bb0f88d593fd50cad780f9aa773345cb7e4387e6bd2410b54bf8476e",
+                "sourceSha256": "d16240ec56866054acca92916290577f7cdfc56f3b84bdcb63401be625acc6bc",
+                "width": 820
+              }
+            ],
+            "language": "sk",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.62.0"
+          }
+        },
+        "icon": {
+          "date": "2026-11-28T23:45:52Z",
+          "image": {
+            "height": 512,
+            "path": "assets/appstore/verified-media/strazca-terminov/e61eb3ce4e5c739e3dda44fedcf806d51d5297acd138362c203480808a7cead6.jpg",
+            "sha256": "e61eb3ce4e5c739e3dda44fedcf806d51d5297acd138362c203480808a7cead6",
+            "width": 512
+          },
+          "source": "public-app-store",
+          "version": "1.62.0"
+        }
+      }
     }
   },
   "schemaVersion": 1

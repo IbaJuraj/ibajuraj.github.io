@@ -1,0 +1,91 @@
+name: ASC read-only cloud acceptance
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Confirm private read-only acceptance (no publication)
+        type: boolean
+        default: false
+        required: true
+      expected_sha:
+        description: Exact reviewed main commit (40 lowercase hexadecimal characters)
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: portal-pages
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: asc-publication
+    steps:
+      - name: Require production publication and scheduled ASC sync disabled
+        env:
+          DEPLOY_ENABLED: ${{ vars.ENABLE_PORTAL_PAGES_DEPLOY }}
+          METADATA_ENABLED: ${{ vars.ENABLE_ASC_METADATA_SYNC }}
+          MEDIA_ENABLED: ${{ vars.ENABLE_ASC_MEDIA_SYNC }}
+          NEWS_ENABLED: ${{ vars.ENABLE_TELEGRAM_RELEASES }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -eu
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_SHA" = "$EXPECTED_SHA"
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$DEPLOY_ENABLED" = false
+          test "$METADATA_ENABLED" = false
+          test "$MEDIA_ENABLED" = false
+          test "$NEWS_ENABLED" = false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Confirm reviewed checkout and current main tip
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          remote="$(git ls-remote --exit-code origin refs/heads/main)"
+          test "$remote" = "$(printf '%s\trefs/heads/main' "$GITHUB_SHA")"
+          test -z "$(git status --porcelain --untracked-files=all)"
+      - name: Read current public release metadata
+        run: python3 tools/sync_appstore.py
+      - name: Read exact published ASC metadata and media
+        env:
+          ENABLE_ASC_METADATA_SYNC: 'true'
+          ENABLE_ASC_MEDIA_SYNC: 'true'
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PUBLICATION_PRIVATE_KEY }}
+          ASC_KEY_ID: ${{ secrets.ASC_PUBLICATION_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_PUBLICATION_ISSUER_ID }}
+        run: |
+          umask 077
+          python3 tools/asc_catalog_sync.py > "$RUNNER_TEMP/asc-acceptance.json"
+      - name: Validate exact release evidence without ASC credentials
+        run: python3 tools/asc_acceptance_evidence.py
+      - name: Optimize and validate local candidate without ASC credentials
+        run: |
+          python3 -m venv "$RUNNER_TEMP/asc-acceptance-venv"
+          "$RUNNER_TEMP/asc-acceptance-venv/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-media.txt
+          "$RUNNER_TEMP/asc-acceptance-venv/bin/python" tools/asc_media_optimize.py
+          python3 tools/test_portal.py
+          node --check portal.js
+          node --check i18n.js
+          node --check script.js
+      - name: Confirm no changes outside candidate assets
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          paths=subprocess.check_output(["git","diff","--name-only","HEAD","-z"]).split(b"\0")
+          paths+=subprocess.check_output(["git","ls-files","--others","--exclude-standard","-z"]).split(b"\0")
+          assert all(not p or p.startswith(b"assets/appstore/") for p in paths)
+          print("Local candidate only; no GitHub write, Pages deploy, Apple write or Telegram send")
+          PY
+      - name: Recheck reviewed main tip (no remote write)
+        run: |
+          set -eu
+          remote="$(git ls-remote --exit-code origin refs/heads/main)"
+          test "$remote" = "$(printf '%s\trefs/heads/main' "$GITHUB_SHA")"
+          echo "Acceptance checkout and main tip matched at both checks."

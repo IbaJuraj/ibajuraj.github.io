@@ -7,8 +7,10 @@ SLUG = "strazca-terminov"
 NEW = {"version": "1.62.0", "date": "2026-11-28T12:00:00Z", "notes": "• Tachometer\n• Kniha jázd"}
 def state():
     return {"schemaVersion": 1, "apps": {SLUG: {"last": BASELINE.copy(), "pending": None}}}
+def verified(release):
+    return {"sk": {release["version"]: dict(release, source="app-store-connect", language="sk")}}
 def catalog(release=NEW):
-    return {"schemaVersion": 1, "apps": {SLUG: {"id": 6779741336, "locales": {"sk": release.copy()}},
+    return {"schemaVersion": 1, "apps": {SLUG: {"id": 6779741336, "locales": {"sk": release.copy()}, "verifiedLocalizations": verified(release)},
             "lexdrive": {"id": 6794546464, "locales": {"sk": NEW.copy()}}}}
 
 class Tests(unittest.TestCase):
@@ -82,6 +84,7 @@ class Tests(unittest.TestCase):
                 self.assertIsNone(candidate(data, st, slug))
                 data["apps"][slug]["locales"]["sk"] = dict(NEW, version="99.0.0",
                     date="2099-01-01T00:00:00Z", notes="• Nová funkcia")
+                data["apps"][slug]["verifiedLocalizations"] = verified(data["apps"][slug]["locales"]["sk"])
                 release, message = candidate(data, st, slug)
                 self.assertEqual(message, name + " 99.0.0\n\n• Nová funkcia")
                 events = []
@@ -109,6 +112,20 @@ class Tests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     candidate(data, st, slug)
 
+    def test_unverified_or_wrong_locale_holds_new_release(self):
+        for change in (None, {"language": "en"}, {"version": "1.61.0"}, {"date": "2026-10-01T00:00:00Z"}):
+            data = catalog()
+            app = data["apps"][SLUG]
+            if change is None:
+                del app["verifiedLocalizations"]
+            else:
+                app["verifiedLocalizations"]["sk"][NEW["version"]].update(change)
+            with self.assertRaises(ValueError):
+                candidate(data, state(), SLUG)
+        data = catalog()
+        data["apps"][SLUG]["locales"]["sk"]["notes"] = "English fallback"
+        self.assertIn("Tachometer", candidate(data, state(), SLUG)[1])
+
     def test_committed_inventory_matches_public_config(self):
         cfg = json.loads((ROOT / "assets/appstore/config.json").read_text())
         st = json.loads(STATE.read_text())
@@ -117,6 +134,32 @@ class Tests(unittest.TestCase):
         for slug, record in st["apps"].items():
             self.assertGreaterEqual(version_key(record["last"]["version"]), version_key(BASELINES[slug]["version"]))
             self.assertGreaterEqual(timestamp(record["last"]["date"]), timestamp(BASELINES[slug]["date"]))
+
+
+    def test_reconciled_calculator_release_is_not_resent(self):
+        # The production ledger already recorded this public release. Keep its
+        # floor even though exact Slovak metadata for it still needs ASC review.
+        st = json.loads(STATE.read_text())
+        recorded = {"version": "1.15.0", "date": "2026-12-04T13:50:39Z"}
+        last = st["apps"]["jurajcalc"]["last"]
+        self.assertGreaterEqual(version_key(last["version"]), version_key(recorded["version"]))
+        self.assertGreaterEqual(timestamp(last["date"]), timestamp(recorded["date"]))
+        snapshot = {"schemaVersion": 1, "apps": {"jurajcalc": {
+            "id": APPS["jurajcalc"][0], "locales": {"sk": dict(recorded, notes="unverified storefront fallback")},
+            "verifiedLocalizations": {"sk": {"1.14.0": {
+                "source": "app-store-connect", "language": "sk", "version": "1.14.0",
+                "date": "2026-09-05T01:33:49Z", "notes": "historical exact notes"}}}}}}
+        # Never clear the real ledger; use a synthetic copy for the pure test.
+        copy_state = json.loads(json.dumps(st))
+        copy_state["apps"]["jurajcalc"]["pending"] = None
+        before = json.dumps(copy_state, sort_keys=True)
+        self.assertIsNone(candidate(snapshot, copy_state, "jurajcalc"))
+        self.assertEqual(json.dumps(copy_state, sort_keys=True), before)
+        # A later version without exact current Slovak evidence still holds.
+        snapshot["apps"]["jurajcalc"]["locales"]["sk"] = {
+            "version": "9999.0.0", "date": "2099-01-01T00:00:00Z", "notes": "unverified"}
+        with self.assertRaises(ValueError):
+            candidate(snapshot, copy_state, "jurajcalc")
 
 if __name__ == "__main__":
     unittest.main()

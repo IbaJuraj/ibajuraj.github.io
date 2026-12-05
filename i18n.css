@@ -7,10 +7,10 @@
 .language-select {
   appearance: none;
   -webkit-appearance: none;
-  min-height: 42px;
+  min-height: var(--control-height);
   padding: 0.55rem 2.05rem 0.55rem 0.8rem;
   border: 1px solid rgba(32, 55, 88, 0.12);
-  border-radius: 999px;
+  border-radius: var(--control-radius);
   background:
     linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 15px) 50% / 5px 5px no-repeat,
     linear-gradient(135deg, currentColor 50%, transparent 50%) calc(100% - 11px) 50% / 5px 5px no-repeat,
@@ -41,13 +41,14 @@
 
   .language-select {
     width: 100%;
-    min-height: 46px;
+    min-height: var(--control-height);
   }
 }
 
 @media(max-width:960px) {
   .language-switcher {border-top:1px solid #dbe4f1;padding-top:12px;margin-top:8px;}
-  .language-select {min-height:46px;background-color:#fff;border-color:#c8d6e9;}
+  .language-select {min-height:var(--control-height);background-color:#fff;border-color:#c8d6e9;}
 }
 
-@media(prefers-color-scheme:dark){.language-switcher{border-color:var(--line)}.language-select,.language-select:hover{background-color:var(--surface-solid);color:var(--text);border-color:var(--line)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .language-switcher{border-color:var(--line)}:root:not([data-theme="light"]) .language-select,:root:not([data-theme="light"]) .language-select:hover{background-color:var(--surface-solid);color:var(--text);border-color:var(--line)}}
+:root[data-theme="dark"] .language-switcher{border-color:var(--line)}:root[data-theme="dark"] .language-select,:root[data-theme="dark"] .language-select:hover{background-color:var(--surface-solid);color:var(--text);border-color:var(--line)}

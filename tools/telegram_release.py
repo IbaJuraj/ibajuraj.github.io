@@ -8,6 +8,7 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
+from public_release_observation import require_current
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +62,10 @@ def candidate(catalog, state, slug):
     version, date = release["version"], release["date"]
     if version_key(version) <= version_key(last["version"]) or timestamp(date) <= timestamp(last["date"]):
         return None
-    notes = release.get("notes")
+    verified = app.get("verifiedLocalizations", {}).get("sk", {}).get(version, {})
+    if (verified.get("source"), verified.get("language"), verified.get("version"), verified.get("date")) != ("app-store-connect", "sk", version, date):
+        raise ValueError("Verified Slovak localization missing; notification held")
+    notes = verified.get("notes")
     if not isinstance(notes, str) or not notes.strip():
         raise ValueError("Missing release notes; no notification sent")
     # Keep the published text verbatim; do not translate, truncate or summarize.
@@ -160,6 +164,15 @@ def main():
             continue
         if os.environ.get("ENABLE_TELEGRAM_RELEASES") != "true":
             raise ValueError("Public publishing is disabled")
+        try:
+            require_current(json.loads(os.environ.get("PUBLIC_RELEASE_OBSERVATION", "{}")),
+                            slug, APPS[slug][0], release, os.environ.get("GITHUB_RUN_ID"),
+                            os.environ.get("GITHUB_RUN_ATTEMPT"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            # A stale/missing observation must hold only this app; never advance its ledger.
+            print(f"{slug}: release held; current public observation required", file=sys.stderr)
+            blocked = True
+            continue
         token, chat = credentials("TELEGRAM_RELEASE_CHAT_ID")
         info = api(token, "getChat", {"chat_id": chat})
         if info.get("type") != "channel":

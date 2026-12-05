@@ -2,7 +2,7 @@
   const loadI18n = () => {
     if (document.querySelector('script[data-ibajuraj-i18n]')) return;
     const script = document.createElement("script");
-    script.src = "/i18n.js?v=20261022-mobile-correction";
+    script.src = "/i18n.js?v=portal3";
     script.defer = true;
     script.dataset.ibajurajI18n = "true";
     document.head.appendChild(script);
@@ -121,6 +121,15 @@
     };
 
     if (form) {
+      // Omit only empty optional values; retain required fields and spam controls.
+      form.addEventListener("formdata", event => {
+        for(const name of ["email","zariadenie_a_ios","verzia_aplikacie","predmet"]){
+          const value=String(event.formData.get(name)||"").trim();
+          if(value && !(name==="zariadenie_a_ios" && messageTypeSelect?.value!=="Technický problém")){
+            event.formData.set(name,value);
+          }else event.formData.delete(name);
+        }
+      });
       const parameters = new URLSearchParams(window.location.search);
       const appWasSet = selectKnownValue(appSelect, parameters.get("app"), appAliases);
       const typeWasSet = selectKnownValue(messageTypeSelect, parameters.get("type"), typeAliases);
@@ -150,9 +159,18 @@
       updateMessageSubject();
     }
 
+    const messageInput=document.getElementById("message");
+    const messageCount=document.getElementById("message-count");
+    const updateCount=()=>{if(messageInput&&messageCount)messageCount.textContent=messageInput.value.length+" / 2000";};
+    messageInput?.addEventListener("input",updateCount);
+    form?.addEventListener("reset",()=>setTimeout(updateCount,0));
+    updateCount();
     if (form && submit && label && status) {
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
+        if(submit.disabled)return;
+        if(!form.reportValidity())return;
+        if(messageInput && messageInput.value.trim().length<10){messageInput.focus();status.textContent=i18nText("Stručne opíšte svoju otázku alebo problém…");status.className="form-status error";return;}
         updateMessageSubject();
         status.textContent = "";
         status.className = "form-status";
@@ -284,6 +302,7 @@
         });
       }catch(_){/* No unverifiable substitutes */ }
     };
+    document.addEventListener("ibajuraj:gallery-fallback",loadOfficialScreenshots);
     loadOfficialScreenshots();
 
   });
