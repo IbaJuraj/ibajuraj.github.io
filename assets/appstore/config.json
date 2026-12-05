@@ -3,22 +3,63 @@
     {
       "slug": "strazca-terminov",
       "id": 6779741336,
-      "name": "Strážca Termínov"
+      "name": "Strážca Termínov",
+      "uiLanguageEvidence": {
+        "status": "source-inventory",
+        "version": "1.62.1",
+        "revision": "B153 R59 NativeTest",
+        "languages": [
+          "cs",
+          "en",
+          "sk"
+        ],
+        "sha256": "cdf30ff6844a525ca6d721310a04864cd7e9362c358afcf9b7bbcf3c2de7942f"
+      }
     },
     {
       "slug": "lexdrive",
       "id": 6794546464,
-      "name": "Lex Drive"
+      "name": "Lex Drive",
+      "uiLanguageEvidence": {
+        "status": "unknown",
+        "reason": "B332 R12K4 no lproj or xcstrings; knownRegions en/Base is not proof of actual UI language."
+      }
     },
     {
       "slug": "jurajcalc",
       "id": 6777232702,
-      "name": "Kalkulačka 2v1"
+      "name": "Kalkulačka 2v1",
+      "uiLanguageEvidence": {
+        "status": "source-inventory",
+        "version": "1.15.0",
+        "revision": "B66 R17",
+        "languages": [
+          "cs",
+          "de",
+          "en",
+          "es",
+          "fr",
+          "hr",
+          "hu",
+          "it",
+          "nl",
+          "pl",
+          "pt",
+          "ro",
+          "ru",
+          "sk"
+        ],
+        "sha256": "38766d62fc135b8adc0d862c2b30d032d9d3da9eaa3d1191ee5368193a794736"
+      }
     },
     {
       "slug": "penazenka-kariet",
       "id": 6779166726,
-      "name": "Peňaženka Kariet"
+      "name": "Peňaženka Kariet",
+      "uiLanguageEvidence": {
+        "status": "unknown",
+        "reason": "Exact current app source language inventory unavailable."
+      }
     }
   ],
   "storefronts": {
@@ -28,5 +69,133 @@
     "de": "de",
     "pl": "pl",
     "hu": "hu"
+  },
+  "languageProfile": {
+    "sk": {
+      "name": "Slovenčina",
+      "ascLocale": "sk",
+      "storefront": "sk",
+      "appleLanguage": "sk",
+      "autoLabel": "Automaticky",
+      "webStatus": "active",
+      "mappingEvidence": "existing-news02"
+    },
+    "cs": {
+      "name": "Čeština",
+      "ascLocale": "cs",
+      "storefront": "cz",
+      "appleLanguage": "cs",
+      "autoLabel": "Automaticky",
+      "webStatus": "active",
+      "mappingEvidence": "existing-news02"
+    },
+    "en": {
+      "name": "English",
+      "ascLocale": "en-US",
+      "storefront": "us",
+      "appleLanguage": "en",
+      "autoLabel": "Automatic",
+      "webStatus": "active",
+      "mappingEvidence": "existing-news02"
+    },
+    "de": {
+      "name": "Deutsch",
+      "ascLocale": "de-DE",
+      "storefront": "de",
+      "appleLanguage": "de",
+      "autoLabel": "Automatisch",
+      "webStatus": "active",
+      "mappingEvidence": "existing-news02"
+    },
+    "pl": {
+      "name": "Polski",
+      "ascLocale": "pl",
+      "storefront": "pl",
+      "appleLanguage": "pl",
+      "autoLabel": "Automatycznie",
+      "webStatus": "active",
+      "mappingEvidence": "existing-news02"
+    },
+    "hu": {
+      "name": "Magyar",
+      "ascLocale": "hu",
+      "storefront": "hu",
+      "appleLanguage": "hu",
+      "autoLabel": "Automatikus",
+      "webStatus": "active",
+      "mappingEvidence": "existing-news02"
+    },
+    "es": {
+      "name": "Español",
+      "ascLocale": "es-ES",
+      "storefront": null,
+      "appleLanguage": "es",
+      "autoLabel": "Automático",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    },
+    "fr": {
+      "name": "Français",
+      "ascLocale": "fr-FR",
+      "storefront": null,
+      "appleLanguage": "fr",
+      "autoLabel": "Automatique",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    },
+    "hr": {
+      "name": "Hrvatski",
+      "ascLocale": "hr",
+      "storefront": null,
+      "appleLanguage": "hr",
+      "autoLabel": "Automatski",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    },
+    "it": {
+      "name": "Italiano",
+      "ascLocale": "it",
+      "storefront": null,
+      "appleLanguage": "it",
+      "autoLabel": "Automatico",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    },
+    "nl": {
+      "name": "Nederlands",
+      "ascLocale": "nl-NL",
+      "storefront": null,
+      "appleLanguage": "nl",
+      "autoLabel": "Automatisch",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    },
+    "pt": {
+      "name": "Português (Brasil)",
+      "ascLocale": "pt-BR",
+      "storefront": null,
+      "appleLanguage": "pt",
+      "autoLabel": "Automático",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    },
+    "ro": {
+      "name": "Română",
+      "ascLocale": "ro",
+      "storefront": null,
+      "appleLanguage": "ro",
+      "autoLabel": "Automat",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    },
+    "ru": {
+      "name": "Русский",
+      "ascLocale": "ru",
+      "storefront": null,
+      "appleLanguage": "ru",
+      "autoLabel": "Автоматически",
+      "webStatus": "pending",
+      "mappingEvidence": "calc-b66-pilot"
+    }
   }
 }

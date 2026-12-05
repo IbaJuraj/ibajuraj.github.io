@@ -4,14 +4,9 @@
   try { const saved = localStorage.getItem(APPEARANCE_KEY); if(["auto","light","dark"].includes(saved))appearance=saved; }catch(_){}
   const applyAppearance = () => {if(appearance==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=appearance;};
   applyAppearance();
-  const SUPPORTED = {
-    sk: "Slovenčina",
-    cs: "Čeština",
-    en: "English",
-    de: "Deutsch",
-    pl: "Polski",
-    hu: "Magyar"
-  };
+  // Public projection of assets/appstore/config.json; validated by language_profile.py.
+  const LANGUAGE_PROFILE = {"sk":{"name":"Slovenčina","storefront":"sk","appleLanguage":"sk","autoLabel":"Automaticky"},"cs":{"name":"Čeština","storefront":"cz","appleLanguage":"cs","autoLabel":"Automaticky"},"en":{"name":"English","storefront":"us","appleLanguage":"en","autoLabel":"Automatic"},"de":{"name":"Deutsch","storefront":"de","appleLanguage":"de","autoLabel":"Automatisch"},"pl":{"name":"Polski","storefront":"pl","appleLanguage":"pl","autoLabel":"Automatycznie"},"hu":{"name":"Magyar","storefront":"hu","appleLanguage":"hu","autoLabel":"Automatikus"}};
+  const SUPPORTED = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.name]));
   const SK_META = {
     siteTitle: "IbaJuraj Apps",
     siteDescription: "Praktické aplikácie na každý deň – pre termíny, právnu orientáciu, výpočty a vernostné karty.",
@@ -24,8 +19,8 @@
     success: "Správa bola úspešne odoslaná. Ďakujeme.",
     error: "Správu sa nepodarilo odoslať. Skúste to, prosím, znova."
   };
-  const STOREFRONT = { sk: "sk", cs: "cz", en: "us", de: "de", pl: "pl", hu: "hu" };
-  const APPLE_LANG = { sk: "sk", cs: "cs", en: "en", de: "de", pl: "pl", hu: "hu" };
+  const STOREFRONT = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.storefront]));
+  const APPLE_LANG = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.appleLanguage]));
   const STORAGE_KEY = "ibajuraj-language";
 
   const normalizeLanguage = (value) => {
@@ -58,7 +53,8 @@
     language: currentLanguage,
     t,
     message,
-    supported: { ...SUPPORTED }
+    supported: { ...SUPPORTED },
+    storefronts: { ...STOREFRONT }
   };
 
   const loadLocale = async () => {
@@ -109,7 +105,7 @@
   const shouldSkipNode = (node) => {
     const parent = node.parentElement;
     if (!parent) return true;
-    return ["SCRIPT", "STYLE", "CODE", "PRE"].includes(parent.tagName);
+    return !!parent.closest("[data-fixed-language]") || ["SCRIPT", "STYLE", "CODE", "PRE"].includes(parent.tagName);
   };
 
   const translateTextNodes = () => {
@@ -125,7 +121,7 @@
   const translateAttributes = () => {
     document.querySelectorAll("[placeholder], [aria-label], [title]").forEach((element) => {
       ["placeholder", "aria-label", "title"].forEach((attribute) => {
-        if (!element.hasAttribute(attribute)) return;
+        if (element.closest("[data-fixed-language]") || !element.hasAttribute(attribute)) return;
         const value = element.getAttribute(attribute);
         const translated = locale.strings?.[String(value || "").trim()];
         if (translated) element.setAttribute(attribute, translated);
@@ -232,7 +228,7 @@
     select.className = "language-select";
     select.setAttribute("aria-label", locale.meta?.languageLabel || "Jazyk");
 
-    Object.entries({auto: ({sk:"Automaticky",cs:"Automaticky",en:"Automatic",de:"Automatisch",pl:"Automatycznie",hu:"Automatikus"})[currentLanguage], ...SUPPORTED}).forEach(([code, name]) => {
+    Object.entries({auto: LANGUAGE_PROFILE[currentLanguage].autoLabel, ...SUPPORTED}).forEach(([code, name]) => {
       const option = document.createElement("option");
       option.value = code;
       option.textContent = name;

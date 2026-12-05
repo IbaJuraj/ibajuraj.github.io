@@ -400,4 +400,54 @@ class Tests(unittest.TestCase):
             data=json.loads((ROOT/f"locales/{lang}.json").read_text())
             for key in ("Najnovšie aktualizácie","História aktualizácií","Centrum podpory","Ukážky aplikácie"):
                 self.assertTrue(data["strings"].get(key),(lang,key))
+
+    def test_language_profile_projection_and_readiness(self):
+        from language_profile import load_profile, validate, active_asc_languages
+        cfg=load_profile(ROOT)
+        report=validate(ROOT)
+        self.assertEqual(set(report),set(cfg["languageProfile"]))
+        self.assertEqual(len(report),14)
+        self.assertEqual(active_asc_languages(cfg),LANGUAGES)
+        pending={lang for lang,r in report.items() if r["webStatus"]=="pending"}
+        self.assertEqual(pending,{"es","fr","hr","it","nl","pt","ro","ru"})
+        self.assertTrue(all(report[lang]["missing"] for lang in pending))
+        self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
+        self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
+        self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
+        for a in cfg["apps"]:
+            if a["slug"]=="jurajcalc":
+                self.assertEqual(set(a["uiLanguageEvidence"]["languages"]),set(report))
+
+    def test_exact_locale_inventory_reports_without_activation(self):
+        from language_profile import observed_locale_inventory
+        def row(code):return {"type":"appStoreVersionLocalizations","attributes":{"locale":code}}
+        result=observed_locale_inventory([row(x) for x in ("sk","en-US","pt-BR","es-ES","ja","pt-PT")])
+        self.assertEqual(result["observedActive"],["en","sk"])
+        self.assertEqual(result["observedPendingWeb"],["es","pt"])
+        self.assertEqual(result["unmappedASC"],["ja","pt-PT"])
+        self.assertNotIn("pt",LANGUAGES)
+        for codes in (["sk","sk"],["es-ES","es-ES"],["<script>"],[None]):
+            with self.assertRaises(ValueError):
+                observed_locale_inventory([row(x) for x in codes])
+
+    def test_support_language_policy_and_pending_help(self):
+        from language_profile import load_profile, POLICY_KEYS
+        cfg=load_profile(ROOT)
+        support=(ROOT/"support.html").read_text(encoding="utf-8")
+        home=(ROOT/"index.html").read_text(encoding="utf-8")
+        news=(ROOT/"news.html").read_text(encoding="utf-8")
+        for page in (home,news):self.assertIn(POLICY_KEYS[0],page)
+        for page in (home,support):
+            self.assertIn(POLICY_KEYS[1],page)
+            self.assertIn(POLICY_KEYS[2],page)
+        pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
+        import re
+        self.assertEqual(set(re.findall(r'data-support-language="([a-z]+)"',support)),pending)
+        self.assertIn('lang="pt-BR" data-fixed-language',support)
+        self.assertIn('href="#contact-form"',support)
+        self.assertIn('id="contact-form"',support)
+        for lang in ("cs","de","en","pl","hu"):
+            strings=json.loads((ROOT/f"locales/{lang}.json").read_text(encoding="utf-8"))["strings"]
+            self.assertTrue(all(strings.get(key) and strings[key]!=key for key in POLICY_KEYS[:4]))
+
 if __name__=="__main__":unittest.main()

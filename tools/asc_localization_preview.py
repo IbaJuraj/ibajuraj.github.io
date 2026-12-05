@@ -16,10 +16,11 @@ from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from publication_guidelines import warnings_for
+from language_profile import active_asc_languages, observed_locale_inventory
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "assets/appstore"
-LANGUAGES = {"sk":"sk", "cs":"cs", "en":"en-US", "de":"de-DE", "pl":"pl", "hu":"hu"}
+LANGUAGES = active_asc_languages()
 PUBLIC_IDS = {"strazca-terminov":6779741336, "lexdrive":6794546464,
               "jurajcalc":6777232702, "penazenka-kariet":6779166726}
 
@@ -204,7 +205,9 @@ def preview(cache, token, request=get_json, include_history=False):
         vid = published_version(get_complete(versions), release["version"])
         locs = request("api.appstoreconnect.apple.com", f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations",
                        {"limit":200}, token)
-        selected = select_localizations(get_complete(locs), release)
+        locale_rows = get_complete(locs)
+        locale_inventory = observed_locale_inventory(locale_rows)
+        selected = select_localizations(locale_rows, release)
         # A complete, successful locale inventory is authoritative for this version.
         # Keep older verified history; never remove records on a failed API request.
         verified = app.setdefault("verifiedLocalizations", {})
@@ -216,7 +219,8 @@ def preview(cache, token, request=get_json, include_history=False):
         for lang, record in selected.items():
             verified.setdefault(lang, {})[release["version"]] = record
         counts[slug] = {"verified": sorted(selected), "missing": sorted(set(LANGUAGES)-set(selected)),
-                        "editorialWarnings": sum(len(warnings_for(r)) for r in selected.values())}
+                        "editorialWarnings": sum(len(warnings_for(r)) for r in selected.values()),
+                        "languageInventory": locale_inventory}
         if include_history:
             # Only previously recorded public versions, never an arbitrary ASC draft.
             restored = {}

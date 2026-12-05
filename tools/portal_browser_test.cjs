@@ -119,6 +119,19 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
    await page.locator("#email").fill("test@example.invalid");
    assert(await form.evaluate(f=>f.querySelector("#email").checkValidity()&&new FormData(f).get("email")==="test@example.invalid"));
  }
+ // Language policy is localized, additional guidance is explicitly not full website translation.
+ await page.goto(root+"/news.html?lang=en");
+ await page.waitForFunction(()=>document.querySelector("[data-news-language]")?.textContent.includes("published in Slovak"));
+ await page.goto(root+"/support.html?lang=en");
+ await page.waitForFunction(()=>document.querySelector("[data-support-language-policy]")?.textContent.includes("any language"));
+ assert.equal(await page.locator("[data-discussion-privacy]").count(),1);
+ assert.equal(await page.locator("#additional-support-languages [data-support-language]").count(),8);
+ assert.equal(await page.locator("#site-language option[value=fr]").count(),0);
+ await page.locator("#additional-support-languages summary").click();
+ assert(await page.locator('[data-support-language="fr"]').isVisible());
+ assert((await page.locator('[data-support-language="fr"]').textContent()).includes("pas encore disponible en français"));
+ assert.equal(await page.locator('[data-support-language="pt"]').getAttribute("lang"),"pt-BR");
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Support language overflow");
  // Check deep links after initial navigation and language layout, without submitting.
  for(const width of [390,1440]){
    await page.setViewportSize({width,height:844});

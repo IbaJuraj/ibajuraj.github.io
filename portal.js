@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const storefronts={sk:"SK",cs:"CZ",en:"US",de:"DE",pl:"PL",hu:"HU"};
+  const storefrontFor = code => (window.IbaJurajI18n?.storefronts?.[code] || "sk").toUpperCase();
   const allowed = {"strazca-terminov":6779741336,"lexdrive":6794546464,"jurajcalc":6777232702,"penazenka-kariet":6779166726};
   const tr = key => window.IbaJurajI18n?.t?.(key,key) || key;
   const lang = () => window.IbaJurajI18n?.language || "sk";
@@ -11,7 +11,7 @@
   const record = slug => {
     const entry=catalog?.apps?.[slug];
     if(!entry || entry.id!==allowed[slug])return null;
-    const l=lang(), actual=[l,"sk","cs","en","de","pl","hu"].find(k=>typeof entry.locales?.[k]?.version==="string" && entry.locales[k].version), data=entry.locales?.[actual];
+    const l=lang(), actual=[l,"sk",...Object.keys(window.IbaJurajI18n?.supported || {})].find(k=>typeof entry.locales?.[k]?.version==="string" && entry.locales[k].version), data=entry.locales?.[actual];
     return data && typeof data.version==="string" && data.version ? {entry,data,actual}:null;
   };
   // A storefront identifies a public release, not the language of its text.
@@ -27,20 +27,11 @@
     // Use only an explicitly verified Slovak record for the same public release.
     const sk = verified(entry,"sk",release);
     if(lang()!=="sk" && typeof sk?.[key] === "string" && sk[key].trim()){
-      const labels={cs:"Obsah je dostupný pouze ve slovenštině.",en:"Content available in Slovak only.",de:"Inhalt nur auf Slowakisch verfügbar.",pl:"Treść dostępna tylko w języku słowackim.",hu:"A tartalom csak szlovákul érhető el."};
-      return labels[lang()]+"\n\n"+sk[key];
+      return tr("Obsah je dostupný iba v slovenčine.")+"\n\n"+sk[key];
     }
     return missing();
   };
-  const mediaLabels={
-    sk:["Screenshoty z App Store","Screenshoty z App Store – slovenská lokalizácia","Ukážkové obrázky webu obsahujú ukážkové údaje; jazyk nemusí zodpovedať zvolenému jazyku."],
-    cs:["Snímky z App Store","Snímky z App Store – slovenská lokalizace","Ukázkové obrázky webu obsahují ukázkové údaje; jazyk se může lišit od zvoleného jazyka."],
-    en:["App Store screenshots","App Store screenshots – Slovak localization","Website sample images contain demonstration data; their language may differ from the selected language."],
-    de:["App Store-Screenshots","App Store-Screenshots – slowakische Lokalisierung","Beispielbilder der Website enthalten Beispieldaten; die Sprache kann von der gewählten Sprache abweichen."],
-    pl:["Zrzuty z App Store","Zrzuty z App Store – słowacka lokalizacja","Przykładowe obrazy witryny zawierają dane demonstracyjne; język może różnić się od wybranego."],
-    hu:["App Store-képernyőképek","App Store-képernyőképek – szlovák lokalizáció","A webhely mintaképei mintaadatokat tartalmaznak; nyelvük eltérhet a kiválasztott nyelvtől."]
-  };
-  const labelsForMedia=()=>mediaLabels[lang()]||mediaLabels.sk;
+  const labelsForMedia=()=>[tr("Screenshoty z App Store"),tr("Screenshoty z App Store – slovenská lokalizácia"),tr("Ukážkové obrázky webu obsahujú ukážkové údaje; jazyk nemusí zodpovedať zvolenému jazyku.")];
   const validMedia=(slug,item)=>item && typeof item.sha256==="string" && /^[a-f0-9]{64}$/.test(item.sha256) &&
     typeof item.path==="string" && ["png","jpg","webp"].some(ext=>item.path==="assets/appstore/verified-media/"+slug+"/"+item.sha256+"."+ext) &&
     (!item.path.endsWith(".webp") || (item.encoding==="webp-lossless-v1" && typeof item.sourceSha256==="string" && /^[a-f0-9]{64}$/.test(item.sourceSha256))) &&
@@ -54,7 +45,7 @@
     candidate.src="/"+item.path;
   }
   const date = value => {const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang(),{dateStyle:"medium",timeZone:"UTC"}).format(d):"";};
-  const label = r => [tr("Verzia")+" "+r.data.version,date(r.data.date),r.actual!==lang()?tr("Údaje z iného obchodu App Store")+" ("+storefronts[r.actual]+")":""].filter(Boolean).join(" · ");
+  const label = r => [tr("Verzia")+" "+r.data.version,date(r.data.date),r.actual!==lang()?tr("Údaje z iného obchodu App Store")+" ("+storefrontFor(r.actual)+")":""].filter(Boolean).join(" · ");
   function render(){
     if(!catalog)return;
     const renderGeneration=++generation;
@@ -117,7 +108,7 @@
     document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(a=>{
       const id=Number(new URL(a.href).pathname.match(/id(\d+)/)?.[1]);
       const slug=Object.keys(allowed).find(k=>allowed[k]===id),r=slug&&record(slug);
-      if(r && r.actual!==lang()){const u=new URL(a.href),p=u.pathname.split("/");p[1]=storefronts[r.actual].toLowerCase();u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();}
+      if(r && r.actual!==lang()){const u=new URL(a.href),p=u.pathname.split("/");p[1]=storefrontFor(r.actual).toLowerCase();u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();}
     });
     document.querySelectorAll("[data-news]").forEach(list=>{
       const filter=document.getElementById("news-filter")?.value||"";
