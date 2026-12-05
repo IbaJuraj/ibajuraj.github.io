@@ -4,9 +4,14 @@
       "id": 6777232702,
       "locales": {
         "cs": {
-          "date": "2026-09-05T01:33:49Z",
-          "description": "Calculator 2-in-1 combines a classic calculator with practical percentage calculations in one simple app.\nWhether you need to solve a quick calculation, work out a percentage, calculate a discount, or compare values, everything is available in one place.\nClassic Calculator\n• basic arithmetic operations\n• percentage calculations\n• clear display of expressions and results\n• calculation history\n• easy-to-read formatting for large numbers\nPercentages\n• quickly calculate a percentage of any value\n• instantly see the final value and the difference\n• create your own quick percentage presets\n• useful for discounts, prices, and everyday calculations\nPersonalization\n• multiple color themes, including dark options\n• customizable button colors\n• alternative app icons\n• Light, Dark, or Automatic appearance\n• restore the default appearance at any time\nCalculator 2-in-1 is designed to be fast, clear, and comfortable to use every day.",
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
           "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+              "version": "1.15.0"
+            },
             {
               "date": "2026-09-05T01:33:49Z",
               "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
@@ -15,13 +20,18 @@
           ],
           "images": [],
           "minOS": "17.0",
-          "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
-          "version": "1.14.0"
+          "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
         },
         "de": {
-          "date": "2026-09-05T01:33:49Z",
-          "description": "Kalkulačka 2v1 vereint einen klassischen Taschenrechner mit praktischen Prozentberechnungen in einer einfachen App.\nEgal, ob Sie schnell eine alltägliche Rechnung durchführen, Prozente berechnen, einen Rabatt ermitteln oder einen Preisunterschied feststellen möchten – alles finden Sie an einem Ort.\nKlassischer Taschenrechner\n• grundlegende Rechenoperationen\n• Prozentberechnungen\n• übersichtliche Darstellung von Rechenweg und Ergebnis\n• Berechnungsverlauf\n• gut lesbare Formatierung großer Zahlen\nProzentberechnungen\n• schnelle Berechnung von Prozenten aus einem Preis oder Wert\n• sofortige Anzeige des Endwerts und der Differenz\n• eigene Schnellprozentwerte\n• praktisch für Rabatte, Preise und alltägliche Berechnungen\nAnpassung des Erscheinungsbilds\n• mehrere Farbthemen einschließlich dunkler Varianten\n• eigene Tastenfarbe\n• alternative App-Symbole\n• heller, dunkler oder automatischer Darstellungsmodus\n• Möglichkeit, das Standarddesign wiederherzustellen\nKalkulačka 2v1 wurde so entwickelt, dass sie schnell, übersichtlich und bequem im Alltag zu verwenden ist.",
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Rechner 2v1 vereint alltägliche Berechnungen und Rabattberechnungen in einer App.\n\n• Rechne mit Prozenten, Klammern und Speicherfunktionen.\n• Berechne reduzierte Preise und deine Ersparnis.\n• Passe die Tasten und sechs Schnellrabatte individuell an.\n• Nutze den Rechenverlauf und kopiere Ergebnisse.\n• Wähle Farbdesign, App-Symbol, Währung und Sprache.\n\nEinfache Bedienung beim Einkaufen und für alltägliche Berechnungen.",
           "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Übersichtlicheres Einstellungsmenü und Designauswahl.\n• Individuelle Anpassung aller Rechnertasten.\n• Genauere Berechnungen mit Prozenten und Klammern.\n• Neue Farbdesigns und Tastenfarben.\n• Manuelle und automatische Updateprüfung.\n• Unterstützung für 14 Sprachen.",
+              "version": "1.15.0"
+            },
             {
               "date": "2026-09-05T01:33:49Z",
               "notes": "Neu in Version 1.14.0\n• Verständlichere Erklärungen bei Prozentrechnungen und kombinierten Rechenoperationen.\n• Der ursprünglich eingegebene Ausdruck bleibt auch bei Verwendung von Prozenten sichtbar.\n• Verbesserte Darstellung von Klammern und der Reihenfolge der Rechenoperationen.\n• Einheitlichere Formatierung großer Zahlen und Dezimalzahlen.\n• Verbesserter Berechnungsverlauf.\n• Das Design „Standard“ wurde in „Eisblau“ umbenannt.\n• Weitere kleinere Verbesserungen an Benutzeroberfläche und Stabilität.",
@@ -30,13 +40,18 @@
           ],
           "images": [],
           "minOS": "17.0",
-          "notes": "Neu in Version 1.14.0\n• Verständlichere Erklärungen bei Prozentrechnungen und kombinierten Rechenoperationen.\n• Der ursprünglich eingegebene Ausdruck bleibt auch bei Verwendung von Prozenten sichtbar.\n• Verbesserte Darstellung von Klammern und der Reihenfolge der Rechenoperationen.\n• Einheitlichere Formatierung großer Zahlen und Dezimalzahlen.\n• Verbesserter Berechnungsverlauf.\n• Das Design „Standard“ wurde in „Eisblau“ umbenannt.\n• Weitere kleinere Verbesserungen an Benutzeroberfläche und Stabilität.",
-          "version": "1.14.0"
+          "notes": "• Übersichtlicheres Einstellungsmenü und Designauswahl.\n• Individuelle Anpassung aller Rechnertasten.\n• Genauere Berechnungen mit Prozenten und Klammern.\n• Neue Farbdesigns und Tastenfarben.\n• Manuelle und automatische Updateprüfung.\n• Unterstützung für 14 Sprachen.",
+          "version": "1.15.0"
         },
         "en": {
-          "date": "2026-09-05T01:33:49Z",
-          "description": "Calculator 2-in-1 combines a classic calculator with practical percentage calculations in one simple app.\nWhether you need to solve a quick calculation, work out a percentage, calculate a discount, or compare values, everything is available in one place.\nClassic Calculator\n• basic arithmetic operations\n• percentage calculations\n• clear display of expressions and results\n• calculation history\n• easy-to-read formatting for large numbers\nPercentages\n• quickly calculate a percentage of any value\n• instantly see the final value and the difference\n• create your own quick percentage presets\n• useful for discounts, prices, and everyday calculations\nPersonalization\n• multiple color themes, including dark options\n• customizable button colors\n• alternative app icons\n• Light, Dark, or Automatic appearance\n• restore the default appearance at any time\nCalculator 2-in-1 is designed to be fast, clear, and comfortable to use every day.",
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
           "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+              "version": "1.15.0"
+            },
             {
               "date": "2026-09-05T01:33:49Z",
               "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
@@ -45,13 +60,18 @@
           ],
           "images": [],
           "minOS": "17.0",
-          "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
-          "version": "1.14.0"
+          "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
         },
         "hu": {
-          "date": "2026-09-05T01:33:49Z",
-          "description": "Calculator 2-in-1 combines a classic calculator with practical percentage calculations in one simple app.\nWhether you need to solve a quick calculation, work out a percentage, calculate a discount, or compare values, everything is available in one place.\nClassic Calculator\n• basic arithmetic operations\n• percentage calculations\n• clear display of expressions and results\n• calculation history\n• easy-to-read formatting for large numbers\nPercentages\n• quickly calculate a percentage of any value\n• instantly see the final value and the difference\n• create your own quick percentage presets\n• useful for discounts, prices, and everyday calculations\nPersonalization\n• multiple color themes, including dark options\n• customizable button colors\n• alternative app icons\n• Light, Dark, or Automatic appearance\n• restore the default appearance at any time\nCalculator 2-in-1 is designed to be fast, clear, and comfortable to use every day.",
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
           "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+              "version": "1.15.0"
+            },
             {
               "date": "2026-09-05T01:33:49Z",
               "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
@@ -60,13 +80,18 @@
           ],
           "images": [],
           "minOS": "17.0",
-          "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
-          "version": "1.14.0"
+          "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
         },
         "pl": {
-          "date": "2026-09-05T01:33:49Z",
-          "description": "Calculator 2-in-1 combines a classic calculator with practical percentage calculations in one simple app.\nWhether you need to solve a quick calculation, work out a percentage, calculate a discount, or compare values, everything is available in one place.\nClassic Calculator\n• basic arithmetic operations\n• percentage calculations\n• clear display of expressions and results\n• calculation history\n• easy-to-read formatting for large numbers\nPercentages\n• quickly calculate a percentage of any value\n• instantly see the final value and the difference\n• create your own quick percentage presets\n• useful for discounts, prices, and everyday calculations\nPersonalization\n• multiple color themes, including dark options\n• customizable button colors\n• alternative app icons\n• Light, Dark, or Automatic appearance\n• restore the default appearance at any time\nCalculator 2-in-1 is designed to be fast, clear, and comfortable to use every day.",
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
           "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+              "version": "1.15.0"
+            },
             {
               "date": "2026-09-05T01:33:49Z",
               "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
@@ -75,13 +100,18 @@
           ],
           "images": [],
           "minOS": "17.0",
-          "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
-          "version": "1.14.0"
+          "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
         },
         "sk": {
-          "date": "2026-09-05T01:33:49Z",
-          "description": "Calculator 2-in-1 combines a classic calculator with practical percentage calculations in one simple app.\nWhether you need to solve a quick calculation, work out a percentage, calculate a discount, or compare values, everything is available in one place.\nClassic Calculator\n• basic arithmetic operations\n• percentage calculations\n• clear display of expressions and results\n• calculation history\n• easy-to-read formatting for large numbers\nPercentages\n• quickly calculate a percentage of any value\n• instantly see the final value and the difference\n• create your own quick percentage presets\n• useful for discounts, prices, and everyday calculations\nPersonalization\n• multiple color themes, including dark options\n• customizable button colors\n• alternative app icons\n• Light, Dark, or Automatic appearance\n• restore the default appearance at any time\nCalculator 2-in-1 is designed to be fast, clear, and comfortable to use every day.",
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
           "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+              "version": "1.15.0"
+            },
             {
               "date": "2026-09-05T01:33:49Z",
               "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
@@ -90,8 +120,8 @@
           ],
           "images": [],
           "minOS": "17.0",
-          "notes": "What’s New in Version 1.14.0\n• Clearer explanations for percentage calculations and mixed operations.\n• Your original expression remains visible when using percentages.\n• Improved display of parentheses and order of operations.\n• More consistent formatting of large and decimal numbers.\n• Improved calculation History.\n• The “Default” theme has been renamed to “Ice”.\n• Additional minor user interface and stability improvements.",
-          "version": "1.14.0"
+          "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
         }
       },
       "name": "Kalkulačka 2v1",
