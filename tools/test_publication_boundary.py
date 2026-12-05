@@ -45,6 +45,13 @@ class Tests(unittest.TestCase):
             self.assertFalse((out/"tools").exists())
             self.assertFalse((out/".github").exists())
             self.assertFalse((out/"docs").exists())
+            # Unapproved translations remain in the candidate source only.
+            from language_profile import load_profile
+            for lang,p in load_profile(ROOT)["languageProfile"].items():
+                if p["webStatus"]=="pending":
+                    self.assertFalse((out/f"locales/{lang}.json").exists())
+                    self.assertFalse((out/f"locales/privacy-{lang}.json").exists())
+            self.assertFalse((out/"locales/auxiliary-pending.json").exists())
     def test_freshness(self):
         now = datetime(2026,12,2,12,tzinfo=timezone.utc)
         release = {"version":"1.62.0","date":"2026-11-28T12:00:00Z"}

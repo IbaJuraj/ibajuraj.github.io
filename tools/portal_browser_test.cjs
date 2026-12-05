@@ -132,6 +132,17 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  assert((await page.locator('[data-support-language="fr"]').textContent()).includes("pas encore disponible en français"));
  assert.equal(await page.locator('[data-support-language="pt"]').getAttribute("lang"),"pt-BR");
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Support language overflow");
+ // Candidate dictionaries must not silently activate pending languages.
+ for(const l of ["es","fr","hr","it","nl","pt","ro","ru"]){
+   await page.goto(root+"/support.html?lang="+l);
+   await page.locator("#site-language").waitFor({state:"attached"});
+   assert.equal(await page.locator("#site-language option[value="+l+"]").count(),0);
+   assert.notEqual(await page.locator("html").getAttribute("lang"),l);
+ }
+ for(const route of ["/invite.html","/card/"]){
+   await page.goto(root+route+"?lang=fr");
+   assert.equal(await page.locator("html").getAttribute("lang"),"sk");
+ }
  // Check deep links after initial navigation and language layout, without submitting.
  for(const width of [390,1440]){
    await page.setViewportSize({width,height:844});

@@ -79,6 +79,13 @@ def web_readiness(root=ROOT):
     match=re.search(r"const data=(\{[^\n]*\});",(root/"link-i18n.js").read_text(encoding="utf-8"))
     if not match:raise ValueError("Auxiliary localization inventory unavailable")
     aux=json.loads(match.group(1))
+    # Draft auxiliary copy is deliberately excluded from the runtime script
+    # and public staging allowlist until approved activation.
+    pending_file=root/"locales/auxiliary-pending.json"
+    pending_aux=json.loads(pending_file.read_text(encoding="utf-8")) if pending_file.is_file() else {}
+    pending={k for k,p in cfg["languageProfile"].items() if p["webStatus"]=="pending"}
+    if not isinstance(pending_aux,dict) or not set(pending_aux)<=pending or set(aux)&set(pending_aux):
+        raise ValueError("Invalid pending auxiliary inventory or premature runtime activation")
     result={}
     for lang,p in cfg["languageProfile"].items():
         missing=[]
@@ -101,7 +108,12 @@ def web_readiness(root=ROOT):
                         if not actual.get("title") or any(len(actual.get(k,[]))!=len(value.get(k,[])) for k in ("paragraphs","items")):
                             missing.append("privacy-card-coverage");break
             else:missing.append("privacy-dictionary")
-            if lang not in aux or any(set(aux.get(lang,{}).get(k,{}))!=set(aux["en"][k]) for k in ("invite","card")):
+            aux_record=(pending_aux if p["webStatus"]=="pending" else aux).get(lang,{})
+            if (not isinstance(aux_record,dict) or set(aux_record)!=set(aux["en"]) or
+                    any(not isinstance(aux_record.get(k),dict) or
+                        set(aux_record[k])!=set(aux["en"][k]) or
+                        any(not isinstance(v,str) or not v.strip() for v in aux_record[k].values())
+                        for k in ("invite","card"))):
                 missing.append("auxiliary-pages")
         result[lang]={"webStatus":p["webStatus"],"missing":missing}
     return result

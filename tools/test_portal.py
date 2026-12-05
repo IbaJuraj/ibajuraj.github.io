@@ -410,7 +410,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(active_asc_languages(cfg),LANGUAGES)
         pending={lang for lang,r in report.items() if r["webStatus"]=="pending"}
         self.assertEqual(pending,{"es","fr","hr","it","nl","pt","ro","ru"})
-        self.assertTrue(all(report[lang]["missing"] for lang in pending))
+        self.assertTrue(all(report[lang]["missing"]==["privacy-dictionary"] for lang in pending))
         self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
         self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
         self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
@@ -449,5 +449,40 @@ class Tests(unittest.TestCase):
         for lang in ("cs","de","en","pl","hu"):
             strings=json.loads((ROOT/f"locales/{lang}.json").read_text(encoding="utf-8"))["strings"]
             self.assertTrue(all(strings.get(key) and strings[key]!=key for key in POLICY_KEYS[:4]))
+
+
+    def test_pending_web_and_auxiliary_dictionaries_complete_but_inactive(self):
+        from language_profile import load_profile, active_asc_languages, POLICY_KEYS
+        from stage_public_site import allowed
+        import re
+        cfg=load_profile(ROOT)
+        pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
+        en=json.loads((ROOT/"locales/en.json").read_text(encoding="utf-8"))
+        aux=json.loads((ROOT/"locales/auxiliary-pending.json").read_text(encoding="utf-8"))
+        runtime_text=(ROOT/"link-i18n.js").read_text(encoding="utf-8")
+        runtime=json.loads(re.search(r"const data=(\{[^\n]*\});",runtime_text).group(1))
+        self.assertEqual(set(aux),pending)
+        self.assertFalse(set(runtime)&pending)
+        self.assertEqual(set(runtime),set(active_asc_languages(cfg))-{"sk"})
+        self.assertFalse(allowed("locales/auxiliary-pending.json"))
+        for lang in pending:
+            with self.subTest(lang=lang):
+                d=json.loads((ROOT/f"locales/{lang}.json").read_text(encoding="utf-8"))
+                self.assertEqual(set(d),set(en))
+                for section in ("meta","strings"):
+                    self.assertEqual(set(d[section]),set(en[section]))
+                    self.assertTrue(all(isinstance(v,str) and v.strip() for v in d[section].values()))
+                self.assertEqual(d["meta"]["siteTitle"],"IbaJuraj Apps")
+                self.assertTrue(all(d["strings"][key]!=key for key in POLICY_KEYS))
+                for k,entry in aux[lang].items():
+                    self.assertEqual(set(entry),set(runtime["en"][k]))
+                    self.assertTrue(all(isinstance(v,str) and v.strip() for v in entry.values()))
+                self.assertFalse(allowed(f"locales/{lang}.json"))
+                self.assertFalse(allowed(f"locales/privacy-{lang}.json"))
+                self.assertIsNone(cfg["languageProfile"][lang]["storefront"])
+        self.assertEqual(len(en["strings"]),156)
+        self.assertEqual(len(en["meta"]),10)
+        self.assertEqual(sum(len(x) for x in runtime["en"].values()),24)
+        self.assertEqual(json.loads((ROOT/"locales/pt.json").read_text())["meta"]["ogLocale"],"pt_BR")
 
 if __name__=="__main__":unittest.main()
