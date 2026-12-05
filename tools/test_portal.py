@@ -541,8 +541,7 @@ class Tests(unittest.TestCase):
         self.assertIn("contents: read",w)
         self.assertIn("persist-credentials: false",w)
         for flag in ("DEPLOY_ENABLED","METADATA_ENABLED","MEDIA_ENABLED","NEWS_ENABLED"):
-            self.assertIn('test "
-+flag+'" = false',w)
+            self.assertIn('test "$'+flag+'" = false',w)
         for prohibited in ("git push","deploy-pages@","upload-pages-artifact@","upload-artifact@","--mode publish","contents: write"):
             self.assertNotIn(prohibited,w)
         self.assertIn("python3 tools/asc_acceptance_evidence.py",w)
