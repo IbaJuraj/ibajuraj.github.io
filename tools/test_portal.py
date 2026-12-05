@@ -347,14 +347,32 @@ class Tests(unittest.TestCase):
         def broken(url):
             if "/s2/" in url:raise ValueError("bad second image")
             return fetch(url)
-        retained,_,held=collect(out,"mock",request,broken)
+        import io
+        from contextlib import redirect_stderr
+        diagnostics=io.StringIO()
+        with redirect_stderr(diagnostics):
+            retained,_,held=collect(out,"mock",request,broken)
         self.assertEqual(held["lexdrive"]["locales"]["sk"]["status"],"held")
+        self.assertEqual(held["lexdrive"]["locales"]["sk"]["diagnostic"],
+                         {"stage":"media-gallery","app":"lexdrive","language":"sk","code":"VALIDATION_FAILED"})
+        self.assertIn("ASC media HOLD ",diagnostics.getvalue())
+        self.assertNotIn("bad second image",diagnostics.getvalue())
         self.assertEqual(retained["apps"]["lexdrive"]["verifiedMedia"]["galleries"],out["apps"]["lexdrive"]["verifiedMedia"]["galleries"])
         def mismatch(host,path,query,token=None):
             if host=="itunes.apple.com":return {"results":[]}
             self.fail("ASC read before public validation")
-        unchanged,files,report=collect(out,"mock",mismatch,fetch)
+        with redirect_stderr(io.StringIO()):
+            unchanged,files,report=collect(out,"mock",mismatch,fetch)
         self.assertEqual(unchanged,out);self.assertEqual(files,{})
+        def ambiguous(host,path,query,token=None):
+            if host=="itunes.apple.com":
+                row=request(host,path,query,token)["results"][0]
+                return {"results":[row,{**row,"version":"0.9"}]}
+            self.fail("ASC read after conflicting public rows")
+        with redirect_stderr(io.StringIO()):
+            unchanged,files,report=collect(out,"mock",ambiguous,fetch)
+        self.assertEqual(unchanged,out);self.assertEqual(files,{})
+        self.assertTrue(all(r["diagnostic"]["code"]=="PUBLIC_RELEASE_MISMATCH" for r in report.values()))
         def legacy(host,path,query,token=None):
             if path.endswith("/placements"):raise HTTPError("https://example.invalid",404,"",{},None)
             if path.endswith("/appScreenshotSets"):return {"data":[{"type":"appScreenshotSets","id":"s1","attributes":{"screenshotDisplayType":"APP_IPHONE_67"}}]}
