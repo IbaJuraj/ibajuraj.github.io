@@ -61,7 +61,10 @@ def candidate(catalog, state, slug):
     version, date = release["version"], release["date"]
     if version_key(version) <= version_key(last["version"]) or timestamp(date) <= timestamp(last["date"]):
         return None
-    notes = release.get("notes")
+    verified = app.get("verifiedLocalizations", {}).get("sk", {}).get(version, {})
+    if (verified.get("source"), verified.get("language"), verified.get("version"), verified.get("date")) != ("app-store-connect", "sk", version, date):
+        raise ValueError("Verified Slovak localization missing; notification held")
+    notes = verified.get("notes")
     if not isinstance(notes, str) or not notes.strip():
         raise ValueError("Missing release notes; no notification sent")
     # Keep the published text verbatim; do not translate, truncate or summarize.
@@ -145,7 +148,7 @@ def main():
     for slug in APPS:
         try:
             selected = candidate(catalog, state, slug)
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, AttributeError, OverflowError):
             # A malformed or pending app must not suppress unrelated releases.
             print(f"{slug}: release held; inspect state and metadata", file=sys.stderr)
             blocked = True
@@ -160,12 +163,13 @@ def main():
             continue
         if os.environ.get("ENABLE_TELEGRAM_RELEASES") != "true":
             raise ValueError("Public publishing is disabled")
-        token, chat = credentials("TELEGRAM_RELEASE_CHAT_ID")
-        info = api(token, "getChat", {"chat_id": chat})
-        if info.get("type") != "channel":
-            raise ValueError("Production destination must be a channel")
-        deliver(state, slug, release, text, persist, lambda message: send(token, chat, message))
-        print(f"{slug}: delivery confirmed")
+        # R1.1 is containment only. The production NEWS-01 lookup has no
+        # trusted current exact ASC locale producer. A cached verified record
+        # can support preview, but cannot authorize a public send.
+        # Restore the reviewed NEWS-02 publish path only after cloud ASC
+        # acceptance and an explicit cutover; never bypass using a flag.
+        print(f"{slug}: release held; current exact ASC localization source not connected", file=sys.stderr)
+        blocked = True
     if blocked:
         raise ValueError("One or more app releases held")
 
