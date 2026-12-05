@@ -134,6 +134,8 @@ def screenshot_url(asset):
         raise ValueError("Unknown image template")
     return image_url(template.replace("{w}",str(width)).replace("{h}",str(height)).replace("{f}","png"))
 
+from asc_diagnostics import diagnostic_record
+
 class MediaHold(ValueError):
     def __init__(self, stage, state):
         super().__init__(stage)
@@ -262,6 +264,7 @@ def collect(cache, signer, request=get_json, fetch=download):
                 exact[lang]=rid
         except Exception as exc:
             status["held"]=type(exc).__name__
+            status["diagnostic"]=diagnostic_record(exc,"media-inventory",slug)
             if isinstance(exc,HTTPError):status["http"]=exc.code
             continue
         media=app.setdefault("verifiedMedia",{})
@@ -272,6 +275,7 @@ def collect(cache, signer, request=get_json, fetch=download):
             blobs[item["path"]]=data;status["icon"]="verified"
         except Exception as exc:
             status["icon"]="held:"+type(exc).__name__
+            status["iconDiagnostic"]=diagnostic_record(exc,"media-icon",slug)
         galleries=media.setdefault("galleries",{})
         for lang in LANGUAGES:
             if lang not in exact:
@@ -292,7 +296,8 @@ def collect(cache, signer, request=get_json, fetch=download):
                 blobs.update({item["path"]:data for item,data in batch})
                 status["locales"][lang]={"status":"verified","count":len(batch),"method":method,"group":group}
             except Exception as exc:
-                result={"status":"held","reason":type(exc).__name__}
+                result={"status":"held","reason":type(exc).__name__,
+                        "diagnostic":diagnostic_record(exc,"media-gallery",slug,lang)}
                 if isinstance(exc,HTTPError):result["http"]=exc.code
                 if isinstance(exc,MediaHold):result.update(stage=exc.stage,state=exc.state)
                 status["locales"][lang]=result

@@ -546,4 +546,56 @@ class Tests(unittest.TestCase):
             self.assertNotIn(prohibited,w)
         self.assertIn("python3 tools/asc_acceptance_evidence.py",w)
 
+
+    def test_asc_diagnostics_redacted_and_stage_specific(self):
+        from asc_diagnostics import ASCFailure, diagnostic_record, diagnostic_stage
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+        import os
+        from asc_catalog_sync import main as sync_main
+        for env,code in (
+            ({"ENABLE_ASC_METADATA_SYNC":"true","GITHUB_REF":"refs/heads/main"},"CREDENTIALS_MISSING"),
+            ({"ENABLE_ASC_METADATA_SYNC":"true","GITHUB_REF":"refs/heads/main",
+              "ASC_PRIVATE_KEY":"SECRET_FIXTURE_BAD_PEM","ASC_KEY_ID":"SECRET_FIXTURE_ID",
+              "ASC_ISSUER_ID":"SECRET_FIXTURE_ISSUER"},"PEM_FORMAT")):
+            with patch.dict(os.environ,env,clear=True):
+                with self.assertRaises(ASCFailure) as caught:sync_main()
+                self.assertEqual(caught.exception.record(),{"stage":"credential-config","app":None,"language":None,"code":code})
+        for failure,code in ((ValueError("SECRET_FIXTURE_RAW_PAYLOAD"),"VALIDATION_FAILED"),
+                             (HTTPError("https://example.invalid/SECRET_FIXTURE_URL",403,"SECRET_FIXTURE_BODY",None,None),"HTTP_403"),
+                             (ValueError("Pagination requires review"),"PAGINATION_HOLD")):
+            with self.assertRaises(ASCFailure) as caught:
+                with diagnostic_stage("localization-list","jurajcalc"):
+                    raise failure
+            record=caught.exception.record()
+            self.assertEqual(record["stage"],"localization-list")
+            self.assertEqual(record["app"],"jurajcalc")
+            self.assertEqual(record["code"],code)
+            self.assertNotIn("SECRET_FIXTURE",json.dumps(record))
+        self.assertEqual(diagnostic_record(ValueError("SECRET_FIXTURE"),"SECRET_FIXTURE","SECRET_FIXTURE","SECRET_FIXTURE"),
+                         {"stage":"unknown","app":None,"language":None,"code":"VALIDATION_FAILED"})
+
+    def test_asc_public_duplicate_and_locale_failure_hold(self):
+        from asc_diagnostics import ASCFailure
+        release={"version":"1.0","date":"2026-01-01T00:00:00Z"}
+        cache={"schemaVersion":1,"apps":{slug:{"id":aid,"locales":{"sk":dict(release)}} for slug,aid in PUBLIC_IDS.items()}}
+        def request(mode):
+            def read(host,path,query,token=None):
+                if host=="itunes.apple.com":
+                    row={"trackId":query["id"],"version":"1.0","currentVersionReleaseDate":release["date"]}
+                    return {"results":[row,{**row,"version":"0.9"}] if mode=="duplicate" else [row]}
+                if path.endswith("/appStoreVersions"):
+                    return {"data":[{"type":"appStoreVersions","id":"v1","attributes":{"platform":"IOS","versionString":"1.0","appVersionState":"READY_FOR_DISTRIBUTION"}}]}
+                return {"data":[{"type":"appStoreVersionLocalizations","attributes":{"locale":"sk","whatsNew":"test","description":"test"}}]*2}
+            return read
+        before=json.dumps(cache,sort_keys=True)
+        for mode,stage,code in (("duplicate","public-release","PUBLIC_RELEASE_MISMATCH"),
+                                ("locale","locale-inventory","LOCALE_INVENTORY_INVALID")):
+            with self.assertRaises(ASCFailure) as caught:
+                preview(cache,"mock",request(mode))
+            self.assertEqual(caught.exception.record()["stage"],stage)
+            self.assertEqual(caught.exception.record()["code"],code)
+            self.assertEqual(caught.exception.record()["app"],next(iter(PUBLIC_IDS)))
+            self.assertEqual(json.dumps(cache,sort_keys=True),before)
+
 if __name__=="__main__":unittest.main()
