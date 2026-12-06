@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: asc-publication
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - name: Require production publication and scheduled ASC sync disabled
         env:
@@ -29,6 +31,7 @@ jobs:
           METADATA_ENABLED: ${{ vars.ENABLE_ASC_METADATA_SYNC }}
           MEDIA_ENABLED: ${{ vars.ENABLE_ASC_MEDIA_SYNC }}
           NEWS_ENABLED: ${{ vars.ENABLE_TELEGRAM_RELEASES }}
+          PRIVATE_TEST_ENABLED: ${{ vars.ENABLE_TELEGRAM_PRIVATE_TEST }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
           set -eu
@@ -40,6 +43,7 @@ jobs:
           test "$METADATA_ENABLED" = false
           test "$MEDIA_ENABLED" = false
           test "$NEWS_ENABLED" = false
+          test "$PRIVATE_TEST_ENABLED" = false
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -75,14 +79,7 @@ jobs:
           node --check i18n.js
           node --check script.js
       - name: Confirm no changes outside candidate assets
-        run: |
-          python3 - <<'PY'
-          import subprocess
-          paths=subprocess.check_output(["git","diff","--name-only","HEAD","-z"]).split(b"\0")
-          paths+=subprocess.check_output(["git","ls-files","--others","--exclude-standard","-z"]).split(b"\0")
-          assert all(not p or p.startswith(b"assets/appstore/") for p in paths)
-          print("Local candidate only; no GitHub write, Pages deploy, Apple write or Telegram send")
-          PY
+        run: python3 tools/asc_candidate_boundary.py
       - name: Recheck reviewed main tip (no remote write)
         run: |
           set -eu
