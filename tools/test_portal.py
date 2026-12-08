@@ -704,6 +704,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(set(summary),set(PUBLIC_IDS))
         self.assertEqual(summary["jurajcalc"]["version"],"1.0.0")
         self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],len(observed_pending))
+        self.assertEqual(summary["jurajcalc"]["observedPendingWeb"],observed_pending)
+        self.assertEqual(set(summary["jurajcalc"]["notObservedPendingWeb"]),
+                         {k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}-set(observed_pending))
+        self.assertEqual(summary["jurajcalc"]["verifiedGalleryCounts"],{"sk":1})
         self.assertNotIn("SECRET_FIXTURE",json.dumps(summary))
         self.assertTrue(all(v["appInfoEvidence"]=="NOT_RUN" for v in summary.values()))
         with self.assertRaises(ValueError):
@@ -714,6 +718,7 @@ class Tests(unittest.TestCase):
                 name="SECRET_FIXTURE_NAME",subtitle="SECRET_FIXTURE_SUBTITLE")
         names=validate_evidence(report,public,staged,cfg,require_app_info=True)
         self.assertTrue(all(v["appInfoEvidence"]=="COMPLETE" and v["verifiedAppInfoNames"]==1 for v in names.values()))
+        self.assertTrue(all(v["verifiedAppInfoNameLocales"]==["sk"] for v in names.values()))
         self.assertNotIn("SECRET_FIXTURE",json.dumps(names))
         a=report["apps"]["jurajcalc"]
         row=staged["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"][stamp["version"]]
@@ -754,6 +759,75 @@ class Tests(unittest.TestCase):
                 elif mutation=="changedStorefront":row["locales"]["sk"]["date"]="2026-12-02T00:00:00Z"
                 with self.assertRaises((ValueError,KeyError,TypeError)):
                     validate_evidence(r,p,c,cfg)
+
+
+    def test_committed_coverage_exact_stale_unobserved_and_redacted(self):
+        import copy
+        from asc_acceptance_evidence import catalog_coverage
+        from language_profile import load_profile
+        cfg=load_profile(ROOT)
+        readiness={lang:{"webStatus":p["webStatus"],"missing":[]}
+                   for lang,p in cfg["languageProfile"].items()}
+        stamp={"version":"2.0","date":"2026-12-01T10:00:00Z"}
+        old={"version":"1.0","date":"2026-11-01T10:00:00Z"}
+        def metadata(lang, release, **fields):
+            return {**release,"source":"app-store-connect","language":lang,
+                    "notes":"SECRET_FIXTURE_NOTE","description":"SECRET_FIXTURE_DESCRIPTION",**fields}
+        def gallery(lang, release):
+            return {**release,"source":"app-store-connect","language":lang,
+                    "images":[{"path":"SECRET_FIXTURE_PATH"}]}
+        catalog={"schemaVersion":1,"apps":{}}
+        for slug,aid in PUBLIC_IDS.items():
+            catalog["apps"][slug]={"id":aid,"locales":{"sk":dict(stamp),"cs":dict(old)},
+                "verifiedLocalizations":{"sk":{"2.0":metadata("sk",stamp,name="SECRET_FIXTURE_NAME")},
+                    "cs":{"1.0":metadata("cs",old)},
+                    "en":{"2.0":metadata("en",{**stamp,"date":old["date"]})}},
+                "verifiedMedia":{"icon":{**stamp,"source":"public-app-store"},
+                                 "galleries":{"sk":gallery("sk",stamp),"cs":gallery("cs",old)}}}
+        baseline=copy.deepcopy((catalog,cfg,readiness))
+        report=catalog_coverage(catalog,cfg,readiness)
+        self.assertEqual((catalog,cfg,readiness),baseline)
+        self.assertEqual(report["totals"]["appLanguagePairs"],len(PUBLIC_IDS)*len(cfg["languageProfile"]))
+        for key in ("exactTextPairs","exactNamePairs","exactGalleryImages","exactIcons"):
+            self.assertEqual(report["totals"][key],len(PUBLIC_IDS))
+        self.assertFalse(any(report[key] for key in
+            ("liveASCRead","liveAvailabilityVerified","privacyApproved","publicationAuthorized")))
+        cells=report["apps"]["jurajcalc"]["locales"]
+        self.assertEqual(cells["sk"]["versionTextCache"],"CACHED_EXACT")
+        self.assertEqual(cells["sk"]["appNameCache"],"CACHED_EXACT")
+        self.assertEqual(cells["sk"]["subtitleCache"],"NOT_CACHED")
+        self.assertEqual(cells["cs"]["versionTextCache"],"HISTORICAL_ONLY")
+        self.assertEqual(cells["cs"]["galleryCache"],"STALE")
+        self.assertEqual(cells["cs"]["exactGalleryImages"],0)
+        self.assertEqual(cells["cs"]["storefrontCache"],"STALE")
+        self.assertEqual(cells["en"]["versionTextCache"],"STALE")
+        pending=sorted(k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending")
+        for lang in pending:
+            self.assertEqual(cells[lang]["webStatus"],"pending")
+            self.assertIsNone(cells[lang]["storefront"])
+            self.assertEqual(cells[lang]["versionTextCache"],"NOT_CACHED")
+            self.assertEqual(cells[lang]["liveASCVersionLocale"],"NOT_OBSERVED")
+            self.assertEqual(cells[lang]["liveStorefrontAvailability"],"NOT_VERIFIED")
+        self.assertNotIn("SECRET_FIXTURE",json.dumps(report))
+        for mutation in ("wrongID","pendingText","pendingGallery","pendingStorefront","wrongSource",
+                         "subtitleWithoutName","invalidStamp","wrongReadiness"):
+            if mutation.startswith("pending") and not pending:
+                continue
+            with self.subTest(mutation=mutation):
+                c,g,r=copy.deepcopy(baseline)
+                app=c["apps"]["jurajcalc"]
+                if mutation=="wrongID":app["id"]=0
+                elif mutation=="pendingText":app["verifiedLocalizations"][pending[0]]={}
+                elif mutation=="pendingGallery":app["verifiedMedia"]["galleries"][pending[0]]=gallery(pending[0],stamp)
+                elif mutation=="pendingStorefront":app["locales"][pending[0]]=dict(stamp)
+                elif mutation=="wrongSource":app["verifiedLocalizations"]["sk"]["2.0"]["source"]="public-lookup"
+                elif mutation=="subtitleWithoutName":
+                    rec=app["verifiedLocalizations"]["sk"]["2.0"]
+                    rec.pop("name");rec["subtitle"]="TEST"
+                elif mutation=="invalidStamp":app["locales"]["sk"]["date"]="not-a-date"
+                elif mutation=="wrongReadiness":r["sk"]["webStatus"]="pending"
+                with self.assertRaises((ValueError,KeyError,TypeError)):
+                    catalog_coverage(c,g,r)
 
     def test_cloud_acceptance_workflow_is_pinned_and_nonpublishing(self):
         w=(ROOT/".github/workflows/asc-readonly-acceptance.yml").read_text()
