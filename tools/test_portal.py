@@ -305,6 +305,26 @@ class Tests(unittest.TestCase):
             row["attributes"].update(placementGroup="IPHONE_FACE_ID_LARGE_PROFILE",state="ACTIVE")
         self.assertEqual(modern_assets(observed)[0],"IPHONE_FACE_ID_LARGE_PROFILE")
         self.assertEqual(len(modern_assets(observed)[1]),2)
+        # Exact B66 medium placement must win over the preserved older Face ID gallery.
+        modern=placements()
+        for row in modern["data"]:
+            row["id"]="new-"+row["id"]
+            row["attributes"].update(placementGroup="IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",state="ACTIVE")
+        for i,row in enumerate(modern["included"]):
+            row["id"]="new-"+row["id"]
+            row["attributes"]["imageAsset"]=asset("medium"+str(i))
+        for row in modern["data"]:
+            linked=row["relationships"]["image"]["data"]
+            linked["id"]="new-"+linked["id"]
+        mixed={"data":observed["data"]+modern["data"],"included":observed["included"]+modern["included"]}
+        for document in (modern,mixed):
+            group,urls=modern_assets(document)
+            self.assertEqual(group,"IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE")
+            self.assertEqual(len(urls),2)
+            self.assertTrue(all("/medium" in url for url in urls))
+        held_medium=copy.deepcopy(mixed)
+        held_medium["included"][-1]["attributes"]["state"]="PREPARE_FOR_SUBMISSION"
+        with self.assertRaises(ValueError):modern_assets(held_medium)
         observed["included"][0]["attributes"]["state"]="PREPARE_FOR_SUBMISSION"
         with self.assertRaises(ValueError):modern_assets(observed)
         bad=placements();bad["data"][0]["attributes"]["state"]="PARENT_PREPARE_FOR_SUBMISSION"

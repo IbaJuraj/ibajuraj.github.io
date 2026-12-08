@@ -239,54 +239,54 @@
         "galleries": {
           "cs": {
             "date": "2026-12-04T13:50:39Z",
-            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
             "images": [
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/69dfabc8779a40c59eb429a12eb7a749efb01e162db150d24a33fe8a747d6ee9.webp",
-                "sha256": "69dfabc8779a40c59eb429a12eb7a749efb01e162db150d24a33fe8a747d6ee9",
-                "sourceSha256": "3cee7e38e7fe0a5d8c29dcda801823ed68fa5a5cb1034c24859bb1c6fb7ed913",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/6e29c65c1f220b5fc5f72dd7351d2016692e42c35eaf61ea8ed27d1859f37636.webp",
+                "sha256": "6e29c65c1f220b5fc5f72dd7351d2016692e42c35eaf61ea8ed27d1859f37636",
+                "sourceSha256": "4095087f6f7ccd9ab8282fb77642e1ff11da4ab90877c3e330b8f769e68214e6",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/c4c457aee1777b306f523fc14de959350ddc5ad38fb15f618232ecb40587f303.webp",
-                "sha256": "c4c457aee1777b306f523fc14de959350ddc5ad38fb15f618232ecb40587f303",
-                "sourceSha256": "d1157513f77b001c769a6b5f4a1ed38f923a61efe57b9a3ccbd198dfabbecdaa",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/875a824a58b0e25bfa22d3488cc093b3dc01bd500ea94c0000f7813c25426a11.webp",
+                "sha256": "875a824a58b0e25bfa22d3488cc093b3dc01bd500ea94c0000f7813c25426a11",
+                "sourceSha256": "ee7b0c38e2c078dc86481b1fb7ea416820129ba51e6d04a57b85f780151083e9",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/1554aae65994bb46aff10ea9d09d7c78b8139c5c24c47c5aa78ce2973458a2bc.webp",
-                "sha256": "1554aae65994bb46aff10ea9d09d7c78b8139c5c24c47c5aa78ce2973458a2bc",
-                "sourceSha256": "c3401eaf49e1d774d4dc51c61bd359579b8886bff2f75417f93cbee04a45f31f",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/2b6211ced77dd69169ccc8a9a38496dbe389162382e77027128231886564cc59.webp",
+                "sha256": "2b6211ced77dd69169ccc8a9a38496dbe389162382e77027128231886564cc59",
+                "sourceSha256": "31f2e22c2297ee34ab928ca3fc8b0bbd2400ac97750b9287e09f4a31ce0279a9",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/410577655718b2d0aef65b46a11da3bc59991ba529a410da5fd3e773c724e6d8.webp",
-                "sha256": "410577655718b2d0aef65b46a11da3bc59991ba529a410da5fd3e773c724e6d8",
-                "sourceSha256": "3d209f4c4bea305f3ef55c3efed139b294a915ca42687d6750f7d50e38c9ed47",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/450287fee05c304443c8c22e9bab876346b3317e438b2ce9dfe3d1b4604fce49.webp",
+                "sha256": "450287fee05c304443c8c22e9bab876346b3317e438b2ce9dfe3d1b4604fce49",
+                "sourceSha256": "8da7f69c3d339d6d3fdf2f9d9b749e5be6070baa780b0b5ba7a17467e67b65d6",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/d7502623686d34b07371bcb4888898a27b5b232b7759ad81a232c2751d33c16a.webp",
-                "sha256": "d7502623686d34b07371bcb4888898a27b5b232b7759ad81a232c2751d33c16a",
-                "sourceSha256": "ff0836612ca17df74dbe733ddda6305865cca09da54fc930a0a950a4be445410",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/42cb92ffbddddc63a5caf1e3f1a3553b28f87dd0eb875cad3d493edb0075ff92.webp",
+                "sha256": "42cb92ffbddddc63a5caf1e3f1a3553b28f87dd0eb875cad3d493edb0075ff92",
+                "sourceSha256": "8cfcc42c43ac8934281e1841905832bf79f1e506bdc2c611418ee24ebb7ecb2a",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/48c2aa4267d98540b1dc3c752162dad6dc0324115d85d4d2fcbaa469745de240.webp",
-                "sha256": "48c2aa4267d98540b1dc3c752162dad6dc0324115d85d4d2fcbaa469745de240",
-                "sourceSha256": "f8b08fbccc130bd258049df8c6b159f008d18cefbf998601e1d49f232e105c52",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/1ecb5e67a4c8e98e91cf32abedca8ff64cbcd59264167f79816303c1f27a646e.webp",
+                "sha256": "1ecb5e67a4c8e98e91cf32abedca8ff64cbcd59264167f79816303c1f27a646e",
+                "sourceSha256": "17f3cc3280e33e1014b9f18a59af2bb7a326e3575cb3158fe28a9720fca7ed44",
                 "width": 820
               }
             ],
@@ -297,54 +297,54 @@
           },
           "de": {
             "date": "2026-12-04T13:50:39Z",
-            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
             "images": [
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/1eed9ef85a71705b31a9cbccb021dc0549ca72da361cab3bb230b510db97e77b.webp",
-                "sha256": "1eed9ef85a71705b31a9cbccb021dc0549ca72da361cab3bb230b510db97e77b",
-                "sourceSha256": "fc9e6417eaf3a3c9ea27542407447d87adba1806e13cde33893b4569eb76bc96",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/ea3813b9e31ec08f28b56adaf6f5aef32fc45f4934a5b995186eeffc1c27206d.webp",
+                "sha256": "ea3813b9e31ec08f28b56adaf6f5aef32fc45f4934a5b995186eeffc1c27206d",
+                "sourceSha256": "a9571efd6b1bc8b4bca23fe717ba274c451476d8ada9544d0f2dd41006d00ef8",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/287f8f0bda54c2eee2d8994e5eedc7474697027905ac78b0ff2eef30aed18a9d.webp",
-                "sha256": "287f8f0bda54c2eee2d8994e5eedc7474697027905ac78b0ff2eef30aed18a9d",
-                "sourceSha256": "d9b042a8c9f63302e841901f75be8c3f19cd65ec9f17ffb03aa7a66e5c8f8ebb",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/6fb64a5a4f136b8e8a9543d92e3d11183d362379108df6b684734cad5ddb7f14.webp",
+                "sha256": "6fb64a5a4f136b8e8a9543d92e3d11183d362379108df6b684734cad5ddb7f14",
+                "sourceSha256": "bc9e61d1fd34f0ebb504ce6ff5a8cb33536a7d6405304227785d403191cfc46a",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/62cff122fc673762508fd257c824c836b32617f4b48890faf3b11bb7d00ca556.webp",
-                "sha256": "62cff122fc673762508fd257c824c836b32617f4b48890faf3b11bb7d00ca556",
-                "sourceSha256": "dbb7d49101e24fe21d73f56581c8e0d812f10d44e7900eca382bec4c9d88d592",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/f191883e500282de70464d14a67abfacdc1ecc021a913af0dc3fae9f2760a377.webp",
+                "sha256": "f191883e500282de70464d14a67abfacdc1ecc021a913af0dc3fae9f2760a377",
+                "sourceSha256": "ebe87dcb013ed3929ca5f619334cf74be8cae35692ad1e66594d7020f58e533c",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/bd3656ff50d969063aeb9130fd84364fbccde8251b9dd9568cf7629af57092d9.webp",
-                "sha256": "bd3656ff50d969063aeb9130fd84364fbccde8251b9dd9568cf7629af57092d9",
-                "sourceSha256": "b4959328f9edfe5a091bf8dcd20b41279fc3309c35c42bf1fdafbc95b54820f4",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/979ff101a35cdc7dfd4a5e385d1632fe3fc1ef24438c67ec94c27f831dd90811.webp",
+                "sha256": "979ff101a35cdc7dfd4a5e385d1632fe3fc1ef24438c67ec94c27f831dd90811",
+                "sourceSha256": "0c712024987b6d1961404c7ea71e1d381a663291c1cf53b88d9dcd895b114167",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/44562565f26115bbdaf8d854928c39d4b9a970836b3915041577cbdbbf03b5c3.webp",
-                "sha256": "44562565f26115bbdaf8d854928c39d4b9a970836b3915041577cbdbbf03b5c3",
-                "sourceSha256": "49385115e0d78a91d2ebe29a0e793f613e9c4ace854441100a1c8cecf4fd0b4e",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/2712c75280fb176c09a84121079e5fbc57cd9e7c06ade8c0f39a404f18502b1f.webp",
+                "sha256": "2712c75280fb176c09a84121079e5fbc57cd9e7c06ade8c0f39a404f18502b1f",
+                "sourceSha256": "270f2589de3def2b40cdf87838cc57f1a3d0c301f3e08cdbf5af4241fb0a1e4b",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/7146a95dd71153264dba920bde4d9c3db32ac5aad48759515bdda8965ca9d7b4.webp",
-                "sha256": "7146a95dd71153264dba920bde4d9c3db32ac5aad48759515bdda8965ca9d7b4",
-                "sourceSha256": "8b7f3359e56b8abad709e9b9d1ff4e3951291647a6696a3b6843f7c13e5b3644",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/e5aed03fd1ae042ea58430ffd1e5630c38f04da9e1847ed317bca0ed77bbcbe3.webp",
+                "sha256": "e5aed03fd1ae042ea58430ffd1e5630c38f04da9e1847ed317bca0ed77bbcbe3",
+                "sourceSha256": "1c4536bf66ddf126a181a25c85cc5d598ae446296e598d89bd55978c5c815764",
                 "width": 820
               }
             ],
@@ -355,54 +355,54 @@
           },
           "en": {
             "date": "2026-12-04T13:50:39Z",
-            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
             "images": [
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/95dc121146805528a84d49f6f177f83972c85f64cd0ef237a82ca77eadb3132d.webp",
-                "sha256": "95dc121146805528a84d49f6f177f83972c85f64cd0ef237a82ca77eadb3132d",
-                "sourceSha256": "2b0d30f664fda5579214c993de3cb51c1dbbf201ee33958e9ac8f1ab2869841c",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/889e9b006953266c2cc25073103c84a36289aa2758a9ede88b5d600a0e4b9633.webp",
+                "sha256": "889e9b006953266c2cc25073103c84a36289aa2758a9ede88b5d600a0e4b9633",
+                "sourceSha256": "22cfe808e07b9fe4d51e3932c8f692e81c03a819f731b35afabf70bf0a2e2e43",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/cc257e167caa42d34ee6e6488d5868d6126af6806aa67d9a0382ec3047dc9777.webp",
-                "sha256": "cc257e167caa42d34ee6e6488d5868d6126af6806aa67d9a0382ec3047dc9777",
-                "sourceSha256": "44590ab844b550cc411705d3535d28ed0049dd184481a4d72f9604c4b6d536f4",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/99adcabd58b705c91b6576cdefe9285f366da04db5bda8bb7df7dbe61fa068a8.webp",
+                "sha256": "99adcabd58b705c91b6576cdefe9285f366da04db5bda8bb7df7dbe61fa068a8",
+                "sourceSha256": "bb3cb29a59959bc49314db3a6c361ffa95a1e5870df15014938152764d564066",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/3e8c2931a81a73cb7822045d6fe584aaf2ae07484365eebacf84d7266fdf4dc0.webp",
-                "sha256": "3e8c2931a81a73cb7822045d6fe584aaf2ae07484365eebacf84d7266fdf4dc0",
-                "sourceSha256": "e16212c395c888dcdc0ade766c4dfa5f4c623d31398e385f47d88d6be0cdd0e1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/5e218b13ad0514258473bdf49dfd68177dbe80a7f2554f3ce483fd6a63b3244f.webp",
+                "sha256": "5e218b13ad0514258473bdf49dfd68177dbe80a7f2554f3ce483fd6a63b3244f",
+                "sourceSha256": "ccf0e84bf60c1d0e98da772cbc78a4efd9214c40c3fb63395c190baf9a0e6177",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/2f25f50cb1b5459c6efbe4af571311dfe42d1a40f2394880f74f9fc8e25940ed.webp",
-                "sha256": "2f25f50cb1b5459c6efbe4af571311dfe42d1a40f2394880f74f9fc8e25940ed",
-                "sourceSha256": "d07a54bec125c87fb303fff13884f08951b80d47710bd7f61c8b5428cea3e965",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/3fd98331b733b9e73a409a58b99bcb75c4373c858a4140ff8cdc24771a453d1c.webp",
+                "sha256": "3fd98331b733b9e73a409a58b99bcb75c4373c858a4140ff8cdc24771a453d1c",
+                "sourceSha256": "0bdd443d4007c7d02654aa31d73523b2e14200010b0e34f50fe99268e957a6ee",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/12693a07167612c78ec03589990ae84ca23fff207b021a0324bf295a06e62c43.webp",
-                "sha256": "12693a07167612c78ec03589990ae84ca23fff207b021a0324bf295a06e62c43",
-                "sourceSha256": "858af5fc5bcfd09fa17ca8a67d953124ea2df5aa7f659c8f2e991c33229742cb",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/4a0695670b4b89ef1627f7aa2bcea1a8bdbf5576e4f8355da3e98405e0cad5b1.webp",
+                "sha256": "4a0695670b4b89ef1627f7aa2bcea1a8bdbf5576e4f8355da3e98405e0cad5b1",
+                "sourceSha256": "724b4adff96e68235d3536342442d80cb81036e7daf495c249efb1094037c497",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/e854c6bea4dfa6f55da798990b1a4e08027a70cb48fc5b4c683eaf956db09f49.webp",
-                "sha256": "e854c6bea4dfa6f55da798990b1a4e08027a70cb48fc5b4c683eaf956db09f49",
-                "sourceSha256": "19e55d46b75613c3bc7d12c330915ef49ffb26ba186b34372f9db04a05180381",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/ce4f62eed00ea3fec2dd81e3ffb4808366a0c84a18e5fe9921a4aaba1dd1dcf2.webp",
+                "sha256": "ce4f62eed00ea3fec2dd81e3ffb4808366a0c84a18e5fe9921a4aaba1dd1dcf2",
+                "sourceSha256": "06336c4517c374739cd83e081dee54e10455d678d96a1efb799ab3061f3ac049",
                 "width": 820
               }
             ],
@@ -413,54 +413,54 @@
           },
           "hu": {
             "date": "2026-12-04T13:50:39Z",
-            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
             "images": [
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/10ec9292b4676f6b137f38e21ef20b3f7701d6561dbce763b726bf110d1e3d0a.webp",
-                "sha256": "10ec9292b4676f6b137f38e21ef20b3f7701d6561dbce763b726bf110d1e3d0a",
-                "sourceSha256": "dc7fd30ffa3f5b492bf148c0b88a8d1e53f8462e05c3365b606288534ff19547",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/04a234f86ef83f11f7d3ed46c35897cdd6fc330a6303ade9d7d5579f6231bfa9.webp",
+                "sha256": "04a234f86ef83f11f7d3ed46c35897cdd6fc330a6303ade9d7d5579f6231bfa9",
+                "sourceSha256": "120d05fde9d685d0f50487f1d56cf4499d5cc369a578196e9785a0c151df94ce",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/d14191e83f68d3c273bef05d38b4f87c02c2a9e3c1f91a89ca91926cc3747cca.webp",
-                "sha256": "d14191e83f68d3c273bef05d38b4f87c02c2a9e3c1f91a89ca91926cc3747cca",
-                "sourceSha256": "f985bb0c24aedae4c96164eec874276144ed3384bc009a536081a023f44e0a8a",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/3d7e513a928a144f5bdd271045b641a3ffd6dadccd63da0b6653ea4a2c518ffa.webp",
+                "sha256": "3d7e513a928a144f5bdd271045b641a3ffd6dadccd63da0b6653ea4a2c518ffa",
+                "sourceSha256": "d6a89b83efe1ac166e19ba80ee8c07ed8b334334cf76223869909734239b49f7",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/8734a6533ca8231171521a0fa220a86bbd2f7b2df0b3f16e2d029615e231a221.webp",
-                "sha256": "8734a6533ca8231171521a0fa220a86bbd2f7b2df0b3f16e2d029615e231a221",
-                "sourceSha256": "5f13986684f5703069e7ae2e29b12ceb7cbafe5d711962ccc608a36b5be7d1b8",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/f116c1cf3a05b0e39937001b1b01361c2183ef88c6e6dd2672a69f6d2461266b.webp",
+                "sha256": "f116c1cf3a05b0e39937001b1b01361c2183ef88c6e6dd2672a69f6d2461266b",
+                "sourceSha256": "4e0ae80ade8d745ff91c80bb0915596836c918950f23dcae7efa4f185fd1ffc0",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/1317e9595638b7e0e2aba1575f4d19aaa75bcbc57cb6c00f288c694b08778d75.webp",
-                "sha256": "1317e9595638b7e0e2aba1575f4d19aaa75bcbc57cb6c00f288c694b08778d75",
-                "sourceSha256": "c74c97de823f109e6a7f6971b304808db78d180963d7c50631b3d17677484c26",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/3839ab33b6925fc49e351a8e4f15b19dd957216138234c52cdd5c0e657689f51.webp",
+                "sha256": "3839ab33b6925fc49e351a8e4f15b19dd957216138234c52cdd5c0e657689f51",
+                "sourceSha256": "0cbc46a52dcc4dc0574fe3fa2f1302b2398c06195399e16461d91c2e227334a3",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/c2f3d11f7900bc02c0890307f9434ee5dbfa31b54f1b09b0504e4b030129f1d8.webp",
-                "sha256": "c2f3d11f7900bc02c0890307f9434ee5dbfa31b54f1b09b0504e4b030129f1d8",
-                "sourceSha256": "845c9153c08467366bf9298602bd24d8f0b27c9f7c57b83016deed652e3c89fb",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/577cb071404b3c22ac174122afa88a6d8f5881ce28326e59fec20fd80930c3ca.webp",
+                "sha256": "577cb071404b3c22ac174122afa88a6d8f5881ce28326e59fec20fd80930c3ca",
+                "sourceSha256": "d3407b1c1638defee2b85f11cd1e30ae85c5821fe6cefbf80d5d631ecd6e725c",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/fa4018a2fec80c4e8dec02816dd257510c668efef582066a9df8324aa831e64d.webp",
-                "sha256": "fa4018a2fec80c4e8dec02816dd257510c668efef582066a9df8324aa831e64d",
-                "sourceSha256": "afcad6f196d6b854f34eb0ba77d4b225f5b99bcca836a492430edfb8e48ff5a9",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/3ed530c53fdbbf1d4987e36548662771afea85ef4cc0d1c35e7e16f2b7ccc6cf.webp",
+                "sha256": "3ed530c53fdbbf1d4987e36548662771afea85ef4cc0d1c35e7e16f2b7ccc6cf",
+                "sourceSha256": "9467e0c0a37f055a5228be229d30bcc5e34ca2968a5136b9587fd5478a145c45",
                 "width": 820
               }
             ],
@@ -471,54 +471,54 @@
           },
           "pl": {
             "date": "2026-12-04T13:50:39Z",
-            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
             "images": [
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/54382cb5d5aa00de46f80ce06cbbaf8a2539a312f2ecf9bc67ae5b981e6711bd.webp",
-                "sha256": "54382cb5d5aa00de46f80ce06cbbaf8a2539a312f2ecf9bc67ae5b981e6711bd",
-                "sourceSha256": "14d7ebc7b3e04b1e7723e39a2cd4189b2101bc9c14a8b8fdc5d0931a6473d860",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/70e3fa5b227a10b16e84143ea65ec1e3ef756bf7d7478020aa149922db9a7dc4.webp",
+                "sha256": "70e3fa5b227a10b16e84143ea65ec1e3ef756bf7d7478020aa149922db9a7dc4",
+                "sourceSha256": "ab822661e356de8b60b97de322ea1bc9b18c18a245bbf54bd0b010944a32b65d",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/b68bc6225aac6b9da214241e014dd2c4662cbf91d896dca0b0fea6488518b7d5.webp",
-                "sha256": "b68bc6225aac6b9da214241e014dd2c4662cbf91d896dca0b0fea6488518b7d5",
-                "sourceSha256": "ffffc800d223af50769a93a1c7db78ad953bec266e6f2683cff5bc4142db7d19",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/f44808baa06d98bfba114550ae232933c0036725f7149065fc39e1e5c40343fd.webp",
+                "sha256": "f44808baa06d98bfba114550ae232933c0036725f7149065fc39e1e5c40343fd",
+                "sourceSha256": "fd4a2e36ab6b08fceac59b1bc6322bda1f3e992f642834f625dc887b02b76221",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/9747af79ce5ac47b95263c7b63cf3b58e4202979e922f2bbd46e0d24e2d1bb33.webp",
-                "sha256": "9747af79ce5ac47b95263c7b63cf3b58e4202979e922f2bbd46e0d24e2d1bb33",
-                "sourceSha256": "a81e2a8fd9452b76d8bf0fe384f71bffe11706be9bd25ffa9dff15b164861b5d",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/6d7e5e64c4be5672084ef591c80fa2197e7a8b3d35290954988b353b7dd22985.webp",
+                "sha256": "6d7e5e64c4be5672084ef591c80fa2197e7a8b3d35290954988b353b7dd22985",
+                "sourceSha256": "e3305df2581508cf38f0e176f695edf0db9c38510877a05bbea7899ad56e1431",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/3ea1c0f6332fdedb26831ff8695c4a41d5f6c51bdc3b204bcaaed13da8e35478.webp",
-                "sha256": "3ea1c0f6332fdedb26831ff8695c4a41d5f6c51bdc3b204bcaaed13da8e35478",
-                "sourceSha256": "56c5cbe8ad0d8473dfd95fe02e9c13609f23ca8ed2690cee79c119e509d7db0b",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/840086043fd285098669edaad68e1876056eb2a3d26043c7e52b5c5e14f6fd72.webp",
+                "sha256": "840086043fd285098669edaad68e1876056eb2a3d26043c7e52b5c5e14f6fd72",
+                "sourceSha256": "55be165c17f68c17b8c2008848ef3c0d6cd488690769438dd041aec8cafde922",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/9e5808e9233572754f14ca5c5e0173280480ee0e5a688f7070926a32433973e4.webp",
-                "sha256": "9e5808e9233572754f14ca5c5e0173280480ee0e5a688f7070926a32433973e4",
-                "sourceSha256": "1ae514af41855ddc014dd0f26988590b40daa41d8f6e267208fb0de28699f24b",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/54c16abe70479d6a1df5a6c50c2564d93f98316c8aaabe7a4cdc0923a49190db.webp",
+                "sha256": "54c16abe70479d6a1df5a6c50c2564d93f98316c8aaabe7a4cdc0923a49190db",
+                "sourceSha256": "5d76d06175ece7fd9f2eb4ccaa5e043230046a3f67b899e07c72e64162211bae",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/4b4daef2d812a508667b0c03cdf35c5c48067d944d35ec7e7cb8f32b0cf3e33f.webp",
-                "sha256": "4b4daef2d812a508667b0c03cdf35c5c48067d944d35ec7e7cb8f32b0cf3e33f",
-                "sourceSha256": "1d8a2532e9c628bdfd86b62a4b7a181c6cfee70342828fee5a30ebcdf172b41b",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/6d64776b0a71d94f10dfb0973dda2f102835745641c469fe609f8790598aef03.webp",
+                "sha256": "6d64776b0a71d94f10dfb0973dda2f102835745641c469fe609f8790598aef03",
+                "sourceSha256": "3b6bb1caf8cebe86df00f7cb4e974df504ac80d8bf459ab7f3d98b1911a1a428",
                 "width": 820
               }
             ],
@@ -529,54 +529,54 @@
           },
           "sk": {
             "date": "2026-12-04T13:50:39Z",
-            "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
             "images": [
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/5c2ad9ba33a7de7d84f36289aed7f1b4bc2e49e9103354ecff6d917dd82a42fe.webp",
-                "sha256": "5c2ad9ba33a7de7d84f36289aed7f1b4bc2e49e9103354ecff6d917dd82a42fe",
-                "sourceSha256": "ad853a27b9c415957d23089132e632f211480c0bceb12115f987bae2ebf5c388",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/db98249d76fdc30260cb96cc0907f0307b509dff73623cb53800bc27016e4a3a.webp",
+                "sha256": "db98249d76fdc30260cb96cc0907f0307b509dff73623cb53800bc27016e4a3a",
+                "sourceSha256": "1f7bf69cbb8a60f354856b22d857f53e4d2a5def0484400776009650494310b3",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/30eac381c9c9b81400cf31219c8e683ca9e420abf226481546802e4c35f8bdf5.webp",
-                "sha256": "30eac381c9c9b81400cf31219c8e683ca9e420abf226481546802e4c35f8bdf5",
-                "sourceSha256": "503f5fa53b3d7d329e1238f515c287aab12e8cd111935199b1dd782d12df52b1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/d8598b9870c184c64597d4febf06f4de16fd2a04611c691597dc03c82150d79b.webp",
+                "sha256": "d8598b9870c184c64597d4febf06f4de16fd2a04611c691597dc03c82150d79b",
+                "sourceSha256": "09ee352699497f72fa7b9f56b758b89a95fe19ce9bf7cd2f397d5d3325bdfb66",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/474f7f66ec2c6a488aec749e795578748a0d6f26bf1e8291889f0d2c2ab75ea9.webp",
-                "sha256": "474f7f66ec2c6a488aec749e795578748a0d6f26bf1e8291889f0d2c2ab75ea9",
-                "sourceSha256": "146d13155a409b3401313542af9fe22ef098f239995084f6c5c6665d748074b3",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/7e67d9a393b83509f5364960314c63b283337fefaa74d73765f1e0f7584baaef.webp",
+                "sha256": "7e67d9a393b83509f5364960314c63b283337fefaa74d73765f1e0f7584baaef",
+                "sourceSha256": "4097bfe9c1226f0655819e6b503e9151c1b43a45aea9be29d59eabe55139d5d2",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/a0a9ce4f67d76572c2c62e56f2689d0e9f6cd17003d1a9c5aa044b183998fb12.webp",
-                "sha256": "a0a9ce4f67d76572c2c62e56f2689d0e9f6cd17003d1a9c5aa044b183998fb12",
-                "sourceSha256": "42a9c1c36c0f681e28b8f39990f36bac3f232df6e3513b4b95acd9244c708556",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/0d681f022463926e42c3b11bb6e853ae08a164a8cf0e0f08b2c4d5102fbaf849.webp",
+                "sha256": "0d681f022463926e42c3b11bb6e853ae08a164a8cf0e0f08b2c4d5102fbaf849",
+                "sourceSha256": "43d6978caf0e3db7c9e8a3dfd6706757887f1c0f8a3d7acfc443dda8a889c8d8",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/002eca227107d9fb208e5c48ecf30f95c186b97ab01f0380271360acf6f5462d.webp",
-                "sha256": "002eca227107d9fb208e5c48ecf30f95c186b97ab01f0380271360acf6f5462d",
-                "sourceSha256": "001647d7e37b46d92ac832f47515bcb2c8990fe7566a728ad38d8db69d506f51",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/4c5f4c225be5383887d01005b7a431fd12d82043c0c007954a386563dbe2f54d.webp",
+                "sha256": "4c5f4c225be5383887d01005b7a431fd12d82043c0c007954a386563dbe2f54d",
+                "sourceSha256": "8778fb008ef10e5d9b6f63b6a715876ad861f0ea633b40ec01307d7672802e9e",
                 "width": 820
               },
               {
                 "encoding": "webp-lossless-v1",
-                "height": 1775,
-                "path": "assets/appstore/verified-media/jurajcalc/16ab2339bae49f86131976065aff47eddb388af799bec54f4b57f22bc79843c6.webp",
-                "sha256": "16ab2339bae49f86131976065aff47eddb388af799bec54f4b57f22bc79843c6",
-                "sourceSha256": "a824e8b483168e6e1722fb52fa29746c28a65a5fb9510ffb4d958eed70e08b26",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/4566f4a6e64ab49b6899b018658c8508998c8d52289efa54fd2bfe693c8830af.webp",
+                "sha256": "4566f4a6e64ab49b6899b018658c8508998c8d52289efa54fd2bfe693c8830af",
+                "sourceSha256": "c67a4bf601fdcc3f7d8f78a4a11198ea7c08c9df8b60ca7f1189c34bb1becdda",
                 "width": 820
               }
             ],
@@ -590,8 +590,8 @@
           "date": "2026-12-04T13:50:39Z",
           "image": {
             "height": 512,
-            "path": "assets/appstore/verified-media/jurajcalc/56dfe5f0177a7ac8c5ebd8297e7762755b76c7f91aa47965edda7ffd031532af.jpg",
-            "sha256": "56dfe5f0177a7ac8c5ebd8297e7762755b76c7f91aa47965edda7ffd031532af",
+            "path": "assets/appstore/verified-media/jurajcalc/2bdc0efc611e93fdf284ca61ed8eb43148532051aaf032bf112b93476a51b139.jpg",
+            "sha256": "2bdc0efc611e93fdf284ca61ed8eb43148532051aaf032bf112b93476a51b139",
             "width": 512
           },
           "source": "public-app-store",
@@ -657,7 +657,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/lexdrive/17bb73b0b19fe895e77f12f1606c49a4fdf70faa71364d9b2d937ccd47626e2f.webp",
                 "sha256": "17bb73b0b19fe895e77f12f1606c49a4fdf70faa71364d9b2d937ccd47626e2f",
-                "sourceSha256": "38756c729db2bdbe89e50a3add5fb0f9d2e3d1884e3e632977b2e53c6d846976",
+                "sourceSha256": "eae8d5b505dc101e4e47bd4dd6c4babb4900ffe46a42db141a91dd388da51e22",
                 "width": 820
               },
               {
@@ -665,7 +665,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/lexdrive/e095b60a474edaac41151441287d746ca5a36906754c6227546c650d27b2475d.webp",
                 "sha256": "e095b60a474edaac41151441287d746ca5a36906754c6227546c650d27b2475d",
-                "sourceSha256": "89fceab5e8ce3260ca627ca4db0650f204c522d0238b31e455523e6fa2d280aa",
+                "sourceSha256": "8da86fd60f9995d49c7a778973ae916095298b33f369f5504dc4ff7e9f379ecf",
                 "width": 820
               },
               {
@@ -673,7 +673,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/lexdrive/aa5b0197b790dd3537bede59648eeb52e7330895f852bc9f4ee43f8f95df8e22.webp",
                 "sha256": "aa5b0197b790dd3537bede59648eeb52e7330895f852bc9f4ee43f8f95df8e22",
-                "sourceSha256": "a0c4e66739225d23895f5e0cbe064883b005bdf1fcfc2fdb0472c18fdc623fe2",
+                "sourceSha256": "dcb9a8c3af049460c67e5ebcef35725ce063e068f46fea7cab9d607b902a7065",
                 "width": 820
               },
               {
@@ -681,7 +681,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/lexdrive/be0b4ccf178a0337e0aa5eee84bf18155343f5c1205855821020af5e91baa68a.webp",
                 "sha256": "be0b4ccf178a0337e0aa5eee84bf18155343f5c1205855821020af5e91baa68a",
-                "sourceSha256": "e61f3f50b2c6335346c573b19d3404d4b62a9bdb2ff5044b516d7a2706a42065",
+                "sourceSha256": "7e12f79f5f5f85240f6a62ff41061dc73c4768290f67149f200dd2e3f9f4cd07",
                 "width": 820
               }
             ],
@@ -695,8 +695,8 @@
           "date": "2026-11-15T20:48:14Z",
           "image": {
             "height": 512,
-            "path": "assets/appstore/verified-media/lexdrive/3d7f28971695a8994bb8db779dc9bbf2e68e1d2c071b2befc83fc638cb9aaa1b.jpg",
-            "sha256": "3d7f28971695a8994bb8db779dc9bbf2e68e1d2c071b2befc83fc638cb9aaa1b",
+            "path": "assets/appstore/verified-media/lexdrive/6303a36777e612be865729c456a957e8ddd5558ce0cf45a2071186aa7cb120bc.jpg",
+            "sha256": "6303a36777e612be865729c456a957e8ddd5558ce0cf45a2071186aa7cb120bc",
             "width": 512
           },
           "source": "public-app-store",
@@ -812,7 +812,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/f669db74ce9f668a6bec0e5a86d0b13e4c86881ba2f9b981a21d4286d49b4771.webp",
                 "sha256": "f669db74ce9f668a6bec0e5a86d0b13e4c86881ba2f9b981a21d4286d49b4771",
-                "sourceSha256": "f4796d12c2e676817808fea023f16d425a8b10cfe78670ace0b95292a6684cc6",
+                "sourceSha256": "2db2d8164f0f68e4c476e9b0073c6fd3c5938356f7bcf3f46cfbca619c201e5f",
                 "width": 820
               },
               {
@@ -828,7 +828,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/3459c00a8eab834aec6c85fe7a74407d70224a535ea0c72a9e55d0e867f28c73.webp",
                 "sha256": "3459c00a8eab834aec6c85fe7a74407d70224a535ea0c72a9e55d0e867f28c73",
-                "sourceSha256": "17e345bf38463d7384f5c7cc4b280423197a83bbe6288e7e9f082b6c94c8de50",
+                "sourceSha256": "cf7c9da9b33bf86fd8d602510c09ef6570ff8df14309e474138cec1270507ac7",
                 "width": 820
               }
             ],
@@ -846,7 +846,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/4ed0058776ef4cda6bdadbcfa2f9d2c3f99bab6619c7ea5bcd2ce93290a7b91c.webp",
                 "sha256": "4ed0058776ef4cda6bdadbcfa2f9d2c3f99bab6619c7ea5bcd2ce93290a7b91c",
-                "sourceSha256": "4ba2ef88de71fc7d0392dfffa2479b66f385cf025597106f7f47dba3f5abeae3",
+                "sourceSha256": "a87fa145b2b05377bce63de15fe1f3db5abf4e2083925e94df492b13971eedf6",
                 "width": 820
               },
               {
@@ -854,7 +854,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/807e2ab520dbbc3c648607bda990c5e191a30689829ef825c67056755a43baa3.webp",
                 "sha256": "807e2ab520dbbc3c648607bda990c5e191a30689829ef825c67056755a43baa3",
-                "sourceSha256": "d738c3814fee19d3dc619615f838980ab4ff7f63f89b0e1c8c12d907e3df3d68",
+                "sourceSha256": "1db534253becd71a01a36bb97f6f77bdb435c864b921e00c7ae2be28e5dbb7e1",
                 "width": 820
               },
               {
@@ -862,7 +862,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/56862a3d2dac1e8865162b19d01a479126f74379552a951030e6174e0e4d9714.webp",
                 "sha256": "56862a3d2dac1e8865162b19d01a479126f74379552a951030e6174e0e4d9714",
-                "sourceSha256": "416ce111ea58928983dab322627a87fe4f9ea4c5bf8feb948a3925a07a29b382",
+                "sourceSha256": "4e3d62cb29696f1a0d210583ce824e15190085bf40ddab2ac75d8e4aeb4ad11f",
                 "width": 820
               }
             ],
@@ -880,7 +880,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/771647a07ecbdf52b49f4e82feedf0da5eaa2c73c39232e309c393745378d1a9.webp",
                 "sha256": "771647a07ecbdf52b49f4e82feedf0da5eaa2c73c39232e309c393745378d1a9",
-                "sourceSha256": "6515c110fab82bc1b15fd13b48768466f5504277d4ff84f580f4e3b9eb56bcc1",
+                "sourceSha256": "cca85456f66ae456c1508bed444d4d052f7d429e20386515808a747586644fe5",
                 "width": 820
               },
               {
@@ -888,7 +888,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/a59b33a28d87c10c3dd6145e9beb8446463d159e926b4721a1f4f89f5ac66f3f.webp",
                 "sha256": "a59b33a28d87c10c3dd6145e9beb8446463d159e926b4721a1f4f89f5ac66f3f",
-                "sourceSha256": "0f4d24a97455294dee79162a41cd9f139f62b3734114224ca46803e552e52bc4",
+                "sourceSha256": "142f4b0db1a91be1ac1d41bb9917e8196f44ed7a613b8355e36ec552ef53f17f",
                 "width": 820
               },
               {
@@ -896,7 +896,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/0f92dde9220950ff98b471ac84a5712e3706bd626466e5761e33f72374672638.webp",
                 "sha256": "0f92dde9220950ff98b471ac84a5712e3706bd626466e5761e33f72374672638",
-                "sourceSha256": "bc6f3bf21652f42a3a7992f162ef361beb4351d8703b2bfcb580349a0de19051",
+                "sourceSha256": "387cd26b4ce019b1ae620022bd9eaca88a1a6c65abb695434ce0ba24667a3be5",
                 "width": 820
               }
             ],
@@ -914,7 +914,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/fe7e93da93ecf4b743567c95aa1663c9dfcec5c2277f9faedefdc54837a11e59.webp",
                 "sha256": "fe7e93da93ecf4b743567c95aa1663c9dfcec5c2277f9faedefdc54837a11e59",
-                "sourceSha256": "3e746ab6482deae5f3fedc8e3402d368ba1b23d4fe16f1ce95656166d46358cf",
+                "sourceSha256": "36ebbe3c281e637a2392c0eddd51dc2fc1dc61a77efa912655a1a7a1dbed87e9",
                 "width": 820
               },
               {
@@ -922,7 +922,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/cf33b2b00a3b01822ccb6164f5a1753ee57f831b366444e1f4898304c642b334.webp",
                 "sha256": "cf33b2b00a3b01822ccb6164f5a1753ee57f831b366444e1f4898304c642b334",
-                "sourceSha256": "c6583782ea9c231380194d92b7d550710daec4f00a70ba2426a60661a8f2ebce",
+                "sourceSha256": "feae17c2a03f11108263442934c6a3e89bfb77958423b6b216d2cf2176c02c85",
                 "width": 820
               },
               {
@@ -930,7 +930,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/b86b6f9c42f0cbca7ab88ef47e566d8e558273508e3ec4b1e56f274b4849bbfd.webp",
                 "sha256": "b86b6f9c42f0cbca7ab88ef47e566d8e558273508e3ec4b1e56f274b4849bbfd",
-                "sourceSha256": "4e4ed7f86224a8e3efb9005780053789ca5f9495f2df6982e7ee470b6d691935",
+                "sourceSha256": "0e0f82a3560281da6eef95fac1b3e2fd4ed4b313e83defe7cb1c6784b8585359",
                 "width": 820
               }
             ],
@@ -956,7 +956,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/e5ba527b9fc51d2ae26537fd7059fc8317c898e6af2622a6275bf1beb20b89d5.webp",
                 "sha256": "e5ba527b9fc51d2ae26537fd7059fc8317c898e6af2622a6275bf1beb20b89d5",
-                "sourceSha256": "b0ecf61d88758225078d327ddd28873be00a5ed0f7c0e4e26db260ce9a68aa1b",
+                "sourceSha256": "e3f14e0f00d0ddd5fb2e89b30944916a9479fc4d17e33887d3c0ec33249237c0",
                 "width": 820
               },
               {
@@ -982,7 +982,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/4bbc29f243129a72849ac4ee18c5016fe99a6661569c50093af1817ac0d21b32.webp",
                 "sha256": "4bbc29f243129a72849ac4ee18c5016fe99a6661569c50093af1817ac0d21b32",
-                "sourceSha256": "64657d6c1d8d59299868541e0f742adc6b55bf2e433a2b412d3eeb8f8715adbc",
+                "sourceSha256": "7ad4aca115a48890ab667f9c4ec68282a1ff077ca117ccd21c9f2386db639ec9",
                 "width": 820
               },
               {
@@ -990,7 +990,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/31e7182ac4cd3e85ed075b14032bedb47502d776105aeecd903e755288899cf3.webp",
                 "sha256": "31e7182ac4cd3e85ed075b14032bedb47502d776105aeecd903e755288899cf3",
-                "sourceSha256": "6d40f79983f3ab955da29d5df49774d05dbf2cbed10905329c7565aef3a1d240",
+                "sourceSha256": "25b3affcb9d5570eca0da6f62da781fce05fdb196f801977f78a5bfacca38025",
                 "width": 820
               },
               {
@@ -998,7 +998,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/penazenka-kariet/f8a2100ee971fc569bad94d6a4816f9b3596249b6ae8eb18d2596e0a9a0c3380.webp",
                 "sha256": "f8a2100ee971fc569bad94d6a4816f9b3596249b6ae8eb18d2596e0a9a0c3380",
-                "sourceSha256": "7b5c145f40f635ff6d523c18d5fb9f9727719b11a37e2b018b6775b708fc7d36",
+                "sourceSha256": "8bc7b86687d1405cd4da2ab7fe616af421a82e27a89aa8495cfa5c9234f14555",
                 "width": 820
               }
             ],
@@ -1012,8 +1012,8 @@
           "date": "2026-09-17T14:42:59Z",
           "image": {
             "height": 512,
-            "path": "assets/appstore/verified-media/penazenka-kariet/76274755ea01e9e413c49962b5bec040354099fd1499e8a3ed3ac69cfaa45920.jpg",
-            "sha256": "76274755ea01e9e413c49962b5bec040354099fd1499e8a3ed3ac69cfaa45920",
+            "path": "assets/appstore/verified-media/penazenka-kariet/f2ee597b46b9fea145229b9d0a671a8b44963261b9557225d09f0fc51e3e8da9.jpg",
+            "sha256": "f2ee597b46b9fea145229b9d0a671a8b44963261b9557225d09f0fc51e3e8da9",
             "width": 512
           },
           "source": "public-app-store",
@@ -1105,7 +1105,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/strazca-terminov/6f1554d2ee1c40f036be83bd493fa1ac0b6bda97ad964d621b56f5a7eb12004a.webp",
                 "sha256": "6f1554d2ee1c40f036be83bd493fa1ac0b6bda97ad964d621b56f5a7eb12004a",
-                "sourceSha256": "4882baa5ee8de0e6c5fce6f3206c9481d1176622443769e9006c431892c2d286",
+                "sourceSha256": "9d991014e3ba67bf998418f6daab298634411b3e43be075df27c8ef3f39adc24",
                 "width": 820
               },
               {
@@ -1121,7 +1121,7 @@
                 "height": 1775,
                 "path": "assets/appstore/verified-media/strazca-terminov/0e3bc2e6bb0f88d593fd50cad780f9aa773345cb7e4387e6bd2410b54bf8476e.webp",
                 "sha256": "0e3bc2e6bb0f88d593fd50cad780f9aa773345cb7e4387e6bd2410b54bf8476e",
-                "sourceSha256": "afe9dabfbad990df24ff5f1a2ac0c693b5fe2014be9611996ea1c7de2d8c70ba",
+                "sourceSha256": "2442babd7eb43855472634872d7eeae1c9cdd542359dbf4699094bc2227b5c04",
                 "width": 820
               }
             ],
@@ -1135,8 +1135,8 @@
           "date": "2026-11-28T23:45:52Z",
           "image": {
             "height": 512,
-            "path": "assets/appstore/verified-media/strazca-terminov/9cb89b0cfb3365d973247211fa5a07cdbaf7d5d5845ed98e3235250801cafd6c.jpg",
-            "sha256": "9cb89b0cfb3365d973247211fa5a07cdbaf7d5d5845ed98e3235250801cafd6c",
+            "path": "assets/appstore/verified-media/strazca-terminov/6e0865bb25e70a27c3c4c5bdd5132b983cf63408623d6c6e4206012bc5abb5fe.jpg",
+            "sha256": "6e0865bb25e70a27c3c4c5bdd5132b983cf63408623d6c6e4206012bc5abb5fe",
             "width": 512
           },
           "source": "public-app-store",
