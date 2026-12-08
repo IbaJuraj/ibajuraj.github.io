@@ -31,6 +31,7 @@ class Tests(unittest.TestCase):
         self.assertTrue(allowed("locales/es.json",{"sk","es"}))
         self.assertFalse(allowed("locales/privacy-fr.json",{"sk","es"}))
         self.assertFalse(allowed("locales/auxiliary-pending.json",{"sk","es"}))
+        self.assertFalse(allowed("locales/auxiliary-source.json",{"sk","es"}))
     def test_committed_public_artifact(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)/"site"
@@ -60,6 +61,7 @@ class Tests(unittest.TestCase):
             self.assertEqual({p.name for p in (out/"locales").glob("*.json")},
                 {Path(p).name for p in locale_paths({k for k,v in profile.items() if v["webStatus"]=="active"})})
             self.assertFalse((out/"locales/auxiliary-pending.json").exists())
+            self.assertFalse((out/"locales/auxiliary-source.json").exists())
     def test_freshness(self):
         now = datetime(2026,12,2,12,tzinfo=timezone.utc)
         release = {"version":"1.62.0","date":"2026-11-28T12:00:00Z"}

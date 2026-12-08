@@ -5,7 +5,7 @@ import json
 import re
 import subprocess
 import tempfile
-from language_profile import BASELINE_ACTIVE, load_profile, validate
+from language_profile import BASELINE_ACTIVE, WEB_KEY, AUX_SOURCE, load_profile, validate
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +30,9 @@ STATIC.update(f"assets/screenshots/{slug}-{i}.webp" for slug in APPS for i in (1
 APP_PATTERN = "(?:" + "|".join(APPS) + ")"
 
 def locale_paths(languages):
+    languages=set(languages)
+    if any(not isinstance(lang,str) or not WEB_KEY.fullmatch(lang) for lang in languages):
+        raise ValueError("Invalid locale path key")
     return {f"locales/{prefix}{lang}.json" for prefix in ("","privacy-")
             for lang in languages if lang!="sk"}
 
@@ -65,7 +68,7 @@ def committed_languages(root, entries):
         snapshot=Path(tmp)
         copy_blob("assets/appstore/config.json",snapshot)
         cfg=load_profile(snapshot)
-        for path in {"i18n.js","link-i18n.js","privacy.html","locales/auxiliary-pending.json"}|locale_paths(cfg["languageProfile"]):
+        for path in {"i18n.js","link-i18n.js","privacy.html",AUX_SOURCE}|locale_paths(cfg["languageProfile"]):
             copy_blob(path,snapshot)
         validate(snapshot)
         return frozenset(cfg["storefronts"])

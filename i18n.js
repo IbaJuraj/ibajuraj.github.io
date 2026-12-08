@@ -5,7 +5,7 @@
   const applyAppearance = () => {if(appearance==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=appearance;};
   applyAppearance();
   // Public projection of assets/appstore/config.json; validated by language_profile.py.
-  const LANGUAGE_PROFILE = {"sk":{"name":"Slovenčina","storefront":"sk","appleLanguage":"sk","autoLabel":"Automaticky"},"cs":{"name":"Čeština","storefront":"cz","appleLanguage":"cs","autoLabel":"Automaticky"},"en":{"name":"English","storefront":"us","appleLanguage":"en","autoLabel":"Automatic"},"de":{"name":"Deutsch","storefront":"de","appleLanguage":"de","autoLabel":"Automatisch"},"pl":{"name":"Polski","storefront":"pl","appleLanguage":"pl","autoLabel":"Automatycznie"},"hu":{"name":"Magyar","storefront":"hu","appleLanguage":"hu","autoLabel":"Automatikus"}};
+  const LANGUAGE_PROFILE = {"sk":{"name":"Slovenčina","storefront":"sk","appleLanguage":"sk","autoLabel":"Automaticky","webTag":"sk","formatLocale":"sk","direction":"ltr","aliases":[]},"cs":{"name":"Čeština","storefront":"cz","appleLanguage":"cs","autoLabel":"Automaticky","webTag":"cs","formatLocale":"cs","direction":"ltr","aliases":["cz"]},"en":{"name":"English","storefront":"us","appleLanguage":"en","autoLabel":"Automatic","webTag":"en","formatLocale":"en-US","direction":"ltr","aliases":["en-US"]},"de":{"name":"Deutsch","storefront":"de","appleLanguage":"de","autoLabel":"Automatisch","webTag":"de","formatLocale":"de-DE","direction":"ltr","aliases":["de-DE"]},"pl":{"name":"Polski","storefront":"pl","appleLanguage":"pl","autoLabel":"Automatycznie","webTag":"pl","formatLocale":"pl","direction":"ltr","aliases":[]},"hu":{"name":"Magyar","storefront":"hu","appleLanguage":"hu","autoLabel":"Automatikus","webTag":"hu","formatLocale":"hu","direction":"ltr","aliases":[]}};
   const SUPPORTED = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.name]));
   const SK_META = {
     siteTitle: "IbaJuraj Apps",
@@ -22,21 +22,63 @@
   const STOREFRONT = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.storefront]));
   const STORAGE_KEY = "ibajuraj-language";
 
+  // BEGIN GENERATED LANGUAGE RUNTIME
+  const tagKey = value => String(value ?? "").trim().toLowerCase().replace(/_/g,"-");
+  const languageAliases = new Map();
+  for(const [code,profile] of Object.entries(LANGUAGE_PROFILE)){
+    for(const alias of [code,profile.webTag,...profile.aliases]){
+      const key=tagKey(alias), prior=languageAliases.get(key);
+      if(prior && prior!==code)throw new Error("Ambiguous language projection");
+      languageAliases.set(key,code);
+    }
+  }
   const normalizeLanguage = value => {
-    const short = String(value || "").trim().toLowerCase().split(/[-_]/)[0];
-    const code = short === "cz" ? "cs" : short;
-    return Object.prototype.hasOwnProperty.call(LANGUAGE_PROFILE, code) ? code : null;
+    let candidate=tagKey(value);
+    if(candidate.length>80||!/^[a-z]{2,3}(?:-[a-z0-9]{1,8}){0,6}$/.test(candidate))return null;
+    while(candidate){
+      if(languageAliases.has(candidate))return languageAliases.get(candidate);
+      const boundary=candidate.lastIndexOf("-");
+      if(boundary<0)break;
+      candidate=candidate.slice(0,boundary);
+    }
+    return null;
   };
-
+  const resolvePreference = (param,stored,browserLanguages) => {
+    const preferenceValue=value=>value==="auto"?"auto":normalizeLanguage(value);
+    const explicit=preferenceValue(param),saved=preferenceValue(stored);
+    const preference=explicit||saved||"auto";
+    const detected=Array.from(browserLanguages||[]).map(normalizeLanguage).find(Boolean)||"en";
+    return {explicit,preference,language:preference==="auto"?detected:preference};
+  };
+  const profileFor = code => Object.hasOwn(LANGUAGE_PROFILE,code)?LANGUAGE_PROFILE[code]:LANGUAGE_PROFILE.sk;
+  const applyLanguageMetadata = (root,code) => {
+    const profile=profileFor(code);
+    root.lang=profile.webTag;root.dir=profile.direction;
+  };
+  const localeFormat = (code,kind,value,options={}) => {
+    const locale=profileFor(code).formatLocale;
+    try{
+      if(kind==="date"){
+        const date=value instanceof Date?value:new Date(value);
+        return Number.isFinite(date.getTime())?new Intl.DateTimeFormat(locale,options).format(date):"";
+      }
+      if(kind==="number")return Number.isFinite(value)?new Intl.NumberFormat(locale,options).format(value):"";
+      if(kind==="plural")return Number.isFinite(value)?new Intl.PluralRules(locale,options).select(value):"other";
+    }catch(_){return kind==="plural"?"other":"";}
+    return "";
+  };
+  const pluralText = (code,count,forms,options={}) => {
+    const category=localeFormat(code,"plural",count,options);
+    const form=Object.hasOwn(forms||{},category)?forms[category]:forms?.other;
+    return typeof form==="string"?form.replaceAll("{count}",localeFormat(code,"number",count)):"";
+  };
+  // END GENERATED LANGUAGE RUNTIME
   const isPrivacyPage = /privacy\.html$/i.test(window.location.pathname);
-
   const params = new URLSearchParams(window.location.search);
-  const explicit = params.get("lang") === "auto" ? "auto" : normalizeLanguage(params.get("lang"));
-  let saved = null;
-  try { const stored = localStorage.getItem(STORAGE_KEY); saved = stored === "auto" ? "auto" : normalizeLanguage(stored); } catch (_) {}
-  const browser = (navigator.languages || [navigator.language]).map(normalizeLanguage).find(Boolean) || "en";
-  const preference = explicit || saved || "auto";
-  let currentLanguage = preference === "auto" ? browser : preference;
+  let stored = null;
+  try { stored=localStorage.getItem(STORAGE_KEY); } catch (_) {}
+  const {explicit,preference,language}=resolvePreference(params.get("lang"),stored,navigator.languages||[navigator.language]);
+  let currentLanguage=language;
   let localeLoaded = currentLanguage === "sk";
   let privacyLoaded = !isPrivacyPage || currentLanguage === "sk";
   let translationFallback = false;
@@ -52,7 +94,12 @@
     t,
     message,
     supported: { ...SUPPORTED },
-    storefronts: { ...STOREFRONT }
+    storefronts: { ...STOREFRONT },
+    appleLanguages: Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.appleLanguage])),
+    formatDate: (value,options={dateStyle:"medium",timeZone:"UTC"})=>localeFormat(currentLanguage,"date",value,options),
+    formatNumber: (value,options={})=>localeFormat(currentLanguage,"number",value,options),
+    pluralCategory: (value,options={})=>localeFormat(currentLanguage,"plural",value,options),
+    formatPlural: (value,forms,options={})=>pluralText(currentLanguage,value,forms,options)
   };
 
   const loadLocale = async () => {
@@ -172,7 +219,7 @@
       ? (info.privacyDescription || SK_META.privacyDescription)
       : (info.siteDescription || SK_META.siteDescription);
 
-    document.documentElement.lang = currentLanguage === "pt" ? "pt-BR" : currentLanguage;
+    applyLanguageMetadata(document.documentElement,currentLanguage);
     document.title = title;
 
     const description = document.querySelector('meta[name="description"]');
@@ -231,6 +278,7 @@
       const option = document.createElement("option");
       option.value = code;
       option.textContent = name;
+      if(code!=="auto"){option.lang=profileFor(code).webTag;option.dir=profileFor(code).direction;}
       if(code==="auto"){
         option.title=t("Automaticky (podľa zariadenia)");
         option.setAttribute("aria-label",t("Automaticky (podľa zariadenia)"));
@@ -283,7 +331,7 @@
     Object.keys(SUPPORTED).forEach((code) => {
       const link = document.createElement("link");
       link.rel = "alternate";
-      link.hreflang = code === "pt" ? "pt-BR" : code;
+      link.hreflang = profileFor(code).webTag;
       link.href = code === "sk"
         ? `https://ibajuraj.github.io${basePath}`
         : `https://ibajuraj.github.io${basePath}?lang=${code}`;

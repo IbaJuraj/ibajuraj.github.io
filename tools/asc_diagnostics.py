@@ -14,7 +14,7 @@ def known_language(lang):
 STAGES = frozenset(("authorization","credential-config","credential-file","signer","catalog-read",
     "catalog-inventory","app-identity","public-release","version-list","version-selection",
     "localization-list","locale-inventory","locale-text","app-info","slovak-required","media-stage",
-    "media-inventory","media-icon","media-gallery","media-persist","local-persist",
+    "media-inventory","media-icon","media-gallery","media-budget","media-persist","local-persist",
     "acceptance-evidence","evidence-app","evidence-text","evidence-media","unknown"))
 # Only exact, locally authored messages may become public diagnostic codes.
 # Arbitrary exception text, URLs, response bodies, ids, key values never get logged.

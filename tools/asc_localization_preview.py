@@ -218,11 +218,12 @@ def read_app_info(app_id, selected, token, request):
 def select_localizations(rows, release):
     selected = {}
     seen = set()
+    reverse = {value:key for key,value in LANGUAGES.items()}
     for row in rows:
         if row.get("type") != "appStoreVersionLocalizations":
             raise ValueError("Unexpected localization resource")
         a = row.get("attributes", {})
-        lang = next((k for k,v in LANGUAGES.items() if v == a.get("locale")), None)
+        lang = reverse.get(a.get("locale"))
         if lang is None:
             continue
         if lang in seen:

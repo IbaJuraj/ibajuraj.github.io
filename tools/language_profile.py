@@ -5,8 +5,12 @@ import json
 import re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-FIELDS = {"name","ascLocale","storefront","appleLanguage","autoLabel","webStatus","mappingEvidence"}
-PUBLIC_FIELDS = ("name","storefront","appleLanguage","autoLabel")
+FIELDS = {"name","ascLocale","storefront","appleLanguage","autoLabel","webStatus","mappingEvidence","webTag","formatLocale","direction","aliases"}
+PUBLIC_FIELDS = ("name","storefront","appleLanguage","autoLabel","webTag","formatLocale","direction","aliases")
+MAX_LANGUAGES = 80
+# Supported BCP 47 language[-Script][-REGION] subset. Internal keys are URL/path-safe lowercase.
+WEB_TAG = re.compile(r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?")
+WEB_KEY = re.compile(r"[a-z]{2,3}(?:-[a-z]{4})?(?:-(?:[a-z]{2}|[0-9]{3}))?")
 BASELINE_ACTIVE = frozenset({"sk","cs","en","de","pl","hu"})
 CODE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}")
 POLICY_KEYS = ["Oznámenia o nových verziách v kanáli Telegram sú publikované v slovenčine.","Otázky môžete posielať v ľubovoľnom jazyku. Budeme sa snažiť odpovedať vo vašom jazyku.","Správy v diskusnej skupine môžu vidieť aj ostatní členovia. Nezverejňujte osobné ani citlivé údaje.","Ďalšie jazyky podpory","Obsah je dostupný iba v slovenčine.","Screenshoty z App Store","Screenshoty z App Store – slovenská lokalizácia","Ukážkové obrázky webu obsahujú ukážkové údaje; jazyk nemusí zodpovedať zvolenému jazyku."]
@@ -14,17 +18,34 @@ POLICY_KEYS = ["Oznámenia o nových verziách v kanáli Telegram sú publikovan
 def load_profile(root=ROOT):
     cfg=json.loads((root/"assets/appstore/config.json").read_text(encoding="utf-8"))
     profiles=cfg.get("languageProfile")
-    if not isinstance(profiles,dict) or not profiles or len(profiles)>80:
+    if not isinstance(profiles,dict) or not profiles or len(profiles)>MAX_LANGUAGES:
         raise ValueError("Invalid language profile")
     seen=set()
+    aliases={}
+    web_tags=set()
     for lang,p in profiles.items():
-        if not re.fullmatch(r"[a-z]{2,3}",lang) or not isinstance(p,dict) or set(p)!=FIELDS:
+        if not WEB_KEY.fullmatch(lang) or not isinstance(p,dict) or set(p)!=FIELDS:
             raise ValueError("Invalid language profile entry")
-        if any(not isinstance(p[k],str) or not p[k].strip() or len(p[k])>100 for k in FIELDS-{"storefront"}):
+        if any(not isinstance(p[k],str) or not p[k].strip() or len(p[k])>100 for k in FIELDS-{"storefront","aliases"}):
             raise ValueError("Invalid profile text")
-        if not CODE.fullmatch(p["ascLocale"]) or p["ascLocale"] in seen or p["appleLanguage"]!=lang:
+        if (not CODE.fullmatch(p["ascLocale"]) or p["ascLocale"].lower() in seen
+                or not CODE.fullmatch(p["appleLanguage"])):
             raise ValueError("Ambiguous exact locale mapping")
-        seen.add(p["ascLocale"])
+        seen.add(p["ascLocale"].lower())
+        if (not WEB_TAG.fullmatch(p["webTag"]) or not WEB_TAG.fullmatch(p["formatLocale"])
+                or p["webTag"].lower() in web_tags or p["direction"] not in ("ltr","rtl")):
+            raise ValueError("Invalid web locale metadata")
+        web_tags.add(p["webTag"].lower())
+        extra=p["aliases"]
+        if (not isinstance(extra,list) or len(extra)>12
+                or any(not isinstance(a,str) or not CODE.fullmatch(a) for a in extra)
+                or len({a.lower() for a in extra})!=len(extra)):
+            raise ValueError("Invalid language aliases")
+        for alias in (lang,p["webTag"],*extra):
+            key=alias.lower()
+            if key in aliases and aliases[key]!=lang:
+                raise ValueError("Ambiguous language alias")
+            aliases[key]=lang
         if p["webStatus"]=="active":
             if not isinstance(p["storefront"],str) or not re.fullmatch(r"[a-z]{2}",p["storefront"]):
                 raise ValueError("Active web language requires explicit storefront")
@@ -139,8 +160,27 @@ def activation_identity(root, lang, cfg, aux):
         "auxSha256":hashlib.sha256(json.dumps(aux[lang],ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest(),
         "ascLocale":profile["ascLocale"],
         "storefront":profile["storefront"],
+        "profileSha256":hashlib.sha256(json.dumps(profile,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest(),
     }
 
+
+AUX_SOURCE = "locales/auxiliary-source.json"
+AUX_PATTERN = re.compile(r"^  const data=(\{[^\n]*\});$",re.M)
+
+def auxiliary_source(root=ROOT,cfg=None):
+    """Canonical private dictionary; runtime contains approved active entries only."""
+    if cfg is None:cfg=load_profile(root)
+    source=json.loads((root/AUX_SOURCE).read_text(encoding="utf-8"))
+    active=set(active_asc_languages(cfg))-{"sk"}
+    known=set(cfg["languageProfile"])-{"sk"}
+    if not isinstance(source,dict) or not active<=set(source)<=known:
+        raise ValueError("Invalid auxiliary source inventory")
+    return source
+
+def auxiliary_projection(root=ROOT,cfg=None):
+    if cfg is None:cfg=load_profile(root)
+    source=auxiliary_source(root,cfg)
+    return {k:source[k] for k in active_asc_languages(cfg) if k!="sk"}
 
 def web_readiness(root=ROOT):
     """Structural readiness only, not legal approval or translation quality."""
@@ -149,19 +189,8 @@ def web_readiness(root=ROOT):
     privacy_source=root/"locales/privacy-en.json"
     privacy_en=json.loads(privacy_source.read_text(encoding="utf-8"))
     privacy_blob=privacy_source_blob(privacy_source)
-    match=re.search(r"const data=(\{[^\n]*\});",(root/"link-i18n.js").read_text(encoding="utf-8"))
-    if not match:raise ValueError("Auxiliary localization inventory unavailable")
-    aux=json.loads(match.group(1))
-    # Draft auxiliary copy is deliberately excluded from the runtime script
-    # and public staging allowlist until approved activation.
-    pending_file=root/"locales/auxiliary-pending.json"
-    pending_aux=json.loads(pending_file.read_text(encoding="utf-8")) if pending_file.is_file() else {}
+    aux=auxiliary_source(root,cfg)
     pending={k for k,p in cfg["languageProfile"].items() if p["webStatus"]=="pending"}
-    active=set(cfg["languageProfile"])-pending
-    if not isinstance(aux,dict) or set(aux)!=active-{"sk"}:
-        raise ValueError("Auxiliary runtime projection drift")
-    if not isinstance(pending_aux,dict) or not set(pending_aux)<=pending or set(aux)&set(pending_aux):
-        raise ValueError("Invalid pending auxiliary inventory or premature runtime activation")
     result={}
     for lang,p in cfg["languageProfile"].items():
         missing=[]
@@ -189,7 +218,7 @@ def web_readiness(root=ROOT):
                         if not actual.get("title") or any(len(actual.get(k,[]))!=len(value.get(k,[])) for k in ("paragraphs","items")):
                             missing.append("privacy-card-coverage");break
             else:missing.append("privacy-dictionary")
-            aux_record=(pending_aux if p["webStatus"]=="pending" else aux).get(lang,{})
+            aux_record=aux.get(lang,{})
             if (not isinstance(aux_record,dict) or set(aux_record)!=set(aux["en"]) or
                     any(not isinstance(aux_record.get(k),dict) or
                         set(aux_record[k])!=set(aux["en"][k]) or
@@ -219,6 +248,9 @@ def web_readiness(root=ROOT):
     return result
 
 PROJECTION_SCRIPTS = ("i18n.js","link-i18n.js")
+# One authoritative generated runtime, shared by portal and deep-link pages.
+LANGUAGE_RUNTIME_SOURCE = "  // BEGIN GENERATED LANGUAGE RUNTIME\n  const tagKey = value => String(value ?? \"\").trim().toLowerCase().replace(/_/g,\"-\");\n  const languageAliases = new Map();\n  for(const [code,profile] of Object.entries(LANGUAGE_PROFILE)){\n    for(const alias of [code,profile.webTag,...profile.aliases]){\n      const key=tagKey(alias), prior=languageAliases.get(key);\n      if(prior && prior!==code)throw new Error(\"Ambiguous language projection\");\n      languageAliases.set(key,code);\n    }\n  }\n  const normalizeLanguage = value => {\n    let candidate=tagKey(value);\n    if(candidate.length>80||!/^[a-z]{2,3}(?:-[a-z0-9]{1,8}){0,6}$/.test(candidate))return null;\n    while(candidate){\n      if(languageAliases.has(candidate))return languageAliases.get(candidate);\n      const boundary=candidate.lastIndexOf(\"-\");\n      if(boundary<0)break;\n      candidate=candidate.slice(0,boundary);\n    }\n    return null;\n  };\n  const resolvePreference = (param,stored,browserLanguages) => {\n    const preferenceValue=value=>value===\"auto\"?\"auto\":normalizeLanguage(value);\n    const explicit=preferenceValue(param),saved=preferenceValue(stored);\n    const preference=explicit||saved||\"auto\";\n    const detected=Array.from(browserLanguages||[]).map(normalizeLanguage).find(Boolean)||\"en\";\n    return {explicit,preference,language:preference===\"auto\"?detected:preference};\n  };\n  const profileFor = code => Object.hasOwn(LANGUAGE_PROFILE,code)?LANGUAGE_PROFILE[code]:LANGUAGE_PROFILE.sk;\n  const applyLanguageMetadata = (root,code) => {\n    const profile=profileFor(code);\n    root.lang=profile.webTag;root.dir=profile.direction;\n  };\n  const localeFormat = (code,kind,value,options={}) => {\n    const locale=profileFor(code).formatLocale;\n    try{\n      if(kind===\"date\"){\n        const date=value instanceof Date?value:new Date(value);\n        return Number.isFinite(date.getTime())?new Intl.DateTimeFormat(locale,options).format(date):\"\";\n      }\n      if(kind===\"number\")return Number.isFinite(value)?new Intl.NumberFormat(locale,options).format(value):\"\";\n      if(kind===\"plural\")return Number.isFinite(value)?new Intl.PluralRules(locale,options).select(value):\"other\";\n    }catch(_){return kind===\"plural\"?\"other\":\"\";}\n    return \"\";\n  };\n  const pluralText = (code,count,forms,options={}) => {\n    const category=localeFormat(code,\"plural\",count,options);\n    const form=Object.hasOwn(forms||{},category)?forms[category]:forms?.other;\n    return typeof form===\"string\"?form.replaceAll(\"{count}\",localeFormat(code,\"number\",count)):\"\";\n  };\n  // END GENERATED LANGUAGE RUNTIME"
+RUNTIME_PATTERN = re.compile(r"^  // BEGIN GENERATED LANGUAGE RUNTIME\n.*?^  // END GENERATED LANGUAGE RUNTIME$",re.M|re.S)
 PROJECTION_PATTERN = re.compile(r"^  const LANGUAGE_PROFILE = (\{[^\n]*\});$",re.M)
 
 def render_browser_projections(root=ROOT):
@@ -232,7 +264,16 @@ def render_browser_projections(root=ROOT):
         source=path.read_text(encoding="utf-8")
         if len(list(PROJECTION_PATTERN.finditer(source)))!=1:
             raise ValueError("Missing or duplicate browser language projection: "+script)
-        rendered[script]=PROJECTION_PATTERN.sub(lambda _: "  const LANGUAGE_PROFILE = "+payload+";",source)
+        if len(list(RUNTIME_PATTERN.finditer(source)))!=1:
+            raise ValueError("Missing or duplicate generated language runtime: "+script)
+        projected=PROJECTION_PATTERN.sub(lambda _: "  const LANGUAGE_PROFILE = "+payload+";",source)
+        projected=RUNTIME_PATTERN.sub(lambda _: LANGUAGE_RUNTIME_SOURCE,projected)
+        if script=="link-i18n.js":
+            if len(list(AUX_PATTERN.finditer(projected)))!=1:
+                raise ValueError("Missing or duplicate generated auxiliary projection")
+            auxiliary=json.dumps(auxiliary_projection(root,cfg),ensure_ascii=False,separators=(",",":"))
+            projected=AUX_PATTERN.sub(lambda _: "  const data="+auxiliary+";",projected)
+        rendered[script]=projected
     return rendered
 
 def write_browser_projections(root=ROOT):
@@ -259,6 +300,13 @@ def validate(root=ROOT):
         match=PROJECTION_PATTERN.search((root/script).read_text(encoding="utf-8"))
         if not match or json.loads(match.group(1))!=expected:
             raise ValueError("Browser language projection drift: "+script)
+        runtime=RUNTIME_PATTERN.findall((root/script).read_text(encoding="utf-8"))
+        if runtime!=[LANGUAGE_RUNTIME_SOURCE]:
+            raise ValueError("Generated language runtime drift: "+script)
+    helper=(root/"link-i18n.js").read_text(encoding="utf-8")
+    matches=AUX_PATTERN.findall(helper)
+    if len(matches)!=1 or json.loads(matches[0])!=auxiliary_projection(root,cfg):
+        raise ValueError("Auxiliary runtime projection drift")
     readiness=web_readiness(root)
     for lang,r in readiness.items():
         if r["webStatus"]=="active" and r["missing"]:

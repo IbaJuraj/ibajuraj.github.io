@@ -16,7 +16,7 @@ function replaceOnce(s, pattern, replacement) {
   assert.equal(matches.length, 1, 'Expected one rehearsal anchor: '+pattern.source);
   return s.replace(pattern, replacement);
 }
-function prepare(root, stage) {
+function prepare(root, stage, expansion=false) {
   const cfg = json(path.join(root,'assets/appstore/config.json'));
   const pending = Object.keys(cfg.languageProfile).filter(l=>cfg.languageProfile[l].webStatus==='pending');
   const active = Object.keys(cfg.languageProfile).filter(l=>cfg.languageProfile[l].webStatus==='active');
@@ -28,7 +28,7 @@ function prepare(root, stage) {
   const all = [...active,...pending];
   const profile = Object.fromEntries(all.map(l=>{
     const p=cfg.languageProfile[l];
-    return [l,{name:p.name,storefront:p.storefront||proposed[l],appleLanguage:p.appleLanguage,autoLabel:p.autoLabel}];
+    return [l,{name:p.name,storefront:p.storefront||proposed[l],appleLanguage:p.appleLanguage,autoLabel:p.autoLabel,webTag:p.webTag,formatLocale:p.formatLocale,direction:p.direction,aliases:p.aliases}];
   }));
   const stageText = file=>fs.readFileSync(path.join(stage,file),'utf8');
   const ref = fs.readFileSync(path.join(stage,'locales/privacy-en.json'));
@@ -55,6 +55,26 @@ function prepare(root, stage) {
     }
     sameKeys(policies[l].cards,refPolicy.cards);
   }
+  // Private-only synthetic locales: no canonical registration or approval is written.
+  const fixtureSources={};
+  if(expansion){
+    for(const [code,webTag,direction,base,storefront] of [
+      ['pt-pt','pt-PT','ltr','pt','pt'],['ar','ar','rtl','en','ae'],['he','he','rtl','en','il'],['zh-hant','zh-Hant','ltr','en','tw']
+    ]){
+      if(all.includes(code))continue;
+      all.push(code);fixtureSources[code]=base;
+      const p={...profile[base],name:'TEST '+webTag,webTag,formatLocale:webTag,direction,aliases:[],appleLanguage:webTag,storefront};
+      profile[code]=p;
+      cfg.languageProfile[code]={...p,ascLocale:webTag};
+      const d=JSON.parse(JSON.stringify(dictionaries[base]));
+      if(code==='ar')d.meta.languageLabel='اختبار';
+      if(code==='he')d.meta.languageLabel='בדיקה';
+      dictionaries[code]=d;policies[code]=JSON.parse(JSON.stringify(policies[base]));
+      fs.writeFileSync(path.join(stage,'locales/'+code+'.json'),JSON.stringify(d),{flag:'wx'});
+      fs.writeFileSync(path.join(stage,'locales/privacy-'+code+'.json'),JSON.stringify(policies[code]),{flag:'wx'});
+    }
+  }
+  assert(!fs.existsSync(path.join(stage,'locales/auxiliary-source.json')));
   assert(!fs.existsSync(path.join(stage,'locales/auxiliary-pending.json')));
   // Materialize both generated registry projections and the auxiliary locale records.
   // All runtime behavior (detection, BCP47, links, help notice) now lives in the actual JS sources.
@@ -64,14 +84,15 @@ function prepare(root, stage) {
     if(name==='link-i18n.js'){
       const auxMatch=source.match(/const data=(\{[^\n]*\});/);
       assert(auxMatch);
-      const pendingPath=path.join(root,'locales/auxiliary-pending.json');
-      const aux={...JSON.parse(auxMatch[1]),...(fs.existsSync(pendingPath)?json(pendingPath):{})};
+      const aux=json(path.join(root,'locales/auxiliary-source.json'));
+      for(const code of Object.keys(JSON.parse(auxMatch[1])))assert.deepEqual(JSON.parse(auxMatch[1])[code],aux[code]);
+      for(const [code,base] of Object.entries(fixtureSources))aux[code]=JSON.parse(JSON.stringify(aux[base]));
       sameKeys(aux,Object.fromEntries(all.filter(l=>l!=='sk').map(l=>[l,1])));
       source=replaceOnce(source,/const data=\{[^\n]*\};/,()=>`const data=${JSON.stringify(aux)};`);
     }
     fs.writeFileSync(path.join(stage,name),source);
   }
-  return {cfg,pending,active,all,profile,policies,dictionaries,sourceBlob};
+  return {cfg,pending,active,all,profile,policies,dictionaries,sourceBlob,fixtureSources};
 }
 // A real PNG fixture with deterministic distinct content identity per locale/app.
 function pngFixture(label){
@@ -132,10 +153,10 @@ async function run(browser, plan, stage){
     });
     return ctx;
   }
-  const tag=l=>l==='pt'?'pt-BR':l;
+  const tag=l=>plan.profile[l].webTag;
   const open=async(page,route,lang)=>{
     await page.goto(ORIGIN+route,{waitUntil:'domcontentloaded'});
-    await page.waitForFunction(l=>document.documentElement.lang===l,tag(lang));
+    await page.waitForFunction(({tag,dir})=>document.documentElement.lang===tag&&document.documentElement.dir===dir,{tag:tag(lang),dir:plan.profile[lang].direction});
     if(!route.startsWith('/invite.html')&&!route.startsWith('/card/')){
       await page.locator('#site-language').waitFor({state:'attached'});
       await page.waitForFunction(l=>window.IbaJurajI18n?.language===l,lang);
@@ -153,7 +174,16 @@ async function run(browser, plan, stage){
         await page.locator('#site-language').waitFor({state:'attached'});
         assert.equal(await page.locator('#site-language option').count(),plan.all.length+1);
         assert.equal(await page.locator('#site-language').inputValue(),'auto');
-        assert.equal(await page.locator('link[hreflang="pt-BR"]').count(),1);
+        assert.equal(await page.locator('link[hreflang]').count(),plan.all.length+1);
+        assert.equal(await page.locator('link[hreflang="'+tag(l)+'"]').count(),1);
+        const formatting=await page.evaluate(locale=>{
+          const i=window.IbaJurajI18n,n=1234.5;
+          return i.formatNumber(n)===new Intl.NumberFormat(locale).format(n)
+            && i.formatDate('2026-01-02T00:00:00Z')===new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'UTC'}).format(new Date('2026-01-02T00:00:00Z'))
+            && i.pluralCategory(2)===new Intl.PluralRules(locale).select(2)
+            && i.formatPlural(2,{other:'{count}'})===i.formatNumber(2);
+        },plan.profile[l].formatLocale);
+        assert(formatting,'Locale formatting '+l);
         if(width===390)await page.locator('.menu-toggle').click();
         await page.locator('#site-language').selectOption(l);
         await page.waitForFunction(v=>new URL(location.href).searchParams.get('lang')===v&&localStorage.getItem('ibajuraj-language')===v,l);
@@ -251,11 +281,11 @@ async function main(){
   let browser;
   try{
     execFileSync('python3',[path.join(ROOT,'tools/stage_public_site.py'),'--output',stage],{cwd:ROOT,stdio:'pipe'});
-    const plan=prepare(ROOT,stage);
+    const plan=prepare(ROOT,stage,process.argv.includes('--expansion-fixtures'));
     const engine=process.env.PORTAL_BROWSER==='webkit'?'webkit':'chromium';
     browser=await require('playwright')[engine].launch({headless:true});
     const result=await run(browser,plan,stage);
-    console.log(JSON.stringify({scope:'R1.2 materialized private candidate; synthetic ASC/media',engine,sourceBlob:plan.sourceBlob,active:plan.active.length,pending:plan.pending.length,...result},null,2));
+    console.log(JSON.stringify({scope:'R1.2 materialized private candidate; synthetic ASC/media',engine,sourceBlob:plan.sourceBlob,active:plan.active.length,pending:plan.pending.length,syntheticLocales:Object.keys(plan.fixtureSources),...result},null,2));
   }finally{
     if(browser)await browser.close();
     fs.rmSync(tmp,{recursive:true,force:true});

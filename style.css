@@ -797,3 +797,14 @@ p { line-height: 1.54; }
 
 /* Deep links: keep support headings clear of the sticky header, including Safari initial fragment navigation. */
 .portal-page #support,.portal-page #support-form-section{scroll-margin-top:calc(var(--header-height) + 12px)}
+
+/* Registry-selected direction; logical alignment and isolated machine identifiers. */
+:root[dir="rtl"] .legal-card ul{padding-left:0;padding-inline-start:21px}
+:root[dir="rtl"] .legal-card li{padding-left:0;padding-inline-start:3px}
+:root[dir="rtl"] .footer-meta{text-align:end}
+:root[dir="rtl"] #message-count{text-align:end}
+:root[dir="rtl"] .catalog-chevron{transform:scaleX(-1)}
+:root[dir="rtl"] .portal-page select,:root[dir="rtl"] .portal-page .form-row select,:root[dir="rtl"] .portal-page #site-language{background-position:17px 50%,12px 50%;padding-left:36px;padding-right:12px}
+#invite-code,.aux-card .row:last-child .value,input[type="email"],input[type="url"]{direction:ltr;unicode-bidi:isolate}
+.aux-card .value{unicode-bidi:plaintext}
+.aux-card .row:last-child .value{unicode-bidi:isolate}

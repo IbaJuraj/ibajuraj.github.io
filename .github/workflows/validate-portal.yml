@@ -1,7 +1,7 @@
 name: Validate portal
 on:
   pull_request:
-    branches: [main]
+    branches: [main, news-02-a2-privacy-evidence-2026-12-08]
   push:
     branches: [main]
 permissions:
@@ -25,7 +25,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/media-test"
           "$RUNNER_TEMP/media-test/bin/python" -m pip install --only-binary=:all: --no-deps -r tools/requirements-media.txt
           "$RUNNER_TEMP/media-test/bin/python" tools/test_media_optimizer.py
-      - run: node --check portal.js && node --check i18n.js && node --check appearance.js
+      - run: node --check portal.js && node --check i18n.js && node --check link-i18n.js && node --check appearance.js && node tools/test_language_runtime.cjs
   browser:
     runs-on: ubuntu-24.04
     steps:
@@ -39,12 +39,17 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portal-server.log 2>&1 &
           node tools/portal_browser_test.cjs
           PORTAL_BROWSER=webkit node tools/portal_browser_test.cjs
+      - name: Private language expansion rehearsal (no network or submissions)
+        run: |
+          node tools/r12_language_rehearsal.cjs --expansion-fixtures
+          PORTAL_BROWSER=webkit node tools/r12_language_rehearsal.cjs --expansion-fixtures
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: portal-mobile-preview
           path: portal-preview/
   live-metadata-preview:
+    if: github.event_name == 'push' || github.base_ref == 'main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

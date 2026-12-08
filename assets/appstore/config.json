@@ -78,7 +78,11 @@
       "appleLanguage": "sk",
       "autoLabel": "Automaticky",
       "webStatus": "active",
-      "mappingEvidence": "existing-news02"
+      "mappingEvidence": "existing-news02",
+      "webTag": "sk",
+      "formatLocale": "sk",
+      "direction": "ltr",
+      "aliases": []
     },
     "cs": {
       "name": "Čeština",
@@ -87,7 +91,13 @@
       "appleLanguage": "cs",
       "autoLabel": "Automaticky",
       "webStatus": "active",
-      "mappingEvidence": "existing-news02"
+      "mappingEvidence": "existing-news02",
+      "webTag": "cs",
+      "formatLocale": "cs",
+      "direction": "ltr",
+      "aliases": [
+        "cz"
+      ]
     },
     "en": {
       "name": "English",
@@ -96,7 +106,13 @@
       "appleLanguage": "en",
       "autoLabel": "Automatic",
       "webStatus": "active",
-      "mappingEvidence": "existing-news02"
+      "mappingEvidence": "existing-news02",
+      "webTag": "en",
+      "formatLocale": "en-US",
+      "direction": "ltr",
+      "aliases": [
+        "en-US"
+      ]
     },
     "de": {
       "name": "Deutsch",
@@ -105,7 +121,13 @@
       "appleLanguage": "de",
       "autoLabel": "Automatisch",
       "webStatus": "active",
-      "mappingEvidence": "existing-news02"
+      "mappingEvidence": "existing-news02",
+      "webTag": "de",
+      "formatLocale": "de-DE",
+      "direction": "ltr",
+      "aliases": [
+        "de-DE"
+      ]
     },
     "pl": {
       "name": "Polski",
@@ -114,7 +136,11 @@
       "appleLanguage": "pl",
       "autoLabel": "Automatycznie",
       "webStatus": "active",
-      "mappingEvidence": "existing-news02"
+      "mappingEvidence": "existing-news02",
+      "webTag": "pl",
+      "formatLocale": "pl",
+      "direction": "ltr",
+      "aliases": []
     },
     "hu": {
       "name": "Magyar",
@@ -123,7 +149,11 @@
       "appleLanguage": "hu",
       "autoLabel": "Automatikus",
       "webStatus": "active",
-      "mappingEvidence": "existing-news02"
+      "mappingEvidence": "existing-news02",
+      "webTag": "hu",
+      "formatLocale": "hu",
+      "direction": "ltr",
+      "aliases": []
     },
     "es": {
       "name": "Español",
@@ -132,7 +162,13 @@
       "appleLanguage": "es",
       "autoLabel": "Automático",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "es",
+      "formatLocale": "es-ES",
+      "direction": "ltr",
+      "aliases": [
+        "es-ES"
+      ]
     },
     "fr": {
       "name": "Français",
@@ -141,7 +177,13 @@
       "appleLanguage": "fr",
       "autoLabel": "Automatique",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "fr",
+      "formatLocale": "fr-FR",
+      "direction": "ltr",
+      "aliases": [
+        "fr-FR"
+      ]
     },
     "hr": {
       "name": "Hrvatski",
@@ -150,7 +192,11 @@
       "appleLanguage": "hr",
       "autoLabel": "Automatski",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "hr",
+      "formatLocale": "hr",
+      "direction": "ltr",
+      "aliases": []
     },
     "it": {
       "name": "Italiano",
@@ -159,7 +205,11 @@
       "appleLanguage": "it",
       "autoLabel": "Automatico",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "it",
+      "formatLocale": "it",
+      "direction": "ltr",
+      "aliases": []
     },
     "nl": {
       "name": "Nederlands",
@@ -168,7 +218,13 @@
       "appleLanguage": "nl",
       "autoLabel": "Automatisch",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "nl",
+      "formatLocale": "nl-NL",
+      "direction": "ltr",
+      "aliases": [
+        "nl-NL"
+      ]
     },
     "pt": {
       "name": "Português (Brasil)",
@@ -177,7 +233,11 @@
       "appleLanguage": "pt",
       "autoLabel": "Automático",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "pt-BR",
+      "formatLocale": "pt-BR",
+      "direction": "ltr",
+      "aliases": []
     },
     "ro": {
       "name": "Română",
@@ -186,7 +246,11 @@
       "appleLanguage": "ro",
       "autoLabel": "Automat",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "ro",
+      "formatLocale": "ro",
+      "direction": "ltr",
+      "aliases": []
     },
     "ru": {
       "name": "Русский",
@@ -195,7 +259,11 @@
       "appleLanguage": "ru",
       "autoLabel": "Автоматически",
       "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "mappingEvidence": "calc-b66-pilot",
+      "webTag": "ru",
+      "formatLocale": "ru",
+      "direction": "ltr",
+      "aliases": []
     }
   },
   "proposedStorefronts": {
