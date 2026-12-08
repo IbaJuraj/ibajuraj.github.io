@@ -44,7 +44,7 @@
     candidate.onload=()=>{if(renderGeneration===generation&&candidate.naturalWidth===item.width&&candidate.naturalHeight===item.height)icon.src="/"+item.path;};
     candidate.src="/"+item.path;
   }
-  const date = value => {const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang(),{dateStyle:"medium",timeZone:"UTC"}).format(d):"";};
+  const date = value => {const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang()==="pt"?"pt-BR":lang(),{dateStyle:"medium",timeZone:"UTC"}).format(d):"";};
   const label = r => [tr("Verzia")+" "+r.data.version,date(r.data.date),r.actual!==lang()?tr("Údaje z iného obchodu App Store")+" ("+storefrontFor(r.actual)+")":""].filter(Boolean).join(" · ");
   function render(){
     if(!catalog)return;
@@ -106,9 +106,15 @@
       }
     });
     document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(a=>{
-      const id=Number(new URL(a.href).pathname.match(/id(\d+)/)?.[1]);
-      const slug=Object.keys(allowed).find(k=>allowed[k]===id),r=slug&&record(slug);
-      if(r && r.actual!==lang()){const u=new URL(a.href),p=u.pathname.split("/");p[1]=storefrontFor(r.actual).toLowerCase();u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();}
+      try{
+        const u=new URL(a.href);
+        if(u.protocol!=="https:"||u.hostname!=="apps.apple.com")return;
+        const id=Number(u.pathname.match(/id(\d+)$/)?.[1]);
+        const slug=Object.keys(allowed).find(k=>allowed[k]===id),r=slug&&record(slug);
+        if(!r)return;
+        const p=u.pathname.split("/");p[1]=storefrontFor(r.actual).toLowerCase();
+        u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();
+      }catch(_){/* Preserve the static link. */}
     });
     document.querySelectorAll("[data-news]").forEach(list=>{
       const filter=document.getElementById("news-filter")?.value||"";
