@@ -64,7 +64,7 @@
       "paragraphs": [
         "Al enviar el formulario, tratamos la aplicación seleccionada, el tipo de solicitud y el contenido del mensaje (campos obligatorios). La versión de la aplicación, los datos del dispositivo y el correo electrónico son opcionales. Indique un correo electrónico si espera una respuesta; sin él no podemos responder. Utilizamos los datos para gestionar la solicitud y responder cuando sea posible.",
         "La base jurídica es el interés legítimo de IbaJuraj Apps conforme al artículo 6, apartado 1, letra f), del RGPD en gestionar solicitudes de usuarios, prestar asistencia, resolver problemas comunicados y garantizar la fiabilidad del servicio. Puede oponerse al tratamiento basado en intereses legítimos.",
-        "Formspree procesa el formulario. Los mensajes se almacenan en su archivo y se entregan al buzón del responsable del tratamiento (Gmail). Formshield filtra automáticamente el correo no deseado. Formspree también puede tratar datos técnicos como la dirección IP, el navegador, la hora o la página de referencia. Formspree afirma que utiliza cláusulas contractuales tipo (CCT) para el tratamiento en Estados Unidos. El objetivo es conservar los mensajes solo mientras se gestiona la solicitud y la comunicación posterior necesaria. El plan gratuito de Formspree muestra los últimos 30 días; los envíos anteriores no se eliminan automáticamente por su antigüedad.",
+        "Formspree procesa el formulario. Los mensajes se almacenan en su archivo y se entregan al buzón del responsable del tratamiento (Gmail). Formshield filtra automáticamente el correo no deseado. Formspree también puede tratar datos técnicos como la dirección IP, el navegador, la hora o la página de referencia. Formspree declara públicamente que se basa en cláusulas contractuales tipo (CCT) para el tratamiento en Estados Unidos; aún no hemos confirmado su aplicabilidad a nuestra cuenta ni las garantías pertinentes de la transferencia. El objetivo es conservar los mensajes solo mientras se gestiona la solicitud y la comunicación posterior necesaria. El plan gratuito de Formspree muestra los últimos 30 días; los envíos anteriores no se eliminan automáticamente por su antigüedad.",
         "Los informes directos desde la aplicación no utilizan el formulario web de Formspree. Cloudflare procesa solicitudes de red y puede evaluar temporalmente direcciones IP y datos técnicos relacionados para evitar abusos; el sistema de informes no almacena intencionadamente esa información en su propia base de datos de informes. Telegram trata el contenido entregado conforme a sus propias condiciones. El uso de estos servicios puede implicar tratamiento o transferencias fuera del EEE, conforme a las respectivas políticas de los proveedores.",
         "Los informes directos se utilizan para asistencia y fiabilidad de las aplicaciones, no para seguimiento publicitario. El envío es opcional y requiere confirmación expresa en la aplicación. Las solicitudes de acceso o eliminación de datos de asistencia se pueden enviar mediante el formulario de contacto; proporcionar el identificador del informe facilita su localización. Eliminar un mensaje de Telegram está sujeto a las posibilidades del servicio y a las obligaciones de conservación aplicables."
       ],
@@ -94,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "7add5e459ca2a2d41aadbbc0c0876febbe394d9a",
+    "sourceBlob": "2431c6c39e6ea137c1f58aef4cc9e6a15f9575c9",
     "translationApproved": false,
     "privacyApproved": false
   }

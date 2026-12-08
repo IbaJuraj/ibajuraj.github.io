@@ -64,7 +64,7 @@
       "paragraphs": [
         "Pri slanju obrasca obrađujemo odabranu aplikaciju, vrstu zahtjeva i sadržaj poruke (obavezna polja). Verzija aplikacije, podaci o uređaju i e-adresa nisu obavezni. Navedite e-adresu ako očekujete odgovor; bez nje vam ne možemo odgovoriti. Podatke koristimo za obradu zahtjeva i odgovor kada je to moguće.",
         "Pravna osnova je legitimni interes IbaJuraj Apps prema članku 6. stavku 1. točki (f) GDPR-a za obradu korisničkih zahtjeva, pružanje podrške, rješavanje prijavljenih problema i pouzdanost usluga. Možete uložiti prigovor na obradu koja se temelji na legitimnim interesima.",
-        "Formspree obrađuje obrazac. Poruke se pohranjuju u njegovoj arhivi i dostavljaju u e-poštanski sandučić voditelja obrade (Gmail). Formshield automatski filtrira neželjene poruke. Formspree može obrađivati i tehničke podatke kao što su IP adresa, preglednik, vrijeme ili stranica s koje je korisnik došao. Formspree navodi da koristi standardne ugovorne klauzule (SCC) za obradu u Sjedinjenim Američkim Državama. Cilj je čuvati poruke samo tijekom obrade zahtjeva i potrebne naknadne komunikacije. Besplatni paket Formspree prikazuje zadnjih 30 dana; stariji podnesci ne brišu se automatski samo zbog svoje starosti.",
+        "Formspree obrađuje obrazac. Poruke se pohranjuju u njegovoj arhivi i dostavljaju u e-poštanski sandučić voditelja obrade (Gmail). Formshield automatski filtrira neželjene poruke. Formspree može obrađivati i tehničke podatke kao što su IP adresa, preglednik, vrijeme ili stranica s koje je korisnik došao. Formspree javno navodi da se pri obradi podataka u Sjedinjenim Američkim Državama oslanja na standardne ugovorne klauzule (SCC); njihova primjenjivost na naš račun i odgovarajuće zaštitne mjere prijenosa još nisu potvrđene. Cilj je čuvati poruke samo tijekom obrade zahtjeva i potrebne naknadne komunikacije. Besplatni paket Formspree prikazuje zadnjih 30 dana; stariji podnesci ne brišu se automatski samo zbog svoje starosti.",
         "Izravne prijave iz aplikacije ne koriste web-obrazac Formspree. Cloudflare obrađuje mrežne zahtjeve i može privremeno procijeniti IP adrese i povezane tehničke podatke radi sprječavanja zlouporabe; sustav za prijave namjerno ne pohranjuje te informacije u vlastitu bazu prijava. Telegram obrađuje sadržaj isporučenih poruka prema vlastitim uvjetima. Uporaba ovih usluga može uključivati obradu ili prijenos izvan EGP-a prema pravilima pojedinih pružatelja.",
         "Izravne prijave služe korisničkoj podršci i pouzdanosti aplikacija, a ne praćenju u svrhu oglašavanja. Slanje nije obavezno i zahtijeva izričitu potvrdu u aplikaciji. Zahtjeve za pristup podacima podrške ili njihovo brisanje možete poslati putem kontaktnog obrasca; identifikator prijave olakšava pronalaženje konkretne prijave. Brisanje poruke s Telegrama ovisi o mogućnostima te usluge i primjenjivim obvezama čuvanja podataka."
       ],
@@ -94,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "7add5e459ca2a2d41aadbbc0c0876febbe394d9a",
+    "sourceBlob": "2431c6c39e6ea137c1f58aef4cc9e6a15f9575c9",
     "translationApproved": false,
     "privacyApproved": false
   }

@@ -64,7 +64,7 @@
       "paragraphs": [
         "La trimiterea formularului, prelucrăm aplicația selectată, tipul solicitării și conținutul mesajului (câmpuri obligatorii). Versiunea aplicației, detaliile dispozitivului și adresa de e-mail sunt opționale. Indicați o adresă de e-mail dacă așteptați un răspuns; fără aceasta nu vă putem răspunde. Utilizăm datele pentru a gestiona solicitarea și a răspunde atunci când este posibil.",
         "Temeiul juridic al prelucrării este interesul legitim al IbaJuraj Apps, conform articolului 6 alineatul (1) litera (f) din RGPD, de a gestiona solicitările utilizatorilor, a furniza asistență, a soluționa problemele raportate și a asigura fiabilitatea serviciului. Vă puteți opune prelucrării întemeiate pe interese legitime.",
-        "Formspree prelucrează formularul. Mesajele sunt stocate în arhiva sa și livrate în căsuța de e-mail a operatorului (Gmail). Formshield filtrează automat mesajele nedorite. Formspree poate prelucra și date tehnice precum adresa IP, browserul, ora sau pagina de proveniență. Formspree declară că utilizează clauze contractuale standard (SCC) pentru prelucrarea în Statele Unite. Scopul este păstrarea mesajelor numai pe durata gestionării solicitării și a comunicărilor ulterioare necesare. Planul gratuit Formspree afișează ultimele 30 de zile; mesajele mai vechi nu sunt șterse automat doar din cauza vechimii lor.",
+        "Formspree prelucrează formularul. Mesajele sunt stocate în arhiva sa și livrate în căsuța de e-mail a operatorului (Gmail). Formshield filtrează automat mesajele nedorite. Formspree poate prelucra și date tehnice precum adresa IP, browserul, ora sau pagina de proveniență. Formspree declară public că se bazează pe clauze contractuale standard (SCC) pentru prelucrarea în Statele Unite; aplicabilitatea acestora contului nostru și garanțiile relevante ale transferului nu au fost încă confirmate. Scopul este păstrarea mesajelor numai pe durata gestionării solicitării și a comunicărilor ulterioare necesare. Planul gratuit Formspree afișează ultimele 30 de zile; mesajele mai vechi nu sunt șterse automat doar din cauza vechimii lor.",
         "Raportările directe din aplicație nu utilizează formularul web Formspree. Cloudflare prelucrează solicitările de rețea și poate evalua temporar adresele IP și datele tehnice conexe pentru a preveni abuzurile; sistemul de raportare nu stochează intenționat aceste informații în propria bază de date de raportare. Telegram prelucrează conținutul mesajelor livrate conform propriilor condiții. Utilizarea acestor servicii poate implica prelucrarea sau transferuri în afara SEE, conform politicilor furnizorilor respectivi.",
         "Raportările directe servesc asistenței utilizatorilor și fiabilității aplicațiilor, nu urmăririi publicitare. Trimiterea este opțională și necesită confirmare explicită în aplicație. Solicitările de acces la datele de asistență sau de ștergere a acestora pot fi transmise prin formularul de contact; furnizarea identificatorului raportării facilitează identificarea acesteia. Ștergerea unui mesaj din Telegram depinde de posibilitățile serviciului și de obligațiile de păstrare aplicabile."
       ],
@@ -94,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "7add5e459ca2a2d41aadbbc0c0876febbe394d9a",
+    "sourceBlob": "2431c6c39e6ea137c1f58aef4cc9e6a15f9575c9",
     "translationApproved": false,
     "privacyApproved": false
   }
