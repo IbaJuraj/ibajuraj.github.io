@@ -12,7 +12,8 @@
       "paragraphs": [
         "Pro používání Strážca Termínov není potřeba samostatný přihlašovací účet IbaJuraj Apps. Aplikace může používat profily a sdílené skupiny. Údaje, které do aplikace zadáte, slouží k evidenci termínů, dokumentů, vozidel, pojištění a souvisejících upozornění.",
         "Podle zapnutých funkcí zůstávají údaje v zařízení nebo se synchronizují prostřednictvím Apple iCloud/CloudKit. Aplikace podporuje také volitelné sdílení, zálohy a export; tyto funkce uživatel aktivuje nebo použije podle potřeby. Zpracování údajů službami Apple se řídí <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">zásadami ochrany osobních údajů společnosti Apple</a>.",
-        "Aplikaci lze chránit pomocí Face ID, PINu aplikace se 4 až 8 číslicemi a automatického uzamčení. Biometrické ověření zajišťuje systém iOS; aplikace nemá přístup k samotným biometrickým údajům uživatele."
+        "Aplikaci lze chránit pomocí Face ID, PINu aplikace se 4 až 8 číslicemi a automatického uzamčení. Biometrické ověření zajišťuje systém iOS; aplikace nemá přístup k samotným biometrickým údajům uživatele.",
+        "Při vytváření pozvánky do sdílené skupiny může Strážca Termínov použít veřejnou databázi Apple CloudKit. Záznam pozvánky může obsahovat identifikátory a metadata skupiny a pozvánky, jméno zvoucí osoby a hash normalizované e-mailové adresy příjemce. Hash nenahrazuje anonymizaci osobních údajů. Při sdílení údajů používejte pouze potřebné informace a pozvánku posílejte pouze zamýšleným příjemcům."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "Pro používání Peňaženky Kariet není potřeba vlastní uživatelský účet IbaJuraj Apps. Údaje věrnostních, členských a zákaznických karet se ukládají v aplikaci a používají se pro její funkce. Pokud uživatel zapne synchronizaci, údaje se mohou ukládat a synchronizovat prostřednictvím Apple iCloud/CloudKit. Zpracování údajů službami Apple se řídí <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">zásadami ochrany osobních údajů společnosti Apple</a>.",
         "Sdílené peněženky jsou volitelné a vytvářejí se pouze na základě výslovné akce uživatele. Synchronizace a sdílení prostřednictvím služeb Apple nevyžadují vytvoření samostatného účtu IbaJuraj Apps.",
         "Aplikaci lze chránit pomocí Face ID, PINu aplikace se 4 až 8 číslicemi a automatického uzamčení. PIN a nastavení zámku zůstávají pouze v zařízení a neukládají se do exportu ani do iCloud synchronizace karet. Biometrické ověření zajišťuje systém iOS; aplikace nemá přístup k samotným biometrickým údajům uživatele.",
-        "Fotografie nebo snímek obrazovky použitý při importu slouží k rozpoznání údajů karty; samotný obrázek se neukládá mezi údaje karty ani se nesynchronizuje přes iCloud."
+        "Fotografie nebo snímek obrazovky použitý při importu slouží k rozpoznání údajů karty; samotný obrázek se neukládá mezi údaje karty ani se nesynchronizuje přes iCloud.",
+        "Při sdílení jednotlivé karty odkazem se do odkazu zakódují údaje karty, například název obchodu, název karty, číslo karty a případné členské číslo. Toto kódování není šifrování. Osoba, která získá odkaz, může zakódované údaje přečíst. Odkaz posílejte pouze zamýšlenému příjemci; zpracování a uchovávání zprávy závisí také na zvolené komunikační službě."
       ]
     },
     "web": {

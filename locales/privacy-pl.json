@@ -12,7 +12,8 @@
       "paragraphs": [
         "Strážca Termínov nie wymaga osobnego konta logowania IbaJuraj Apps. Aplikacja może korzystać z profili i grup współdzielonych. Dane wprowadzane do aplikacji służą do ewidencji terminów, dokumentów, pojazdów, ubezpieczeń i powiązanych przypomnień.",
         "W zależności od włączonych funkcji dane pozostają na urządzeniu lub są synchronizowane za pośrednictwem Apple iCloud/CloudKit. Aplikacja obsługuje również opcjonalne udostępnianie, kopie zapasowe i eksport; użytkownik włącza lub korzysta z tych funkcji w razie potrzeby. Przetwarzanie danych przez usługi Apple podlega <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Polityce prywatności Apple</a>.",
-        "Aplikację można chronić za pomocą Face ID, kodu PIN aplikacji składającego się z 4–8 cyfr oraz automatycznej blokady. Uwierzytelnianie biometryczne obsługuje system iOS; aplikacja nie ma dostępu do danych biometrycznych użytkownika."
+        "Aplikację można chronić za pomocą Face ID, kodu PIN aplikacji składającego się z 4–8 cyfr oraz automatycznej blokady. Uwierzytelnianie biometryczne obsługuje system iOS; aplikacja nie ma dostępu do danych biometrycznych użytkownika.",
+        "Podczas tworzenia zaproszenia do grupy współdzielonej Strážca Termínov może korzystać z publicznej bazy danych Apple CloudKit. Rekord zaproszenia może zawierać identyfikatory i metadane grupy oraz zaproszenia, imię i nazwisko osoby zapraszającej oraz skrót (hash) znormalizowanego adresu e-mail odbiorcy. Haszowanie nie zastępuje anonimizacji danych osobowych. Udostępniaj tylko niezbędne informacje i wysyłaj zaproszenia wyłącznie do zamierzonych odbiorców."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "Do korzystania z Peňaženka Kariet nie jest wymagane osobne konto użytkownika IbaJuraj Apps. Dane kart lojalnościowych, członkowskich i klienta są przechowywane w aplikacji i wykorzystywane przez jej funkcje. Jeśli użytkownik włączy synchronizację, dane mogą być przechowywane i synchronizowane przez Apple iCloud/CloudKit. Przetwarzanie danych przez usługi Apple podlega <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Polityce prywatności Apple</a>.",
         "Udostępnione portfele są opcjonalne i powstają wyłącznie w wyniku wyraźnego działania użytkownika. Synchronizacja i udostępnianie za pośrednictwem usług Apple nie wymagają tworzenia osobnego konta IbaJuraj Apps.",
         "Aplikację można chronić za pomocą Face ID, kodu PIN aplikacji składającego się z 4–8 cyfr oraz automatycznej blokady. PIN i ustawienia blokady pozostają wyłącznie na urządzeniu i nie są zapisywane w eksporcie ani synchronizowane z kartami przez iCloud. Uwierzytelnianie biometryczne obsługuje system iOS; aplikacja nie ma dostępu do danych biometrycznych użytkownika.",
-        "Zdjęcie lub zrzut ekranu użyty podczas importu służy do rozpoznania danych karty; sam obraz nie jest przechowywany z danymi karty ani synchronizowany przez iCloud."
+        "Zdjęcie lub zrzut ekranu użyty podczas importu służy do rozpoznania danych karty; sam obraz nie jest przechowywany z danymi karty ani synchronizowany przez iCloud.",
+        "Przy udostępnianiu pojedynczej karty za pomocą linku dane karty, takie jak nazwa sklepu, nazwa karty, numer karty i ewentualny numer członkowski, są kodowane w linku. Kodowanie nie jest szyfrowaniem. Osoba, która uzyska link, może odczytać zakodowane dane. Wysyłaj link wyłącznie do zamierzonego odbiorcy; przetwarzanie i przechowywanie wiadomości zależą również od wybranej usługi komunikacyjnej."
       ]
     },
     "web": {

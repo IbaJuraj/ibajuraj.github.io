@@ -12,7 +12,8 @@
       "paragraphs": [
         "A Strážca Termínov használatához nincs szükség külön IbaJuraj Apps bejelentkezési fiókra. Az alkalmazás profilokat és megosztott csoportokat is használhat. Az alkalmazásban megadott adatok határidők, dokumentumok, járművek, biztosítások és kapcsolódó emlékeztetők kezelésére szolgálnak.",
         "A bekapcsolt funkcióktól függően az adatok az eszközön maradnak, vagy az Apple iCloud/CloudKit szolgáltatásain keresztül szinkronizálódnak. Az alkalmazás opcionális megosztást, biztonsági mentést és exportot is támogat; ezeket a funkciókat a felhasználó szükség szerint kapcsolja be vagy használja. Az Apple szolgáltatásainak adatkezelésére az <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Apple adatvédelmi szabályzata</a> vonatkozik.",
-        "Az alkalmazás Face ID-val, 4–8 számjegyű alkalmazás-PIN-nel és automatikus zárolással védhető. A biometrikus hitelesítést az iOS végzi; az alkalmazás nem fér hozzá a felhasználó biometrikus adataihoz."
+        "Az alkalmazás Face ID-val, 4–8 számjegyű alkalmazás-PIN-nel és automatikus zárolással védhető. A biometrikus hitelesítést az iOS végzi; az alkalmazás nem fér hozzá a felhasználó biometrikus adataihoz.",
+        "Megosztott csoportba szóló meghívó létrehozásakor a Strážca Termínov az Apple CloudKit nyilvános adatbázisát használhatja. A meghívó rekordja tartalmazhatja a csoport és a meghívó azonosítóit és metaadatait, a meghívó személy nevét, valamint a címzett normalizált e-mail-címének hash-értékét. A hash-képzés nem helyettesíti a személyes adatok anonimizálását. Adatmegosztáskor csak a szükséges információkat használja, és a meghívót csak a szándékolt címzetteknek küldje el."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "A Peňaženka Kariet használatához nincs szükség külön IbaJuraj Apps felhasználói fiókra. A hűség-, tagsági és ügyfélkártyák adatai az alkalmazásban kerülnek tárolásra, és annak funkcióit szolgálják. Ha a felhasználó bekapcsolja a szinkronizálást, az adatok az Apple iCloud/CloudKit szolgáltatásain keresztül tárolhatók és szinkronizálhatók. Az Apple szolgáltatásainak adatkezelésére az <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Apple adatvédelmi szabályzata</a> vonatkozik.",
         "A megosztott pénztárcák opcionálisak, és csak a felhasználó kifejezett műveletével jönnek létre. Az Apple szolgáltatásain keresztüli szinkronizálás és megosztás nem igényel külön IbaJuraj Apps fiókot.",
         "Az alkalmazás Face ID-val, 4–8 számjegyű alkalmazás-PIN-nel és automatikus zárolással védhető. A PIN és a zárolási beállítások kizárólag az eszközön maradnak, és nem kerülnek bele az exportba, illetve nem szinkronizálódnak a kártyákkal az iCloudon keresztül. A biometrikus hitelesítést az iOS végzi; az alkalmazás nem fér hozzá a felhasználó biometrikus adataihoz.",
-        "Az importáláshoz használt fénykép vagy képernyőkép a kártyaadatok felismerését szolgálja; maga a kép nem kerül tárolásra a kártyaadatok között, és nem szinkronizálódik az iCloudon keresztül."
+        "Az importáláshoz használt fénykép vagy képernyőkép a kártyaadatok felismerését szolgálja; maga a kép nem kerül tárolásra a kártyaadatok között, és nem szinkronizálódik az iCloudon keresztül.",
+        "Egy kártya hivatkozással történő megosztásakor a kártya adatai, például az üzlet és a kártya neve, a kártyaszám és az esetleges tagsági szám a hivatkozásba kódolva kerülnek. Ez a kódolás nem titkosítás. Aki megszerzi a hivatkozást, elolvashatja a kódolt adatokat. Csak a szándékolt címzettnek küldje el a hivatkozást; az üzenet kezelése és megőrzése a választott kommunikációs szolgáltatástól is függ."
       ]
     },
     "web": {
