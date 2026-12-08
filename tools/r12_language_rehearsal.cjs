@@ -71,6 +71,10 @@ function prepare(root, stage) {
     }
     fs.writeFileSync(path.join(stage,name),source);
   }
+  // The card fallback must use the same private rehearsal projection.
+  const cardSource=replaceOnce(stageText('card/index.html'),/^  const ACTIVE_LANGUAGES = \[[^\n]*\];$/m,
+    ()=> '  const ACTIVE_LANGUAGES = '+JSON.stringify(all)+';');
+  fs.writeFileSync(path.join(stage,'card/index.html'),cardSource);
   return {cfg,pending,active,all,profile,policies,dictionaries,sourceBlob};
 }
 // A real PNG fixture with deterministic distinct content identity per locale/app.
@@ -100,7 +104,7 @@ function catalogFixture(plan){
       // Exercise published text/media independently of available regions.
       if(!['strazca-terminov','penazenka-kariet'].includes(a.slug)||['sk','cs'].includes(l))
         entry.locales[l]={...stamp,minOS:'26.0',images:[],history:[]};
-      entry.verifiedLocalizations[l]={[version]:{...stamp,source:'app-store-connect',language:l,notes:`FIXTURE ${l} ${a.slug}`,description:`FIXTURE ${l} ${a.slug}`}};
+      entry.verifiedLocalizations[l]={[version]:{...stamp,source:'app-store-connect',language:l,notes:`FIXTURE ${l} ${a.slug}`,description:`FIXTURE ${l} ${a.slug}`,name:`Name ${l} ${a.slug}`}};
       const image=pngFixture(a.slug+':'+l);
       const digest=createHash('sha256').update(image).digest('hex');
       const imagePath=`assets/appstore/verified-media/${a.slug}/${digest}.png`;
@@ -202,6 +206,7 @@ async function run(browser, plan, stage){
           const expected=a.slug==='lexdrive'?'sk':l;
           const gallery=a.slug==='penazenka-kariet'?'sk':expected;
           await page.waitForFunction(x=>document.querySelector('[data-release-notes]')?.textContent.includes(x),`FIXTURE ${expected} ${a.slug}`);
+          await page.waitForFunction(x=>document.querySelector('[data-product] h1')?.textContent===x,`Name ${expected} ${a.slug}`);
           const item=fixture.catalog.apps[a.slug].verifiedMedia.galleries[gallery].images[0];
           // WebKit can reset image readiness when a previously loaded image is attached.
           // Require the final DOM to be fully loaded and exactly match the fixture, not merely a language marker.

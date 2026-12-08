@@ -34,11 +34,13 @@
 </main>
 <script>
 (() => {
+  // Generated active-language projection, validated against the shared registry.
+  const ACTIVE_LANGUAGES = ["sk","cs","en","de","pl","hu"];
   // Match link-i18n.js preference resolution for the initial SK/CS fallback.
   const normalize=value=>{
     const short=String(value||"").trim().toLowerCase().split(/[-_]/)[0];
     const code=short==="cz"?"cs":short;
-    return ["sk","cs","en","de","pl","hu"].includes(code)?code:null;
+    return ACTIVE_LANGUAGES.includes(code)?code:null;
   };
   let saved=null;
   try { const v=localStorage.getItem('ibajuraj-language');saved=v==="auto"?"auto":normalize(v); } catch (_) {}

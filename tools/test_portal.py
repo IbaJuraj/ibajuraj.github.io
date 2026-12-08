@@ -627,7 +627,8 @@ class Tests(unittest.TestCase):
             root=Path(tmp)
             (root/"assets/appstore").mkdir(parents=True)
             shutil.copyfile(ROOT/"assets/appstore/config.json",root/"assets/appstore/config.json")
-            for name in ("i18n.js","link-i18n.js","privacy.html"):
+            (root/"card").mkdir()
+            for name in ("i18n.js","link-i18n.js","privacy.html","card/index.html"):
                 shutil.copyfile(ROOT/name,root/name)
             shutil.copytree(ROOT/"locales",root/"locales")
             en=root/"locales/privacy-en.json"
@@ -675,6 +676,14 @@ class Tests(unittest.TestCase):
                 script=root/name
                 script.write_text(re.sub(r"^  const LANGUAGE_PROFILE = \{[^\n]*\};$",
                     lambda _: "  const LANGUAGE_PROFILE = "+projection+";",script.read_text(encoding="utf-8"),flags=re.M),encoding="utf-8")
+            # Activating a locale must also update the initial card fallback projection.
+            with self.assertRaisesRegex(ValueError,"Card fallback language projection drift"):
+                validate(root)
+            card_path=root/"card/index.html"
+            card_source=card_path.read_text(encoding="utf-8")
+            card_path.write_text(re.sub(r"^  const ACTIVE_LANGUAGES = \[[^\n]*\];$",
+                lambda _: "  const ACTIVE_LANGUAGES = "+json.dumps(list(browser_projection(activated)))+";",
+                card_source,flags=re.M),encoding="utf-8")
             self.assertFalse(validate(root)[lang]["missing"])
             # Exact approval is revoked by a change to any pinned text, including SK source.
             canonical=root/"privacy.html"

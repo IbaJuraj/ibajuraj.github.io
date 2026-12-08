@@ -225,6 +225,10 @@ def validate(root=ROOT):
         match=re.search(r"^  const LANGUAGE_PROFILE = (\{[^\n]*\});$",(root/script).read_text(encoding="utf-8"),re.M)
         if not match or json.loads(match.group(1))!=expected:
             raise ValueError("Browser language projection drift: "+script)
+    card=(root/"card/index.html").read_text(encoding="utf-8")
+    matches=re.findall(r"^  const ACTIVE_LANGUAGES = (\[[^\n]*\]);$",card,re.M)
+    if len(matches)!=1 or json.loads(matches[0])!=list(expected):
+        raise ValueError("Card fallback language projection drift")
     readiness=web_readiness(root)
     for lang,r in readiness.items():
         if r["webStatus"]=="active" and r["missing"]:
