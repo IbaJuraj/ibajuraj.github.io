@@ -23,7 +23,9 @@ RUN_BYTES = 100 * 1024 * 1024
 ASC = "api.appstoreconnect.apple.com"
 PLACEMENTS = {"filter[placementType]":"APP_SCREENSHOT","sort":"placementGroupPosition",
               "include":"image","fields[appAssetLibraryImages]":"state,imageAsset","limit":200}
-GROUPS = ("IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE","IPHONE_DYNAMIC_ISLAND_PROFILE",
+# Prefer modern Dynamic Island galleries over older Face ID/Notch profiles.
+# MEDIUM is the exact published placement profile used by Kalkulačka B66 (1206x2622).
+GROUPS = ("IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE","IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE","IPHONE_DYNAMIC_ISLAND_PROFILE",
           "IPHONE_FACE_ID_LARGE_PROFILE","IPHONE_NOTCH_LARGE_PROFILE","IPHONE_FACE_ID_PROFILE","IPHONE_NOTCH_PROFILE")
 LEGACY = ("APP_IPHONE_69","APP_IPHONE_67","APP_IPHONE_65","APP_IPHONE_61",
           "APP_IPHONE_58","APP_IPHONE_55","APP_IPHONE_47","APP_IPHONE_40")
