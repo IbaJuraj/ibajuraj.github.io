@@ -317,7 +317,9 @@ class Tests(unittest.TestCase):
             self.assertEqual(record["name"],"Calculator 2 in 1")
             self.assertEqual(record["subtitle"],"Quick calculations")
             self.assertEqual(record["date"],stamp["date"])
+            self.assertIs(report[slug]["appInfoRead"],True)
             self.assertEqual(report[slug]["appInfoNames"],["en","sk"])
+            self.assertEqual(report[slug]["appInfoMissingNames"],[])
             self.assertNotIn("verifiedLocalizations",cache["apps"][slug])
         self.assertEqual(scope_for(f"/v1/apps/{app_id}/appInfos",{"limit":200}),f"GET /v1/apps/{app_id}/appInfos")
         self.assertEqual(scope_for("/v1/appInfos/public/appInfoLocalizations",{"limit":200}),"GET /v1/appInfos/public/appInfoLocalizations")
@@ -703,6 +705,37 @@ class Tests(unittest.TestCase):
         self.assertEqual(summary["jurajcalc"]["version"],"1.0.0")
         self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],len(observed_pending))
         self.assertNotIn("SECRET_FIXTURE",json.dumps(summary))
+        self.assertTrue(all(v["appInfoEvidence"]=="NOT_RUN" for v in summary.values()))
+        with self.assertRaises(ValueError):
+            validate_evidence(report,public,staged,cfg,require_app_info=True)
+        for slug in PUBLIC_IDS:
+            report["apps"][slug].update(appInfoRead=True,appInfoNames=["sk"],appInfoMissingNames=[])
+            staged["apps"][slug]["verifiedLocalizations"]["sk"][stamp["version"]].update(
+                name="SECRET_FIXTURE_NAME",subtitle="SECRET_FIXTURE_SUBTITLE")
+        names=validate_evidence(report,public,staged,cfg,require_app_info=True)
+        self.assertTrue(all(v["appInfoEvidence"]=="COMPLETE" and v["verifiedAppInfoNames"]==1 for v in names.values()))
+        self.assertNotIn("SECRET_FIXTURE",json.dumps(names))
+        a=report["apps"]["jurajcalc"]
+        row=staged["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"][stamp["version"]]
+        for mutation in ("notRead","noPartition","overlap","notVerified","invalidName","subtitleOnly","missingReadMarker"):
+            with self.subTest(appInfoMutation=mutation):
+                rr,cc=copy.deepcopy((report,staged))
+                ar=rr["apps"]["jurajcalc"]
+                cr=cc["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"][stamp["version"]]
+                if mutation=="notRead":ar["appInfoRead"]=False
+                elif mutation=="noPartition":ar["appInfoNames"]=[]
+                elif mutation=="overlap":ar["appInfoMissingNames"]=["sk"]
+                elif mutation=="notVerified":ar["appInfoNames"].append("en")
+                elif mutation=="invalidName":cr["name"]="x"*31
+                elif mutation=="subtitleOnly":ar["appInfoNames"]=[];ar["appInfoMissingNames"]=["sk"];cr.pop("name")
+                elif mutation=="missingReadMarker":ar.pop("appInfoRead")
+                with self.assertRaises(ValueError):
+                    validate_evidence(rr,public,cc,cfg,require_app_info=True)
+        a.update(appInfoNames=[],appInfoMissingNames=["sk"])
+        row.pop("name");row.pop("subtitle")
+        partial=validate_evidence(report,public,staged,cfg,require_app_info=True)
+        self.assertEqual(partial["jurajcalc"]["appInfoEvidence"],"PARTIAL")
+        self.assertEqual(partial["jurajcalc"]["missingAppInfoNames"],["sk"])
         for mutation in ("appleWrite","staleText","staleIcon","staleGallery","held","missingSK","incompleteLocale","extraLocale","wrongID","duplicate","galleryCount","changedStorefront"):
             with self.subTest(mutation=mutation):
                 r,p,c=copy.deepcopy((report,public,staged))

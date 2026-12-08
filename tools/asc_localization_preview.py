@@ -303,7 +303,9 @@ def preview(cache, token, request=get_json, include_history=False, include_app_i
                         "editorialWarnings": sum(len(warnings_for(r)) for r in selected.values()),
                         "languageInventory": locale_inventory}
         if include_app_info:
+            counts[slug]["appInfoRead"] = True
             counts[slug]["appInfoNames"] = sorted(names)
+            counts[slug]["appInfoMissingNames"] = sorted(set(selected)-set(names))
         if include_history:
             # Only previously recorded public versions, never an arbitrary ASC draft.
             restored = {}

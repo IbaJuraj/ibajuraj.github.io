@@ -15,7 +15,7 @@ STAGES = frozenset(("authorization","credential-config","credential-file","signe
     "catalog-inventory","app-identity","public-release","version-list","version-selection",
     "localization-list","locale-inventory","locale-text","app-info","slovak-required","media-stage",
     "media-inventory","media-icon","media-gallery","media-budget","media-persist","local-persist",
-    "acceptance-evidence","evidence-app","evidence-text","evidence-media","unknown"))
+    "acceptance-evidence","evidence-app","evidence-app-info","evidence-text","evidence-media","unknown"))
 # Only exact, locally authored messages may become public diagnostic codes.
 # Arbitrary exception text, URLs, response bodies, ids, key values never get logged.
 REASONS = {
@@ -54,6 +54,10 @@ REASONS = {
     "Unexpected image template":"MEDIA_TEMPLATE",
     "Unknown image template":"MEDIA_TEMPLATE",
     "Acceptance evidence incomplete or inconsistent":"EVIDENCE_MISMATCH",
+    "Invalid app info resource":"APP_INFO_RESOURCE_INVALID",
+    "No unique published app info":"PUBLISHED_APP_INFO_UNVERIFIED",
+    "Unexpected app info localization resource":"APP_INFO_LOCALE_RESOURCE",
+    "Invalid or duplicate app info locale":"APP_INFO_LOCALE_INVALID",
 }
 def failure_code(exc):
     if isinstance(exc,HTTPError):
