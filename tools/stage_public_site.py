@@ -65,7 +65,7 @@ def committed_languages(root, entries):
         snapshot=Path(tmp)
         copy_blob("assets/appstore/config.json",snapshot)
         cfg=load_profile(snapshot)
-        for path in {"i18n.js","link-i18n.js","privacy.html","card/index.html","locales/auxiliary-pending.json"}|locale_paths(cfg["languageProfile"]):
+        for path in {"i18n.js","link-i18n.js","privacy.html","locales/auxiliary-pending.json"}|locale_paths(cfg["languageProfile"]):
             copy_blob(path,snapshot)
         validate(snapshot)
         return frozenset(cfg["storefronts"])

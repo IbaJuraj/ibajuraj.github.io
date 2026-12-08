@@ -34,31 +34,13 @@
 </main>
 <script>
 (() => {
-  // Generated active-language projection, validated against the shared registry.
-  const ACTIVE_LANGUAGES = ["sk","cs","en","de","pl","hu"];
-  // Match link-i18n.js preference resolution for the initial SK/CS fallback.
-  const normalize=value=>{
-    const short=String(value||"").trim().toLowerCase().split(/[-_]/)[0];
-    const code=short==="cz"?"cs":short;
-    return ACTIVE_LANGUAGES.includes(code)?code:null;
-  };
-  let saved=null;
-  try { const v=localStorage.getItem('ibajuraj-language');saved=v==="auto"?"auto":normalize(v); } catch (_) {}
-  const param=new URLSearchParams(location.search).get("lang");
-  const preference=(param==="auto"?"auto":normalize(param))||saved||"auto";
-  const browser=(navigator.languages||[navigator.language]).map(normalize).find(Boolean)||"en";
-  const languageChoice=preference==="auto"?browser:preference;
-  const cs=languageChoice.toLowerCase().split(/[-_]/)[0]==='cs';
-  const t = cs ? {
-    title:'Sdílená karta', lead:'Pokud máte Peňaženku Kariet nainstalovanou, tento odkaz se má otevřít přímo v aplikaci a nabídnout uložení karty.',
-    privacy:'Odkaz obsahuje zakódované, nikoli zašifrované údaje karty včetně jejího čísla. Tato stránka je čte lokálně z fragmentu URL. Údaje může přečíst každý, kdo má odkaz. Sdílejte jej pouze s určeným příjemcem.',
-    store:'Stáhnout / otevřít v App Store', merchant:'Obchod', card:'Karta', number:'Číslo karty', invalid:'Sdílený odkaz není platný nebo je poškozený.'
-  } : {
+  // Safe Slovak initial markup; link-i18n.js alone resolves and applies the registered language.
+  const t = {
     title:'Zdieľaná karta', lead:'Ak máte Peňaženku Kariet nainštalovanú, tento odkaz sa má otvoriť priamo v aplikácii a ponúknuť uloženie karty.',
     privacy:'Odkaz obsahuje zakódované, nie zašifrované údaje karty vrátane jej čísla. Táto stránka ich číta lokálne z fragmentu URL. Údaje môže prečítať ktokoľvek, kto má odkaz. Zdieľajte ho iba s určeným príjemcom.',
     store:'Stiahnuť / otvoriť v App Store', merchant:'Obchod', card:'Karta', number:'Číslo karty', invalid:'Zdieľaný odkaz nie je platný alebo je poškodený.'
   };
-  document.documentElement.lang = cs ? 'cs' : 'sk';
+  document.documentElement.lang = 'sk';
   document.getElementById('title').textContent=t.title; document.getElementById('lead').textContent=t.lead; document.getElementById('privacy').textContent=t.privacy; document.getElementById('store').textContent=t.store;
   const content=document.getElementById('content');
   const fail=()=>{content.innerHTML=`<div class="error">${t.invalid}</div>`};

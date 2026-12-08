@@ -3,7 +3,14 @@ from contextlib import contextmanager
 from urllib.error import HTTPError
 
 APPS = frozenset(("strazca-terminov","lexdrive","jurajcalc","penazenka-kariet"))
-LANGS = frozenset(("sk","cs","en","de","pl","hu","es","fr","hr","it","nl","pt","ro","ru"))
+from language_profile import load_profile
+
+def known_language(lang):
+    # Only codes from the canonical registry, never arbitrary provider strings.
+    try:
+        return isinstance(lang,str) and lang in load_profile()["languageProfile"]
+    except (OSError,ValueError,TypeError,KeyError):
+        return False
 STAGES = frozenset(("authorization","credential-config","credential-file","signer","catalog-read",
     "catalog-inventory","app-identity","public-release","version-list","version-selection",
     "localization-list","locale-inventory","locale-text","app-info","slovak-required","media-stage",
@@ -62,7 +69,7 @@ class ASCFailure(ValueError):
     def __init__(self,stage,app,lang,exc):
         self.stage=stage if stage in STAGES else "unknown"
         self.app=app if isinstance(app,str) and app in APPS else None
-        self.lang=lang if isinstance(lang,str) and lang in LANGS else None
+        self.lang=lang if known_language(lang) else None
         self.code=failure_code(exc)
         super().__init__("ASC diagnostic HOLD")
     def record(self):

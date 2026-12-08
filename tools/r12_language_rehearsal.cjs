@@ -22,7 +22,7 @@ function prepare(root, stage) {
   const active = Object.keys(cfg.languageProfile).filter(l=>cfg.languageProfile[l].webStatus==='active');
   const proposed=cfg.proposedStorefronts;
   sameKeys(Object.fromEntries(pending.map(l=>[l,1])),proposed);
-  assert.equal(active.length+pending.length,14);
+  assert.equal(active.length+pending.length,Object.keys(cfg.languageProfile).length);
   assert(["sk","cs","en","de","pl","hu"].every(l=>active.includes(l)));
   assert(pending.every(l=>cfg.languageProfile[l].storefront===null));
   const all = [...active,...pending];
@@ -71,10 +71,6 @@ function prepare(root, stage) {
     }
     fs.writeFileSync(path.join(stage,name),source);
   }
-  // The card fallback must use the same private rehearsal projection.
-  const cardSource=replaceOnce(stageText('card/index.html'),/^  const ACTIVE_LANGUAGES = \[[^\n]*\];$/m,
-    ()=> '  const ACTIVE_LANGUAGES = '+JSON.stringify(all)+';');
-  fs.writeFileSync(path.join(stage,'card/index.html'),cardSource);
   return {cfg,pending,active,all,profile,policies,dictionaries,sourceBlob};
 }
 // A real PNG fixture with deterministic distinct content identity per locale/app.
@@ -155,7 +151,7 @@ async function run(browser, plan, stage){
         const page=await ctx.newPage();
         await open(page,'/?lang=auto',l);
         await page.locator('#site-language').waitFor({state:'attached'});
-        assert.equal(await page.locator('#site-language option').count(),15);
+        assert.equal(await page.locator('#site-language option').count(),plan.all.length+1);
         assert.equal(await page.locator('#site-language').inputValue(),'auto');
         assert.equal(await page.locator('link[hreflang="pt-BR"]').count(),1);
         if(width===390)await page.locator('.menu-toggle').click();

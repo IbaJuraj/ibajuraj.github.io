@@ -218,17 +218,47 @@ def web_readiness(root=ROOT):
         result[lang]={"webStatus":p["webStatus"],"missing":missing}
     return result
 
+PROJECTION_SCRIPTS = ("i18n.js","link-i18n.js")
+PROJECTION_PATTERN = re.compile(r"^  const LANGUAGE_PROFILE = (\{[^\n]*\});$",re.M)
+
+def render_browser_projections(root=ROOT):
+    """Generate both public runtime projections from the one canonical registry."""
+    cfg=load_profile(root)
+    expected=browser_projection(cfg)
+    payload=json.dumps(expected,ensure_ascii=False,separators=(",",":"))
+    rendered={}
+    for script in PROJECTION_SCRIPTS:
+        path=root/script
+        source=path.read_text(encoding="utf-8")
+        if len(list(PROJECTION_PATTERN.finditer(source)))!=1:
+            raise ValueError("Missing or duplicate browser language projection: "+script)
+        rendered[script]=PROJECTION_PATTERN.sub(lambda _: "  const LANGUAGE_PROFILE = "+payload+";",source)
+    return rendered
+
+def write_browser_projections(root=ROOT):
+    """Explicit local generation only; no registry, approval or provider mutation."""
+    readiness=web_readiness(root)
+    if any(r["missing"] for r in readiness.values() if r["webStatus"]=="active"):
+        raise ValueError("Active web language structurally incomplete")
+    if any("privacy-draft-invalid-or-stale" in r["missing"] for r in readiness.values()):
+        raise ValueError("Pending privacy draft invalid or stale")
+    rendered=render_browser_projections(root)
+    changed=[]
+    for script,source in rendered.items():
+        path=root/script
+        if path.read_text(encoding="utf-8")!=source:
+            path.write_text(source,encoding="utf-8")
+            changed.append(script)
+    validate(root)
+    return changed
+
 def validate(root=ROOT):
     cfg=load_profile(root)
     expected=browser_projection(cfg)
-    for script in ("i18n.js","link-i18n.js"):
-        match=re.search(r"^  const LANGUAGE_PROFILE = (\{[^\n]*\});$",(root/script).read_text(encoding="utf-8"),re.M)
+    for script in PROJECTION_SCRIPTS:
+        match=PROJECTION_PATTERN.search((root/script).read_text(encoding="utf-8"))
         if not match or json.loads(match.group(1))!=expected:
             raise ValueError("Browser language projection drift: "+script)
-    card=(root/"card/index.html").read_text(encoding="utf-8")
-    matches=re.findall(r"^  const ACTIVE_LANGUAGES = (\[[^\n]*\]);$",card,re.M)
-    if len(matches)!=1 or json.loads(matches[0])!=list(expected):
-        raise ValueError("Card fallback language projection drift")
     readiness=web_readiness(root)
     for lang,r in readiness.items():
         if r["webStatus"]=="active" and r["missing"]:
@@ -243,6 +273,11 @@ def validate(root=ROOT):
     return readiness
 
 if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser(description="Validate or generate registry-derived web language projections")
+    parser.add_argument("--write-projections",action="store_true",help="Explicit local regeneration of browser projections; does not activate languages")
+    args=parser.parse_args()
+    if args.write_projections:print(json.dumps({"changed":write_browser_projections()},ensure_ascii=False))
     cfg=load_profile()
     print(json.dumps({"languages":validate(),"appUILanguageEvidence":{a["slug"]:a["uiLanguageEvidence"]["status"] for a in cfg["apps"]},
                       "privacyApproved":False,"activationAuthorized":False},ensure_ascii=False,indent=2))
