@@ -4,6 +4,8 @@ import argparse
 import json
 import re
 import subprocess
+import tempfile
+from language_profile import BASELINE_ACTIVE, load_profile, validate
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,17 +26,21 @@ STATIC = {
     "lexdrive/legal/staging/manifest.json",
 }
 STATIC.update(f"apps/{slug}/index.html" for slug in APPS)
-STATIC.update(f"locales/{prefix}{lang}.json" for prefix in ("", "privacy-")
-              for lang in ("cs", "de", "en", "hu", "pl"))
 STATIC.update(f"assets/screenshots/{slug}-{i}.webp" for slug in APPS for i in (1, 2))
 APP_PATTERN = "(?:" + "|".join(APPS) + ")"
 
-def allowed(path):
-    if path in STATIC:
+def locale_paths(languages):
+    return {f"locales/{prefix}{lang}.json" for prefix in ("","privacy-")
+            for lang in languages if lang!="sk"}
+
+
+def allowed(path, languages=BASELINE_ACTIVE):
+    if path in STATIC or path in locale_paths(languages):
         return True
     if re.fullmatch(r"assets/appstore/verified-media/" + APP_PATTERN + r"/[0-9a-f]{64}\.(?:png|jpg|webp)", path):
         return True
-    if re.fullmatch(r"assets/appstore/media/" + APP_PATTERN + r"/(?:sk|cs|en|de|pl|hu)-[0-7]-[0-9a-f]{12}\.(?:jpg|png|webp)", path):
+    codes="(?:"+"|".join(re.escape(lang) for lang in sorted(languages))+")"
+    if re.fullmatch(r"assets/appstore/media/" + APP_PATTERN + r"/"+codes+r"-[0-7]-[0-9a-f]{12}\.(?:jpg|png|webp)", path):
         return True
     # Preserve the existing public legal endpoints, including staging and old
     # packages, without including upload instructions or unrelated project files.
@@ -44,20 +50,43 @@ def allowed(path):
 def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
 
+def committed_languages(root, entries):
+    # The allowlist is derived only from committed, validated registry and
+    # dictionary blobs, never from untracked or modified working-tree input.
+    def copy_blob(path, snapshot):
+        if path not in entries:return
+        mode,kind,oid=entries[path]
+        if mode not in ("100644","100755") or kind!="blob":
+            raise ValueError("Non-regular language source")
+        target=snapshot/path
+        target.parent.mkdir(parents=True,exist_ok=True)
+        target.write_bytes(git(root,"cat-file","blob",oid))
+    with tempfile.TemporaryDirectory(prefix="ibajuraj-public-language-") as tmp:
+        snapshot=Path(tmp)
+        copy_blob("assets/appstore/config.json",snapshot)
+        cfg=load_profile(snapshot)
+        for path in {"i18n.js","link-i18n.js","privacy.html","locales/auxiliary-pending.json"}|locale_paths(cfg["languageProfile"]):
+            copy_blob(path,snapshot)
+        validate(snapshot)
+        return frozenset(cfg["storefronts"])
+
+
 def inventory(root):
-    selected = {}
+    entries={}
     for entry in git(root, "ls-tree", "-r", "-z", "HEAD").split(b"\0"):
         if not entry:
             continue
-        meta, name = entry.split(b"\t", 1)
-        path = name.decode("utf-8")
-        if not allowed(path):
+        meta,name=entry.split(b"\t",1)
+        entries[name.decode("utf-8")]=meta.decode("ascii").split()
+    languages=committed_languages(root,entries)
+    selected={}
+    for path,(mode,kind,oid) in entries.items():
+        if not allowed(path,languages):
             continue
-        mode, kind, oid = meta.decode("ascii").split()
-        if mode not in ("100644", "100755") or kind != "blob":
+        if mode not in ("100644","100755") or kind!="blob":
             raise ValueError("Non-regular public entry")
-        selected[path] = oid
-    if not STATIC <= set(selected):
+        selected[path]=oid
+    if not (STATIC|locale_paths(languages))<=set(selected):
         raise ValueError("Required public path missing")
     return selected
 

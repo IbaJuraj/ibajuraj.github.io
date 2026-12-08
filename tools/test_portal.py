@@ -32,7 +32,8 @@ class Tests(unittest.TestCase):
     def test_catalog(self):
         cfg=json.loads((ROOT/"assets/appstore/config.json").read_text())
         self.assertEqual({a["id"] for a in cfg["apps"]},{6779741336,6794546464,6777232702,6779166726})
-        self.assertEqual(set(cfg["storefronts"]),{"sk","cs","en","de","pl","hu"})
+        from language_profile import load_profile
+        self.assertEqual(set(cfg["storefronts"]),set(load_profile(ROOT)["storefronts"]))
         home=(ROOT/"index.html").read_text()
         self.assertNotIn('data-gallery=',home)
         for app in cfg["apps"]:
@@ -414,7 +415,7 @@ class Tests(unittest.TestCase):
         self.assertFalse(apple_image(urlsplit("https://mzstatic.com.evil.example/a.jpg")))
         self.assertFalse(apple_image(urlsplit("http://is1-ssl.mzstatic.com/a.jpg")))
     def test_locales(self):
-        for lang in ("cs","en","de","pl","hu"):
+        for lang in sorted(set(LANGUAGES)-{"sk"}):
             data=json.loads((ROOT/f"locales/{lang}.json").read_text())
             for key in ("Najnovšie aktualizácie","História aktualizácií","Centrum podpory","Ukážky aplikácie"):
                 self.assertTrue(data["strings"].get(key),(lang,key))
@@ -427,13 +428,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(report),14)
         self.assertEqual(active_asc_languages(cfg),LANGUAGES)
         pending={lang for lang,r in report.items() if r["webStatus"]=="pending"}
-        self.assertEqual(pending,{"es","fr","hr","it","nl","pt","ro","ru"})
+        from language_profile import BASELINE_ACTIVE
+        self.assertEqual(set(report)-pending,BASELINE_ACTIVE|set(cfg["activationApprovals"]))
         self.assertTrue(all(not report[lang]["missing"] for lang in pending))
         # Structural completion does not activate or approve a draft.
         self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
         self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
-        self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
-        self.assertEqual(cfg["proposedStorefronts"],{"es":"es","fr":"fr","hr":"hr","it":"it","nl":"nl","pt":"br","ro":"ro","ru":"ru"})
+        if "pt" in pending:self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
+        self.assertEqual(cfg["proposedStorefronts"],{k:v for k,v in {"es":"es","fr":"fr","hr":"hr","it":"it","nl":"nl","pt":"br","ro":"ro","ru":"ru"}.items() if k in pending})
         self.assertFalse(set(cfg["proposedStorefronts"]) & set(cfg["storefronts"]))
         for a in cfg["apps"]:
             if a["slug"]=="jurajcalc":
@@ -443,10 +445,10 @@ class Tests(unittest.TestCase):
         from language_profile import observed_locale_inventory
         def row(code):return {"type":"appStoreVersionLocalizations","attributes":{"locale":code}}
         result=observed_locale_inventory([row(x) for x in ("sk","en-US","pt-BR","es-ES","ja","pt-PT")])
-        self.assertEqual(result["observedActive"],["en","sk"])
-        self.assertEqual(result["observedPendingWeb"],["es","pt"])
+        seen={"en","sk","es","pt"}
+        self.assertEqual(result["observedActive"],sorted(seen&set(LANGUAGES)))
+        self.assertEqual(result["observedPendingWeb"],sorted(seen-set(LANGUAGES)))
         self.assertEqual(result["unmappedASC"],["ja","pt-PT"])
-        self.assertNotIn("pt",LANGUAGES)
         for codes in (["sk","sk"],["es-ES","es-ES"],["<script>"],[None]):
             with self.assertRaises(ValueError):
                 observed_locale_inventory([row(x) for x in codes])
@@ -463,11 +465,12 @@ class Tests(unittest.TestCase):
             self.assertIn(POLICY_KEYS[2],page)
         pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
         import re
-        self.assertEqual(set(re.findall(r'data-support-language="([a-z]+)"',support)),pending)
+        # No-JS HTML retains the fallback notice; actual runtime removes active entries.
+        self.assertTrue(pending<=set(re.findall(r'data-support-language="([a-z]+)"',support)))
         self.assertIn('lang="pt-BR" data-fixed-language',support)
         self.assertIn('href="#contact-form"',support)
         self.assertIn('id="contact-form"',support)
-        for lang in ("cs","de","en","pl","hu"):
+        for lang in sorted(set(LANGUAGES)-{"sk"}):
             strings=json.loads((ROOT/f"locales/{lang}.json").read_text(encoding="utf-8"))["strings"]
             self.assertTrue(all(strings.get(key) and strings[key]!=key for key in POLICY_KEYS[:4]))
 
@@ -511,7 +514,7 @@ class Tests(unittest.TestCase):
         import copy
         import tempfile
         import shutil
-        from language_profile import load_profile, privacy_draft_valid, privacy_source_blob, web_readiness, validate
+        from language_profile import load_profile, privacy_draft_valid, privacy_source_blob, web_readiness, validate, activation_identity, browser_projection
         from stage_public_site import allowed
         cfg=load_profile(ROOT)
         pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
@@ -540,12 +543,13 @@ class Tests(unittest.TestCase):
                         elif mutation=="wrong_type":candidate["cards"]["strazca-terminov"]["paragraphs"]="invalid"
                         elif mutation=="extra_key":candidate["cards"]["strazca-terminov"]["extra"]="unexpected"
                         self.assertFalse(privacy_draft_valid(reference,candidate,source_blob))
+        if not pending:return
         # Use a disposable copy, never modify the real source or enable a language.
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             (root/"assets/appstore").mkdir(parents=True)
             shutil.copyfile(ROOT/"assets/appstore/config.json",root/"assets/appstore/config.json")
-            for name in ("i18n.js","link-i18n.js"):
+            for name in ("i18n.js","link-i18n.js","privacy.html"):
                 shutil.copyfile(ROOT/name,root/name)
             shutil.copytree(ROOT/"locales",root/"locales")
             en=root/"locales/privacy-en.json"
@@ -556,24 +560,48 @@ class Tests(unittest.TestCase):
             shutil.copyfile(reference_path,en)
             config_path=root/"assets/appstore/config.json"
             activated=json.loads(config_path.read_text(encoding="utf-8"))
-            activated["languageProfile"]["es"]["webStatus"]="active"
-            activated["languageProfile"]["es"]["storefront"]="es"
-            activated["storefronts"]["es"]="es"
-            del activated["proposedStorefronts"]["es"]
+            lang=sorted(pending)[0]
+            store=activated["proposedStorefronts"].pop(lang)
+            activated["languageProfile"][lang]["webStatus"]="active"
+            activated["languageProfile"][lang]["storefront"]=store
+            activated["storefronts"][lang]=store
+            config_path.write_text(json.dumps(activated),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"explicit approval record"):
+                load_profile(root)
+            activated["activationApprovals"][lang]={}
             config_path.write_text(json.dumps(activated),encoding="utf-8")
             # Move only the mock auxiliary dictionary to simulate a later activation.
             pending_aux=root/"locales/auxiliary-pending.json"
             auxiliary=json.loads(pending_aux.read_text(encoding="utf-8"))
-            record=auxiliary.pop("es")
+            record=auxiliary.pop(lang)
             pending_aux.write_text(json.dumps(auxiliary),encoding="utf-8")
             import re
             link_path=root/"link-i18n.js"
             runtime=link_path.read_text(encoding="utf-8")
             match=re.search(r"const data=(\{[^\n]*\});",runtime)
             values=json.loads(match.group(1))
-            values["es"]=record
+            values[lang]=record
             link_path.write_text(runtime[:match.start(1)]+json.dumps(values,ensure_ascii=False)+runtime[match.end(1):],encoding="utf-8")
-            self.assertIn("privacy-review-not-accepted",web_readiness(root)["es"]["missing"])
+            self.assertIn("privacy-review-not-accepted",web_readiness(root)[lang]["missing"])
+            # Removing the draft tag alone must not permit activation.
+            policy=root/f"locales/privacy-{lang}.json"
+            content=json.loads(policy.read_text(encoding="utf-8"))
+            del content["review"]
+            policy.write_text(json.dumps(content,ensure_ascii=False),encoding="utf-8")
+            self.assertIn("activation-approval-invalid-or-stale",web_readiness(root)[lang]["missing"])
+            activated["activationApprovals"][lang]={**activation_identity(root,lang,activated,values),
+                "translationApproved":True,"privacyApproved":True}
+            config_path.write_text(json.dumps(activated),encoding="utf-8")
+            projection=json.dumps(browser_projection(activated),ensure_ascii=False,separators=(",",":"))
+            for name in ("i18n.js","link-i18n.js"):
+                script=root/name
+                script.write_text(re.sub(r"^  const LANGUAGE_PROFILE = \{[^\n]*\};$",
+                    lambda _: "  const LANGUAGE_PROFILE = "+projection+";",script.read_text(encoding="utf-8"),flags=re.M),encoding="utf-8")
+            self.assertFalse(validate(root)[lang]["missing"])
+            # Exact approval is revoked by a change to any pinned text, including SK source.
+            canonical=root/"privacy.html"
+            canonical.write_text(canonical.read_text(encoding="utf-8")+"\n",encoding="utf-8")
+            self.assertIn("activation-approval-invalid-or-stale",web_readiness(root)[lang]["missing"])
 
 
     def test_cloud_acceptance_evidence_is_current_and_redacted(self):

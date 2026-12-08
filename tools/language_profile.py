@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {"name","ascLocale","storefront","appleLanguage","autoLabel","webStatus","mappingEvidence"}
 PUBLIC_FIELDS = ("name","storefront","appleLanguage","autoLabel")
+BASELINE_ACTIVE = frozenset({"sk","cs","en","de","pl","hu"})
 CODE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}")
 POLICY_KEYS = ["Oznámenia o nových verziách v kanáli Telegram sú publikované v slovenčine.","Otázky môžete posielať v ľubovoľnom jazyku. Budeme sa snažiť odpovedať vo vašom jazyku.","Správy v diskusnej skupine môžu vidieť aj ostatní členovia. Nezverejňujte osobné ani citlivé údaje.","Ďalšie jazyky podpory","Obsah je dostupný iba v slovenčine.","Screenshoty z App Store","Screenshoty z App Store – slovenská lokalizácia","Ukážkové obrázky webu obsahujú ukážkové údaje; jazyk nemusí zodpovedať zvolenému jazyku."]
 
@@ -37,6 +38,10 @@ def load_profile(root=ROOT):
     active={k:v for k,v in profiles.items() if v["webStatus"]=="active"}
     if "sk" not in active or active["sk"]["ascLocale"]!="sk" or active["sk"]["storefront"]!="sk":
         raise ValueError("Slovak release source must remain explicit")
+    approvals=cfg.get("activationApprovals")
+    if (not isinstance(approvals,dict) or not BASELINE_ACTIVE<=set(active) or
+            set(approvals)!=set(active)-BASELINE_ACTIVE):
+        raise ValueError("New active locale requires explicit approval record")
     if cfg["storefronts"]!={k:v["storefront"] for k,v in active.items()}:
         raise ValueError("Storefront projection differs from language profile")
     for app in cfg["apps"]:
@@ -123,6 +128,20 @@ def privacy_draft_valid(reference, data, source_blob):
     return True
 
 
+def activation_identity(root, lang, cfg, aux):
+    """Fingerprint reviewed source files; this is not itself an approval."""
+    profile=cfg["languageProfile"][lang]
+    return {
+        "canonicalSkBlob":privacy_source_blob(root/"privacy.html"),
+        "sourceBlob":privacy_source_blob(root/"locales/privacy-en.json"),
+        "privacyBlob":privacy_source_blob(root/f"locales/privacy-{lang}.json"),
+        "uiBlob":privacy_source_blob(root/f"locales/{lang}.json"),
+        "auxSha256":hashlib.sha256(json.dumps(aux[lang],ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest(),
+        "ascLocale":profile["ascLocale"],
+        "storefront":profile["storefront"],
+    }
+
+
 def web_readiness(root=ROOT):
     """Structural readiness only, not legal approval or translation quality."""
     cfg=load_profile(root)
@@ -138,6 +157,9 @@ def web_readiness(root=ROOT):
     pending_file=root/"locales/auxiliary-pending.json"
     pending_aux=json.loads(pending_file.read_text(encoding="utf-8")) if pending_file.is_file() else {}
     pending={k for k,p in cfg["languageProfile"].items() if p["webStatus"]=="pending"}
+    active=set(cfg["languageProfile"])-pending
+    if not isinstance(aux,dict) or set(aux)!=active-{"sk"}:
+        raise ValueError("Auxiliary runtime projection drift")
     if not isinstance(pending_aux,dict) or not set(pending_aux)<=pending or set(aux)&set(pending_aux):
         raise ValueError("Invalid pending auxiliary inventory or premature runtime activation")
     result={}
@@ -174,6 +196,25 @@ def web_readiness(root=ROOT):
                         any(not isinstance(v,str) or not v.strip() for v in aux_record[k].values())
                         for k in ("invite","card"))):
                 missing.append("auxiliary-pages")
+        if lang in cfg["activationApprovals"]:
+            # Accepted dictionaries are plain public JSON; the reviewed hashes stay
+            # in the private registry. Never treat stripping review metadata as approval.
+            approval=cfg["activationApprovals"][lang]
+            try:
+                identity=activation_identity(root,lang,cfg,aux)
+                valid=(isinstance(approval,dict) and set(approval)==set(identity)|{"translationApproved","privacyApproved"}
+                       and approval["translationApproved"] is True and approval["privacyApproved"] is True
+                       and all(approval[k]==v for k,v in identity.items()))
+                # Reuse the stricter pending structural/markup validator on the exact accepted content.
+                accepted=json.loads((root/f"locales/privacy-{lang}.json").read_text(encoding="utf-8"))
+                if not isinstance(accepted,dict) or "review" in accepted:
+                    valid=False
+                else:
+                    valid=valid and privacy_draft_valid(privacy_en,{**accepted,"review":{
+                        "status":"draft","sourceBlob":privacy_blob,"translationApproved":False,"privacyApproved":False}},privacy_blob)
+            except (OSError,ValueError,TypeError,KeyError):
+                valid=False
+            if not valid:missing.append("activation-approval-invalid-or-stale")
         result[lang]={"webStatus":p["webStatus"],"missing":missing}
     return result
 

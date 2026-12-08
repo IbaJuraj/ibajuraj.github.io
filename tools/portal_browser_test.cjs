@@ -5,6 +5,10 @@ const path=require("node:path");
 const root="http://127.0.0.1:8765";
 const engine=process.env.PORTAL_BROWSER==="webkit"?"webkit":"chromium";
 const screenshots="portal-preview/"+engine;
+const config=JSON.parse(fs.readFileSync(path.join(__dirname,"../assets/appstore/config.json"),"utf8"));
+const active=Object.keys(config.storefronts);
+const pending=Object.keys(config.languageProfile).filter(l=>config.languageProfile[l].webStatus==="pending");
+const tag=l=>l==="pt"?"pt-BR":l;
 const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/","/apps/penazenka-kariet/","/news.html","/support.html","/privacy.html","/404.html","/invite.html","/card/"];
 (async()=>{
  const browser=await (engine==="webkit"?webkit:chromium).launch({headless:true});
@@ -65,7 +69,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  const ctx=await browser.newContext({viewport:{width:390,height:844}});
  await ctx.route("**/*",route=>route.request().url().startsWith(root)?route.continue():route.abort());
  const page=await ctx.newPage();
- for(const lang of ["sk","cs","en","de","pl","hu"]){
+ for(const lang of active){
    await page.goto(root+"/apps/lexdrive/?lang="+lang);
    await page.waitForFunction(l=>document.documentElement.lang===l,lang);
    await page.locator("#site-language").waitFor({state:"attached"});
@@ -125,22 +129,27 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.goto(root+"/support.html?lang=en");
  await page.waitForFunction(()=>document.querySelector("[data-support-language-policy]")?.textContent.includes("any language"));
  assert.equal(await page.locator("[data-discussion-privacy]").count(),1);
- assert.equal(await page.locator("#additional-support-languages [data-support-language]").count(),8);
- assert.equal(await page.locator("#site-language option[value=fr]").count(),0);
- await page.locator("#additional-support-languages summary").click();
- assert(await page.locator('[data-support-language="fr"]').isVisible());
- assert((await page.locator('[data-support-language="fr"]').textContent()).includes("pas encore disponible en français"));
- assert.equal(await page.locator('[data-support-language="pt"]').getAttribute("lang"),"pt-BR");
+ await page.waitForFunction(count=>document.querySelectorAll("#additional-support-languages [data-support-language]").length===count,pending.length);
+ assert.equal(await page.locator("#site-language option[value=fr]").count(),active.includes("fr")?1:0);
+ if(pending.length){
+   await page.locator("#additional-support-languages summary").click();
+   for(const l of pending)assert(await page.locator('[data-support-language="'+l+'"]').isVisible());
+   if(pending.includes("fr"))assert((await page.locator('[data-support-language="fr"]').textContent()).includes("pas encore disponible en français"));
+   if(pending.includes("pt"))assert.equal(await page.locator('[data-support-language="pt"]').getAttribute("lang"),"pt-BR");
+ }else assert.equal(await page.locator("#additional-support-languages").count(),0);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Support language overflow");
  // Candidate dictionaries must not silently activate pending languages.
- for(const l of ["es","fr","hr","it","nl","pt","ro","ru"]){
+ for(const l of pending){
    await page.goto(root+"/support.html?lang="+l);
    await page.locator("#site-language").waitFor({state:"attached"});
    assert.equal(await page.locator("#site-language option[value="+l+"]").count(),0);
-   assert.notEqual(await page.locator("html").getAttribute("lang"),l);
+   assert.notEqual(await page.locator("html").getAttribute("lang"),tag(l));
  }
+ // Explicit unsupported locale must honor the same valid saved preference as the main UI.
+ await page.evaluate(()=>localStorage.setItem("ibajuraj-language","sk"));
  for(const route of ["/invite.html","/card/"]){
-   await page.goto(root+route+"?lang=fr");
+   const unsupported=pending[0]||"ja";
+   await page.goto(root+route+"?lang="+unsupported,{waitUntil:"load"});
    assert.equal(await page.locator("html").getAttribute("lang"),"sk");
  }
  // Check deep links after initial navigation and language layout, without submitting.
@@ -172,7 +181,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  assert.equal(await page.locator("html").getAttribute("data-theme"),null);
  assert.equal(await page.locator("#mobile-navigation a[aria-current=page]").count(),1);
  // Verify the same language and geometry contract on all main page types.
- for(const l of ["sk","cs","en","de","pl","hu"]){
+ for(const l of active){
    for(const width of [390,1024,1440]){
      await page.setViewportSize({width,height:844});
      for(const route of ["/","/news.html","/support.html","/privacy.html"]){
@@ -227,7 +236,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  // Actual catalog: all available exact locales, or explicitly marked Slovak.
  const catalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
  for(const [slug,app] of Object.entries(catalog.apps)){
-   for(const l of ["sk","cs","en","de","pl","hu"]){
+   for(const l of active){
      const release=app.locales[l]||app.locales.sk;
      const exact=app.verifiedLocalizations?.[l]?.[release.version];
      const sk=app.verifiedLocalizations?.sk?.[release.version];
