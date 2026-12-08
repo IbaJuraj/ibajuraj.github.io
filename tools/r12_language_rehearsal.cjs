@@ -166,7 +166,18 @@ async function run(browser, plan, stage){
         if(l!=='sk'){
           assert(await page.evaluate(policy=>Object.entries(policy.cards).every(([id,c])=>{
             const el=document.getElementById(id);if(!el)return false;
-            const normalize=html=>{const d=document.createElement('div');d.innerHTML=html;return d.innerHTML;};
+            // The runtime rewrites internal support links to preserve the explicit language.
+            // Reproduce only that intended rewrite in expected HTML; do not ignore href differences.
+            const normalize=html=>{
+              const d=document.createElement('div');d.innerHTML=html;
+              for(const a of d.querySelectorAll('a[href]')){
+                const raw=a.getAttribute('href'),u=new URL(raw,location.href);
+                if(u.origin===location.origin&&u.pathname==='/support.html'&&!raw.startsWith('#')){
+                  u.searchParams.set('lang',window.IbaJurajI18n.language);a.href=u.toString();
+                }
+              }
+              return d.innerHTML;
+            };
             return el.querySelector('h2').textContent===c.title&&['paragraphs','items'].every((field,i)=>{
               const actual=[...el.querySelectorAll(i?'li':'p')].map(n=>n.innerHTML);
               const expected=(c[field]||[]).map(normalize);
@@ -188,15 +199,24 @@ async function run(browser, plan, stage){
         }
         await open(page,'/invite.html?lang='+l,l);
         assert.equal(await page.locator('#invalid-note').isVisible(),true);
+        await open(page,'/invite.html?lang='+l+'&code=ST-0000-0000-0000-0000',l);
+        assert.equal(await page.locator('#invite-code').textContent(),'ST-0000-0000-0000-0000');
+        assert.equal(await page.locator('#valid-actions').isVisible(),true);
+        assert.equal(new URL(await page.locator('#app-store').getAttribute('href')).pathname.split('/')[1],plan.profile[l].storefront);
+        // Decode synthetic data locally, never open an app or copy/send a code.
         await open(page,'/card/?lang='+l,l);
         assert.equal(await page.locator('#content .error').count(),1);
-        for(const id of ['#store','#app-store']){
-          if(await page.locator(id).count())assert.equal(new URL(await page.locator(id).getAttribute('href')).pathname.split('/')[1],plan.profile[l].storefront);
-        }
+        const payload=Buffer.from(JSON.stringify({v:1,s:'Synthetic store',n:'Synthetic card',p:'000000009876'})).toString('base64url');
+        await open(page,'/card/?lang='+l+'&rehearsal=valid#v1.'+payload,l);
+        assert.equal(await page.locator('#content .error').count(),0);
+        assert.deepEqual(await page.locator('#content .value').allTextContents(),['Synthetic store','Synthetic card','•••• 9876']);
+        assert.equal(new URL(await page.locator('#store').getAttribute('href')).pathname.split('/')[1],plan.profile[l].storefront);
       }finally{await ctx.close();}
     }
   }
-  return {checks,blocked:blocked.length,appleWrites:0,formSubmissions:0,activationAuthorized:false};
+  assert.equal(checks,plan.all.length*2*12,'Incomplete locale/page matrix');
+  assert(!blocked.some(r=>r.method!=='GET'),'Unexpected non-GET request attempted');
+  return {checks,blocked:blocked.length,nonGetAttempts:0,appleWrites:0,formSubmissions:0,activationAuthorized:false};
 }
 async function main(){
   // Read only committed HEAD; stage outside the repository. No server, no credential use.
