@@ -67,6 +67,7 @@ def validate_evidence(report, public, candidate, cfg=None):
             require(len(unmapped)<=200 and all(re.fullmatch(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,8}){0,2}",v) for v in unmapped))
             # Locale exists but text is incomplete is a HOLD, not a missing localization.
             require(observed==verified and absent==missing)
+        names = codes(a.get("appInfoNames",[]),verified)
         for lang in active:
             with diagnostic_stage("evidence-text", slug, lang):
                 record=after.get("verifiedLocalizations",{}).get(lang,{}).get(stamp[0])
@@ -74,6 +75,13 @@ def validate_evidence(report, public, candidate, cfg=None):
                     require(current(record,stamp) and record.get("source")=="app-store-connect" and record.get("language")==lang)
                     for key in ("notes","description"):
                         require(isinstance(record.get(key),str) and bool(record[key].strip()) and len(record[key])<=4000)
+                    if "appInfoNames" in a:
+                        from asc_localization_preview import app_info_text
+                        require(("name" in record)==(lang in names))
+                        if lang in names:
+                            require(app_info_text(record["name"]))
+                        if "subtitle" in record:
+                            require(lang in names and app_info_text(record["subtitle"]))
                 else: require(record is None)
         with diagnostic_stage("evidence-media", slug, None):
             media=a["media"]
@@ -96,7 +104,8 @@ def validate_evidence(report, public, candidate, cfg=None):
             require(not (set(after.get("verifiedLocalizations",{}))|set(galleries)) - active)
         summary[slug]={"version":stamp[0],"date":stamp[1],"verified":sorted(verified),"missing":sorted(missing),
                        "observedPendingWebCount":len(pending_seen),"unmappedASCCount":len(unmapped),
-                       "verifiedGalleryImages":images,"iconVerified":True}
+                       "verifiedGalleryImages":images,"iconVerified":True,
+                       "verifiedAppInfoNames":len(names)}
     return summary
 
 def main():

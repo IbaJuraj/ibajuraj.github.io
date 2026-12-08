@@ -43,6 +43,15 @@ def scope_for(path, query):
         if query != {"limit":200}:
             raise ValueError("Unapproved screenshot query")
         return "GET "+path
+    # App-info names are a distinct, narrowly scoped read of published app info.
+    if re.fullmatch(r"/v1/apps/[0-9]+/appInfos", path):
+        if int(path.split("/")[3]) not in PUBLIC_IDS.values() or query != {"limit":200}:
+            raise ValueError("Unapproved app info query")
+        return "GET "+path
+    if re.fullmatch(r"/v1/appInfos/"+rid+r"/appInfoLocalizations", path):
+        if query != {"limit":200}:
+            raise ValueError("Unapproved app info localization query")
+        return "GET "+path
     # Proven metadata reads; resource IDs cannot contain path separators.
     if not (re.fullmatch(r"/v1/apps/[0-9]+/appStoreVersions", path) or
             re.fullmatch(r"/v1/appStoreVersions/[A-Za-z0-9-]{1,100}/appStoreVersionLocalizations", path)):
@@ -152,6 +161,60 @@ def published_version(rows, version, historical=False):
         raise ValueError("Invalid version resource")
     return value
 
+def published_app_info(rows):
+    """Select a single explicitly published app-info resource; never a draft."""
+    ready = {"READY_FOR_DISTRIBUTION", "READY_FOR_SALE"}
+    matches = []
+    seen = set()
+    for row in rows:
+        rid = row.get("id")
+        if (row.get("type") != "appInfos" or not isinstance(rid,str)
+                or not re.fullmatch(r"[A-Za-z0-9-]{1,100}",rid) or rid in seen):
+            raise ValueError("Invalid app info resource")
+        seen.add(rid)
+        attrs = row.get("attributes",{})
+        state, legacy = attrs.get("state"), attrs.get("appStoreState")
+        if ((state in ready and (legacy is None or legacy in ready))
+                or (state is None and legacy in ready)):
+            matches.append(rid)
+    if len(matches) != 1:
+        raise ValueError("No unique published app info")
+    return matches[0]
+
+def app_info_text(value):
+    return (isinstance(value,str) and 1 <= len(value) <= 30
+            and bool(value.strip()) and not any(ord(c)<32 or ord(c)==127 for c in value))
+
+def select_app_info_localizations(rows, eligible):
+    """Return only exact locale app names for verified version metadata."""
+    reverse = {value:key for key,value in LANGUAGES.items()}
+    seen = set()
+    names = {}
+    for row in rows:
+        if row.get("type") != "appInfoLocalizations":
+            raise ValueError("Unexpected app info localization resource")
+        a = row.get("attributes",{})
+        locale = a.get("locale")
+        if not isinstance(locale,str) or not re.fullmatch(r"[A-Za-z0-9-]{2,24}",locale) or locale in seen:
+            raise ValueError("Invalid or duplicate app info locale")
+        seen.add(locale)
+        lang = reverse.get(locale)
+        if lang not in eligible:
+            continue
+        if not app_info_text(a.get("name")):
+            continue
+        record = {"name":a["name"]}
+        if app_info_text(a.get("subtitle")):
+            record["subtitle"] = a["subtitle"]
+        names[lang] = record
+    return names
+
+def read_app_info(app_id, selected, token, request):
+    info = request("api.appstoreconnect.apple.com",f"/v1/apps/{app_id}/appInfos",{"limit":200},token)
+    rid = published_app_info(get_complete(info))
+    rows = request("api.appstoreconnect.apple.com",f"/v1/appInfos/{rid}/appInfoLocalizations",{"limit":200},token)
+    return select_app_info_localizations(get_complete(rows),selected)
+
 def select_localizations(rows, release):
     selected = {}
     seen = set()
@@ -184,7 +247,7 @@ def get_complete(doc):
         raise ValueError("Invalid Apple response")
     return rows
 
-def preview(cache, token, request=get_json, include_history=False):
+def preview(cache, token, request=get_json, include_history=False, include_app_info=False):
     out = copy.deepcopy(cache)
     with diagnostic_stage("catalog-inventory", None, None):
         if cache.get("schemaVersion") != 1 or set(cache["apps"]) != set(PUBLIC_IDS):
@@ -219,6 +282,12 @@ def preview(cache, token, request=get_json, include_history=False):
             locale_inventory = observed_locale_inventory(locale_rows)
         with diagnostic_stage("locale-text", slug, None):
             selected = select_localizations(locale_rows, release)
+        names = {}
+        if include_app_info:
+            with diagnostic_stage("app-info", slug, None):
+                names = read_app_info(app_id, selected, token, request)
+                for lang, fields in names.items():
+                    selected[lang].update(fields)
         # A complete, successful locale inventory is authoritative for this version.
         # Keep older verified history; never remove records on a failed API request.
         verified = app.setdefault("verifiedLocalizations", {})
@@ -232,6 +301,8 @@ def preview(cache, token, request=get_json, include_history=False):
         counts[slug] = {"verified": sorted(selected), "missing": sorted(set(LANGUAGES)-set(selected)),
                         "editorialWarnings": sum(len(warnings_for(r)) for r in selected.values()),
                         "languageInventory": locale_inventory}
+        if include_app_info:
+            counts[slug]["appInfoNames"] = sorted(names)
         if include_history:
             # Only previously recorded public versions, never an arbitrary ASC draft.
             restored = {}
@@ -281,6 +352,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New candidate JSON file outside repository")
     parser.add_argument("--include-history", action="store_true", help="Verify only older public versions already recorded in the catalog")
+    parser.add_argument("--include-app-info", action="store_true", help="Read exact published localized app names and subtitles")
     args = parser.parse_args()
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or output.exists():
@@ -290,7 +362,7 @@ def main():
     issuer = getpass.getpass("Issuer ID (hidden): ").strip()
     token = scoped_signer(key,kid,issuer)
     cache = json.loads((BASE/"catalog.json").read_text())
-    out, counts = preview(cache, token, include_history=args.include_history)
+    out, counts = preview(cache, token, include_history=args.include_history, include_app_info=args.include_app_info)
     fd = os.open(output, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2, sort_keys=True)

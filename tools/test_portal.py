@@ -52,7 +52,11 @@ class Tests(unittest.TestCase):
             for lang, versions in app.get("verifiedLocalizations",{}).items():
                 self.assertIn(lang,LANGUAGES)
                 for version, record in versions.items():
-                    self.assertEqual(set(record),{"source","language","version","date","notes","description"})
+                    required={"source","language","version","date","notes","description"}
+                    self.assertTrue(required<=set(record)<=required|{"name","subtitle"})
+                    from asc_localization_preview import app_info_text
+                    if "name" in record:self.assertTrue(app_info_text(record["name"]))
+                    if "subtitle" in record:self.assertTrue("name" in record and app_info_text(record["subtitle"]))
                     self.assertEqual((record["source"],record["language"],record["version"]),("app-store-connect",lang,version))
                     for key in ("notes","description"):
                         self.assertTrue(record[key].strip())
@@ -265,6 +269,39 @@ class Tests(unittest.TestCase):
             counts3=refresh(p,"mock",request)
             self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),len(PUBLIC_IDS)*len(LANGUAGES))
             self.assertEqual(json.loads(p.read_text()),out)
+    def test_published_app_info_names(self):
+        from asc_localization_preview import published_app_info, select_app_info_localizations, read_app_info, app_info_text
+        def row(rid,state=None,legacy=None):
+            return {"type":"appInfos","id":rid,"attributes":{"state":state,"appStoreState":legacy}}
+        current=row("public","READY_FOR_DISTRIBUTION","READY_FOR_SALE")
+        draft=row("draft","PREPARE_FOR_SUBMISSION")
+        self.assertEqual(published_app_info([draft,current]),"public")
+        self.assertEqual(published_app_info([row("legacy",None,"READY_FOR_SALE")]),"legacy")
+        for bad in ([draft],[current,row("other",None,"READY_FOR_SALE")],[row("conflict","IN_REVIEW","READY_FOR_SALE")],[current,current]):
+            with self.assertRaises(ValueError):published_app_info(bad)
+        def loc(code,name,subtitle=None):
+            return {"type":"appInfoLocalizations","attributes":{"locale":code,"name":name,"subtitle":subtitle}}
+        eligible={"sk":{},"en":{}}
+        localizations=[loc("sk","Kalkulačka"),loc("en-US","Calculator 2 in 1","Quick calculations"),loc("en-GB","Wrong dialect"),loc("de-DE","Not eligible")]
+        names=select_app_info_localizations(localizations,eligible)
+        self.assertEqual(names,{"sk":{"name":"Kalkulačka"},"en":{"name":"Calculator 2 in 1","subtitle":"Quick calculations"}})
+        self.assertFalse(app_info_text("a"*31))
+        self.assertFalse(app_info_text("bad"+chr(10)+"name"))
+        self.assertEqual(select_app_info_localizations([loc("en-US","", "Not a name")],eligible),{})
+        with self.assertRaises(ValueError):select_app_info_localizations(localizations+[loc("en-US","duplicate")],eligible)
+        app_id=PUBLIC_IDS["jurajcalc"]
+        def request(host,path,query,token):
+            self.assertEqual(host,"api.appstoreconnect.apple.com")
+            self.assertEqual(token,"mock")
+            self.assertEqual(query,{"limit":200})
+            if path==f"/v1/apps/{app_id}/appInfos":return {"data":[draft,current]}
+            self.assertEqual(path,"/v1/appInfos/public/appInfoLocalizations")
+            return {"data":localizations}
+        self.assertEqual(read_app_info(app_id,eligible,"mock",request),names)
+        self.assertEqual(scope_for(f"/v1/apps/{app_id}/appInfos",{"limit":200}),f"GET /v1/apps/{app_id}/appInfos")
+        self.assertEqual(scope_for("/v1/appInfos/public/appInfoLocalizations",{"limit":200}),"GET /v1/appInfos/public/appInfoLocalizations")
+        for p,q in (("/v1/apps/123/appInfos",{"limit":200}),("/v1/appInfos/public",{"limit":200}),("/v1/appInfos/public/appInfoLocalizations",{"include":"app","limit":200})):
+            with self.assertRaises(ValueError):scope_for(p,q)
     def test_asc_scopes_and_signature_encoding(self):
         path = "/v1/apps/123/appStoreVersions"
         query = {"filter[platform]":"IOS","filter[versionString]":"1.0","limit":200}

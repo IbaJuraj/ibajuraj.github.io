@@ -249,6 +249,23 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  assert((await page.locator(".gallery-data-notice").textContent()).includes("Ukážkové obrázky"));
  await ctx.unroute("**/"+item.path);
  await ctx.unroute("**/assets/appstore/catalog.json");
+ // Published exact names are used on home, product and news, with a stale-record fallback.
+ const namesCatalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
+ const calc=namesCatalog.apps.jurajcalc,stamp=calc.locales.en||calc.locales.sk;
+ const currentEn=calc.verifiedLocalizations.en[stamp.version];
+ currentEn.name="Calculator Exact Fixture";
+ await ctx.route("**/assets/appstore/catalog.json",r=>r.fulfill({json:namesCatalog}));
+ await page.goto(root+"/?lang=en");
+ await page.waitForFunction(()=>[...document.querySelectorAll(".catalog-card h3")].some(n=>n.textContent==="Calculator Exact Fixture"));
+ await page.goto(root+"/apps/jurajcalc/?lang=en");
+ await page.waitForFunction(()=>document.querySelector("[data-product] h1")?.textContent==="Calculator Exact Fixture");
+ assert((await page.title()).startsWith("Calculator Exact Fixture"));
+ await page.goto(root+"/news.html?lang=en");
+ await page.waitForFunction(()=>document.querySelector('#news-filter option[value="jurajcalc"]')?.textContent==="Calculator Exact Fixture");
+ currentEn.date="2000-01-01T00:00:00Z";
+ await page.goto(root+"/apps/jurajcalc/?lang=en");
+ await page.waitForFunction(()=>document.querySelector("[data-product] h1")?.textContent==="Kalkulačka 2v1");
+ await ctx.unroute("**/assets/appstore/catalog.json");
  // Verified historical release: exact notes must be restored, not a missing-text placeholder.
  const historicalCatalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
  const historic=historicalCatalog.apps["strazca-terminov"].verifiedLocalizations.sk["1.61.0"];
