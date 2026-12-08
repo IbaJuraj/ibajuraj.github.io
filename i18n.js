@@ -20,14 +20,12 @@
     error: "Správu sa nepodarilo odoslať. Skúste to, prosím, znova."
   };
   const STOREFRONT = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.storefront]));
-  const APPLE_LANG = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.appleLanguage]));
   const STORAGE_KEY = "ibajuraj-language";
 
-  const normalizeLanguage = (value) => {
-    const raw = String(value || "").trim().toLowerCase().replace("_", "-");
-    if (raw === "cz") return "cs";
-    const short = raw.split("-")[0];
-    return Object.prototype.hasOwnProperty.call(SUPPORTED, short) ? short : null;
+  const normalizeLanguage = value => {
+    const short = String(value || "").trim().toLowerCase().split(/[-_]/)[0];
+    const code = short === "cz" ? "cs" : short;
+    return Object.prototype.hasOwnProperty.call(LANGUAGE_PROFILE, code) ? code : null;
   };
 
   const isPrivacyPage = /privacy\.html$/i.test(window.location.pathname);
@@ -80,7 +78,7 @@
       const response = await fetch(`/locales/privacy-${currentLanguage}.json?v=portal3`, { cache: "no-store" });
       if (!response.ok) throw new Error("Privacy locale request failed");
       const loaded = await response.json();
-      if (!loaded || typeof loaded !== "object" || typeof loaded.cards !== "object") {
+      if (!loaded || typeof loaded !== "object" || !loaded.cards || typeof loaded.cards !== "object" || Object.prototype.hasOwnProperty.call(loaded,"review")) {
         throw new Error("Invalid privacy locale");
       }
       privacyLocale = loaded;
@@ -174,7 +172,7 @@
       ? (info.privacyDescription || SK_META.privacyDescription)
       : (info.siteDescription || SK_META.siteDescription);
 
-    document.documentElement.lang = currentLanguage;
+    document.documentElement.lang = currentLanguage === "pt" ? "pt-BR" : currentLanguage;
     document.title = title;
 
     const description = document.querySelector('meta[name="description"]');
@@ -187,19 +185,20 @@
     if (ogLocale) ogLocale.content = info.ogLocale || SK_META.ogLocale;
   };
 
-  const updateAppStoreLinks = () => {
-    const storefront = STOREFRONT[currentLanguage] || "sk";
-    const language = APPLE_LANG[currentLanguage] || "sk";
-    document.querySelectorAll('a[href*="apps.apple.com/"]').forEach((link) => {
-      try {
-        const url = new URL(link.href);
-        const segments = url.pathname.split("/");
-        if (segments.length > 1) segments[1] = storefront;
-        url.pathname = segments.join("/");
-        if (url.searchParams.has("l")) url.searchParams.set("l", language);
-        link.href = url.toString();
-      } catch (_) {}
-    });
+  // Storefront links are selected from actual public catalog records by portal.js.
+  // Without a catalog the original Slovak links remain; never infer app availability from UI language.
+  // The static notice is kept for no-JS and the current six-language public site.
+  // Remove only entries that have actually become part of this artifact's profile.
+  const updatePendingSupport = () => {
+    const details = document.getElementById("additional-support-languages");
+    if (!details) return;
+    const entries = [...details.querySelectorAll("[data-support-language]")];
+    if (!entries.some(n => Object.hasOwn(SUPPORTED,n.dataset.supportLanguage))) return;
+    for (const n of entries) if (Object.hasOwn(SUPPORTED,n.dataset.supportLanguage)) n.remove();
+    const remaining = [...details.querySelectorAll("[data-support-language]")];
+    if (!remaining.length) { details.remove(); return; }
+    const label = details.querySelector("summary [data-fixed-language]");
+    if (label) label.textContent = "(" + remaining.map(n=>n.querySelector("h3").textContent).join(" · ") + ")";
   };
 
   const addLanguageStylesheet = () => {
@@ -284,7 +283,7 @@
     Object.keys(SUPPORTED).forEach((code) => {
       const link = document.createElement("link");
       link.rel = "alternate";
-      link.hreflang = code;
+      link.hreflang = code === "pt" ? "pt-BR" : code;
       link.href = code === "sk"
         ? `https://ibajuraj.github.io${basePath}`
         : `https://ibajuraj.github.io${basePath}?lang=${code}`;
@@ -362,8 +361,8 @@
     translateTextNodes();
     translateAttributes();
     translatePrivacyPage();
-    updateAppStoreLinks();
     updateLocalizedInternalLinks();
+    updatePendingSupport();
     addLanguageSwitcher();
     addAppearanceSwitcher();
     compactPrivacy();
