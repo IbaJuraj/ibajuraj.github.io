@@ -152,6 +152,27 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
    await page.goto(root+route+"?lang="+unsupported,{waitUntil:"load"});
    assert.equal(await page.locator("html").getAttribute("lang"),"sk");
  }
+ // Shared-link locale and storefront regression, using synthetic data only.
+ const fakeCard=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"000000009876"})).toString("base64url");
+ const publicCatalog=JSON.parse(fs.readFileSync("assets/appstore/catalog.json","utf8"));
+ for(const l of active){
+   for(const [route,slug,selector] of [
+     ["/invite.html?code=ST-0000-0000-0000-0000","strazca-terminov","#app-store"],
+     ["/card/","penazenka-kariet","#store"]]){
+     const url=root+route+(route.includes("?")?"&":"?")+"lang="+l+(slug==="penazenka-kariet"?"#v1."+fakeCard:"");
+     await page.goto(url,{waitUntil:"load"});
+     await page.waitForFunction(t=>document.documentElement.lang===t,tag(l));
+     const record=publicCatalog.apps[slug],actual=[l,"sk",...active].find(k=>record.locales?.[k]?.version);
+     const expected=config.storefronts[actual]||"sk";
+     await page.waitForFunction(({selector,expected})=>new URL(document.querySelector(selector).href).pathname.split("/")[1]===expected,{selector,expected});
+     if(slug==="penazenka-kariet"){
+       assert.equal(await page.locator("#content .value").last().textContent(),"•••• 9876");
+       assert.equal(await page.locator("#content .value").count(),3);
+       assert.equal(await page.evaluate(()=>location.hash),"#v1."+fakeCard);
+       assert((await page.locator("#privacy").textContent()).length>100);
+     }else assert(await page.locator("#valid-actions").isVisible());
+   }
+ }
  // Check deep links after initial navigation and language layout, without submitting.
  for(const width of [390,1440]){
    await page.setViewportSize({width,height:844});
