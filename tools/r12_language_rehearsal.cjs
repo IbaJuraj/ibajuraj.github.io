@@ -161,7 +161,19 @@ async function run(browser, plan, stage){
       await page.locator('#site-language').waitFor({state:'attached'});
       await page.waitForFunction(l=>window.IbaJurajI18n?.language===l,lang);
     }
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+lang+' '+route);
+    const geometry=await page.evaluate(()=>{
+      const root=document.documentElement;
+      const width=root.clientWidth;
+      const overflow=root.scrollWidth>innerWidth+2;
+      const offenders=overflow?[...document.querySelectorAll('body *')].filter(n=>{
+        const r=n.getBoundingClientRect();return r.width>0&&r.height>0&&(r.left<-2||r.right>width+2);
+      }).slice(0,20).map(n=>{
+        const r=n.getBoundingClientRect(),s=getComputedStyle(n);
+        return {tag:n.tagName,id:n.id,classes:typeof n.className==='string'?n.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),position:s.position,overflowX:s.overflowX};
+      }):[];
+      return {viewport:innerWidth,client:width,scroll:root.scrollWidth,direction:root.dir,overflow,offenders};
+    });
+    assert(!geometry.overflow,'Overflow '+lang+' '+route+' '+JSON.stringify(geometry));
     checks++;
   };
   for(const l of plan.all){
@@ -196,6 +208,14 @@ async function run(browser, plan, stage){
         assert.equal(await page.locator('#app').inputValue(),'Lex Drive');
         assert.equal(await page.locator('#message-type').inputValue(),'Technický problém');
         assert.equal(await page.locator('#email').getAttribute('required'),null);
+        // Keep the invisible anti-spam input within the form, including RTL.
+        assert(await page.locator('#contact-form').evaluate(f=>{
+          const h=f.querySelector('input[name="_gotcha"]'),r=h.getBoundingClientRect(),fr=f.getBoundingClientRect(),s=getComputedStyle(h);
+          return h.type==='text'&&!h.disabled&&h.tabIndex===-1&&h.getAttribute('aria-hidden')==='true'
+            && s.opacity==='0'&&s.pointerEvents==='none'&&r.width<=1&&r.height<=1
+            && r.left>=fr.left-2&&r.right<=fr.right+2&&r.top>=fr.top-2&&r.bottom<=fr.bottom+2
+            && new FormData(f).get('_gotcha')==='';
+        }),'Honeypot layout/submission semantics '+l+' '+width);
         await page.locator('#message').fill('Synthetic offline support message');
         assert(await page.locator('#contact-form').evaluate(f=>f.querySelector('#email').checkValidity()&&!new FormData(f).get('email')));
         // Never submit the form.

@@ -99,6 +99,13 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  for(const route of ["/?lang=sk#support","/support.html?lang=sk#support"]){
    await page.goto(root+route);
    const form=page.locator("#contact-form");
+   assert(await form.evaluate(f=>{
+     const h=f.querySelector('input[name="_gotcha"]'),r=h.getBoundingClientRect(),fr=f.getBoundingClientRect(),s=getComputedStyle(h);
+     return h.type==="text"&&!h.disabled&&h.tabIndex===-1&&h.getAttribute("aria-hidden")==="true"
+       && s.opacity==="0"&&s.pointerEvents==="none"&&r.width<=1&&r.height<=1
+       && r.left>=fr.left-2&&r.right<=fr.right+2&&r.top>=fr.top-2&&r.bottom<=fr.bottom+2
+       && new FormData(f).get("_gotcha")==="";
+   }),"Honeypot must remain inside form and serialized");
    assert.equal(await page.locator("#email").getAttribute("required"),null);
    assert((await page.locator("#email-hint").textContent()).includes("očakávate odpoveď"));
    await page.locator("#app").selectOption("Lex Drive");
