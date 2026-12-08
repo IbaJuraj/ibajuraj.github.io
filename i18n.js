@@ -20,7 +20,6 @@
     error: "Správu sa nepodarilo odoslať. Skúste to, prosím, znova."
   };
   const STOREFRONT = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.storefront]));
-  const APPLE_LANG = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.appleLanguage]));
   const STORAGE_KEY = "ibajuraj-language";
 
   const normalizeLanguage = value => {
@@ -186,22 +185,8 @@
     if (ogLocale) ogLocale.content = info.ogLocale || SK_META.ogLocale;
   };
 
-  const updateAppStoreLinks = () => {
-    const storefront = STOREFRONT[currentLanguage] || "sk";
-    const language = APPLE_LANG[currentLanguage] || "sk";
-    document.querySelectorAll('a[href*="apps.apple.com/"]').forEach((link) => {
-      try {
-        const url = new URL(link.href);
-        if (url.protocol !== "https:" || url.hostname !== "apps.apple.com") return;
-        const segments = url.pathname.split("/");
-        if (segments.length > 1) segments[1] = storefront;
-        url.pathname = segments.join("/");
-        url.searchParams.set("l", language);
-        link.href = url.toString();
-      } catch (_) {}
-    });
-  };
-
+  // Storefront links are selected from actual public catalog records by portal.js.
+  // Without a catalog the original Slovak links remain; never infer app availability from UI language.
   // The static notice is kept for no-JS and the current six-language public site.
   // Remove only entries that have actually become part of this artifact's profile.
   const updatePendingSupport = () => {
@@ -376,7 +361,6 @@
     translateTextNodes();
     translateAttributes();
     translatePrivacyPage();
-    updateAppStoreLinks();
     updateLocalizedInternalLinks();
     updatePendingSupport();
     addLanguageSwitcher();

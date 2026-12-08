@@ -106,9 +106,15 @@
       }
     });
     document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(a=>{
-      const id=Number(new URL(a.href).pathname.match(/id(\d+)/)?.[1]);
-      const slug=Object.keys(allowed).find(k=>allowed[k]===id),r=slug&&record(slug);
-      if(r && r.actual!==lang()){const u=new URL(a.href),p=u.pathname.split("/");p[1]=storefrontFor(r.actual).toLowerCase();u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();}
+      try{
+        const u=new URL(a.href);
+        if(u.protocol!=="https:"||u.hostname!=="apps.apple.com")return;
+        const id=Number(u.pathname.match(/id(\d+)$/)?.[1]);
+        const slug=Object.keys(allowed).find(k=>allowed[k]===id),r=slug&&record(slug);
+        if(!r)return;
+        const p=u.pathname.split("/");p[1]=storefrontFor(r.actual).toLowerCase();
+        u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();
+      }catch(_){/* Preserve the static link. */}
     });
     document.querySelectorAll("[data-news]").forEach(list=>{
       const filter=document.getElementById("news-filter")?.value||"";

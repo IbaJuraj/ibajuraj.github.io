@@ -95,7 +95,9 @@ function catalogFixture(plan){
     for(const l of plan.all){
       // Lex Drive has only a Slovak record; Wallet gets stale non-Slovak galleries.
       if(a.slug==='lexdrive' && l!=='sk')continue;
-      entry.locales[l]={...stamp,minOS:'26.0',images:[],history:[]};
+      // Exercise published text/media independently of available regions.
+      if(!['strazca-terminov','penazenka-kariet'].includes(a.slug)||['sk','cs'].includes(l))
+        entry.locales[l]={...stamp,minOS:'26.0',images:[],history:[]};
       entry.verifiedLocalizations[l]={[version]:{...stamp,source:'app-store-connect',language:l,notes:`FIXTURE ${l} ${a.slug}`,description:`FIXTURE ${l} ${a.slug}`}};
       const image=pngFixture(a.slug+':'+l);
       const digest=createHash('sha256').update(image).digest('hex');
@@ -212,14 +214,16 @@ async function run(browser, plan, stage){
             throw new Error('Gallery readiness '+l+' '+width+' '+scheme+' '+a.slug+' expected '+gallery+' '+item.path+' state '+JSON.stringify(state),{cause:error});
           }
           const stores=await page.locator('a[href*="apps.apple.com/"]').evaluateAll(nodes=>nodes.map(n=>new URL(n.href).pathname.split('/')[1]));
-          assert(stores.includes(plan.profile[expected].storefront),'Storefront fallback '+l+' '+a.slug);
+          const storeLang=['strazca-terminov','penazenka-kariet'].includes(a.slug)&&!['sk','cs'].includes(l)?'sk':expected;
+          assert(stores.includes(plan.profile[storeLang].storefront),'Storefront fallback '+l+' '+a.slug);
         }
         await open(page,'/invite.html?lang='+l,l);
         assert.equal(await page.locator('#invalid-note').isVisible(),true);
         await open(page,'/invite.html?lang='+l+'&code=ST-0000-0000-0000-0000',l);
         assert.equal(await page.locator('#invite-code').textContent(),'ST-0000-0000-0000-0000');
         assert.equal(await page.locator('#valid-actions').isVisible(),true);
-        assert.equal(new URL(await page.locator('#app-store').getAttribute('href')).pathname.split('/')[1],plan.profile[l].storefront);
+        const auxStore=plan.profile[['sk','cs'].includes(l)?l:'sk'].storefront;
+        await page.waitForFunction(store=>new URL(document.querySelector('#app-store').href).pathname.split('/')[1]===store,auxStore);
         // Decode synthetic data locally, never open an app or copy/send a code.
         await open(page,'/card/?lang='+l,l);
         assert.equal(await page.locator('#content .error').count(),1);
@@ -227,7 +231,7 @@ async function run(browser, plan, stage){
         await open(page,'/card/?lang='+l+'&rehearsal=valid#v1.'+payload,l);
         assert.equal(await page.locator('#content .error').count(),0);
         assert.deepEqual(await page.locator('#content .value').allTextContents(),['Synthetic store','Synthetic card','•••• 9876']);
-        assert.equal(new URL(await page.locator('#store').getAttribute('href')).pathname.split('/')[1],plan.profile[l].storefront);
+        await page.waitForFunction(store=>new URL(document.querySelector('#store').href).pathname.split('/')[1]===store,auxStore);
       }finally{await ctx.close();}
     }
   }
