@@ -22,7 +22,8 @@ function prepare(root, stage) {
   const active = Object.keys(cfg.languageProfile).filter(l=>cfg.languageProfile[l].webStatus==='active');
   const proposed=cfg.proposedStorefronts;
   sameKeys(Object.fromEntries(pending.map(l=>[l,1])),proposed);
-  assert.equal(active.length,6);
+  assert.equal(active.length+pending.length,14);
+  assert(["sk","cs","en","de","pl","hu"].every(l=>active.includes(l)));
   assert(pending.every(l=>cfg.languageProfile[l].storefront===null));
   const all = [...active,...pending];
   const profile = Object.fromEntries(all.map(l=>{
@@ -63,7 +64,8 @@ function prepare(root, stage) {
     if(name==='link-i18n.js'){
       const auxMatch=source.match(/const data=(\{[^\n]*\});/);
       assert(auxMatch);
-      const aux={...JSON.parse(auxMatch[1]),...json(path.join(root,'locales/auxiliary-pending.json'))};
+      const pendingPath=path.join(root,'locales/auxiliary-pending.json');
+      const aux={...JSON.parse(auxMatch[1]),...(fs.existsSync(pendingPath)?json(pendingPath):{})};
       sameKeys(aux,Object.fromEntries(all.filter(l=>l!=='sk').map(l=>[l,1])));
       source=replaceOnce(source,/const data=\{[^\n]*\};/,()=>`const data=${JSON.stringify(aux)};`);
     }

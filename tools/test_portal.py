@@ -218,7 +218,7 @@ class Tests(unittest.TestCase):
             return {"data":rows}
         out,counts=preview(cache,"mock",request)
         self.assertEqual(len(counts),4)
-        self.assertEqual(sum(len(x["verified"]) for x in counts.values()),24)
+        self.assertEqual(sum(len(x["verified"]) for x in counts.values()),len(PUBLIC_IDS)*len(LANGUAGES))
         self.assertNotIn("verifiedLocalizations",cache["apps"]["jurajcalc"])
         self.assertEqual(out["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"]["1.0"]["notes"],"Notes sk")
         cache["apps"]["strazca-terminov"]["locales"]["sk"]["history"]=[{"version":"0.9","date":"2025-12-01T00:00:00Z","notes":"unverified archive"}]
@@ -263,7 +263,7 @@ class Tests(unittest.TestCase):
                 refresh(p,"mock",stale)
             self.assertEqual(p.read_text(),original)
             counts3=refresh(p,"mock",request)
-            self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),24)
+            self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),len(PUBLIC_IDS)*len(LANGUAGES))
             self.assertEqual(json.loads(p.read_text()),out)
     def test_asc_scopes_and_signature_encoding(self):
         path = "/v1/apps/123/appStoreVersions"
@@ -555,7 +555,7 @@ class Tests(unittest.TestCase):
             en=root/"locales/privacy-en.json"
             en.write_text(en.read_text(encoding="utf-8")+"\n",encoding="utf-8")
             self.assertTrue(all("privacy-draft-invalid-or-stale" in web_readiness(root)[l]["missing"] for l in pending))
-            with self.assertRaisesRegex(ValueError,"Pending privacy draft invalid or stale"):
+            with self.assertRaisesRegex(ValueError,"Pending privacy draft invalid or stale|Active web language structurally incomplete"):
                 validate(root)
             shutil.copyfile(reference_path,en)
             config_path=root/"assets/appstore/config.json"
@@ -613,6 +613,8 @@ class Tests(unittest.TestCase):
         report={"appleWrites":0,"mediaCandidatePrepared":True,"catalogUpdatedLocally":False,"apps":{}}
         stamp={"version":"1.0.0","date":"2026-12-01T10:00:00Z"}
         missing=sorted(set(LANGUAGES)-{"sk"})
+        cfg=load_profile(ROOT)
+        observed_pending=sorted(k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending")[:1]
         for slug,aid in PUBLIC_IDS.items():
             public["apps"][slug]={"id":aid,"locales":{"sk":dict(stamp)}}
             a=copy.deepcopy(public["apps"][slug])
@@ -624,13 +626,12 @@ class Tests(unittest.TestCase):
             staged["apps"][slug]=a
             report["apps"][slug]={"verified":["sk"],"missing":missing,
                 "languageInventory":{"observedActive":["sk"],"missingActive":missing,
-                                     "observedPendingWeb":["fr"],"unmappedASC":["ja"]},
+                                     "observedPendingWeb":observed_pending,"unmappedASC":["ja"]},
                 "media":{"icon":"verified","locales":{lang:({"status":"verified","count":1,"method":"asset-library","group":"fixture-group"} if lang=="sk" else {"status":"missing"}) for lang in LANGUAGES}}}
-        cfg=load_profile(ROOT)
         summary=validate_evidence(report,public,staged,cfg)
         self.assertEqual(set(summary),set(PUBLIC_IDS))
         self.assertEqual(summary["jurajcalc"]["version"],"1.0.0")
-        self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],1)
+        self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],len(observed_pending))
         self.assertNotIn("SECRET_FIXTURE",json.dumps(summary))
         for mutation in ("appleWrite","staleText","staleIcon","staleGallery","held","missingSK","incompleteLocale","extraLocale","wrongID","duplicate","galleryCount","changedStorefront"):
             with self.subTest(mutation=mutation):
@@ -643,7 +644,7 @@ class Tests(unittest.TestCase):
                 elif mutation=="held":a["media"]["held"]="ValueError"
                 elif mutation=="missingSK":a["verified"]=[];a["missing"]=sorted(LANGUAGES)
                 elif mutation=="incompleteLocale":a["languageInventory"]["observedActive"].append("en");a["languageInventory"]["missingActive"].remove("en")
-                elif mutation=="extraLocale":row["verifiedLocalizations"]["fr"]={}
+                elif mutation=="extraLocale":row["verifiedLocalizations"]["xx"]={}
                 elif mutation=="wrongID":row["id"]=123
                 elif mutation=="duplicate":a["verified"].append("sk")
                 elif mutation=="galleryCount":a["media"]["locales"]["sk"]["count"]=2

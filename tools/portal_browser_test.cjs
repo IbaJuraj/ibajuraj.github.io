@@ -71,7 +71,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  const page=await ctx.newPage();
  for(const lang of active){
    await page.goto(root+"/apps/lexdrive/?lang="+lang);
-   await page.waitForFunction(l=>document.documentElement.lang===l,lang);
+   await page.waitForFunction(l=>document.documentElement.lang===l,tag(lang));
    await page.locator("#site-language").waitFor({state:"attached"});
    assert.equal(await page.locator("#site-language").inputValue(),lang);
  }
@@ -186,7 +186,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
      await page.setViewportSize({width,height:844});
      for(const route of ["/","/news.html","/support.html","/privacy.html"]){
        await page.goto(root+route+"?lang="+l);
-       await page.waitForFunction(l=>document.documentElement.lang===l&&document.querySelector("#site-appearance"),l);
+       await page.waitForFunction(l=>document.documentElement.lang===l&&document.querySelector("#site-appearance"),tag(l));
        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Locale overflow "+l+" "+route+" "+width);
      }
    }
@@ -243,7 +243,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
      const expected=exact||sk;
      if(!expected||expected.date!==release.date)continue;
      await page.goto(root+"/apps/"+slug+"/?lang="+l);
-     await page.waitForFunction(({l,notes})=>document.documentElement.lang===l&&document.querySelector("[data-release-notes]")?.textContent.endsWith(notes),{l,notes:expected.notes});
+     await page.waitForFunction(({l,notes})=>document.documentElement.lang===l&&document.querySelector("[data-release-notes]")?.textContent.endsWith(notes),{l:tag(l),notes:expected.notes});
      const shown=await page.locator("[data-release-notes]").textContent();
      if(exact)assert.equal(shown,exact.notes);
      else assert.notEqual(shown,sk.notes);
