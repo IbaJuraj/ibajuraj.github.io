@@ -142,3 +142,28 @@ All eight pending translations now contain the same scoped retention clarificati
 - Parallel work: privacy acceptance remains HOLD; technical ASC read-only preparation may continue independently. Public language activation, ASC mutation, merge/deploy, provider setting changes or live form delivery not authorized. Keep six active/eight pending. User approved working scope, not factual/legal sign-off. Gmail account/role/Art.28 terms and controller retention/rights operations remain open. No source-to-signed-runtime claims beyond recorded evidence.
 
 All eight pending policies now carry the exact new EN reference `2431c6c39e6ea137c1f58aef4cc9e6a15f9575c9`. Both approval fields remain false. Prior stacked evidence is preserved.
+
+
+## 9 December 2026 — consolidated A2 review candidate (FINAL ACCEPTANCE HOLD)
+
+Owner approved one consolidated working candidate, not legal certification or activation. Use stacked draft #22, previously tested HEAD `93f5b05f37db7e4cd00630c1555161d299b697ea`, with #21 base `1737237dbab2a7f931dc6b4a3eb1f1ecbe5cba1a` unchanged. The entire candidate, including the six baseline policy files and eight pending translations, is reviewed together; #21 alone must not be merged as a final privacy candidate. No runtime, workflow, provider or public deployment changes.
+
+- Lex: qualify the specific report-field inventory by released app version and available features. Server-accepted fields do not independently establish the released client's payload. Existing warnings and purpose remain. Verify the exact 1.25.0 client, optional fields, automatic attachment behavior, deployed legacy endpoint, ACK, access and effective retention before final approval.
+- Wallet: replace the unconditional imported-image non-storage/non-sync assurance with explicit unresolved verification for the published release. Keep recognition purpose. This is a draft disclosure, not a finding of actual image storage. Verify photo import, local caches, CloudKit and deletion on the exact released build; do not promote the uncertainty to a final policy without resolving it.
+- All fourteen policy locales carry the two scoped changes; eight pending drafts repinned to EN blob `dbd9a2d14d238e3832fa8e3d19bfa9cb7c02fc1a` with translationApproved=false and privacyApproved=false. Six active/eight pending profiles and empty activationApprovals unchanged. Draft translations require semantic/native review. Synthetic RTL/extra-language fixtures are not real approved translations. The displayed last-updated date must not be advanced as though this review were already published.
+
+### Single remaining acceptance package — no repeated historical audit
+
+| Evidence owner / scope | Required evidence to close | State |
+|---|---|---|
+| Lex Drive 1.25.0 + Reports production | Exact released build/source mapping, redacted request field inventory and deployed legacy version/flags, D1 aggregate-only cleanup execution/retention, Telegram access/deletion, logs/backups, ACK | OPEN |
+| Strazca 1.62.0 B152 | Exact release identity, production CloudKit access and invitation/recipient/revoke/deletion lifecycle; separate local/export/backup behavior and labels | PARTIAL source |
+| Calculator 1.15.0 B66 | Exact release identity, update lookup and runtime permission/network evidence; verify actual App Store label | PARTIAL source |
+| Wallet 1.5.4 | Exact release identity, image import/caches, shared and individual-card link lifecycle/access/deletion, CloudKit/backup and labels | PARTIAL source |
+| Formspree Free | Actual applicable DPA/transfer terms, retention, access to older submissions, deletion/backups, subprocessors; provider reply remains unresolved | OPEN |
+| Gmail / GitHub Pages | Actual support-account plan and provider roles/terms, hosting security-log retention and transfer basis | OPEN |
+| Controller | Approve purpose-specific legal basis and necessity, workable rights and retention/deletion procedure, contact/access to safeguards, label reconciliation and final linguistic review | OPEN |
+
+Proposed operational procedure (not currently verified or approved): keep only necessary support data; review open, resolved, spam and archived submissions, Gmail and private report destinations weekly; remove resolved records promptly once follow-up is no longer necessary, except justified documented retention. Track provider/backup erasure limits and escalation separately; do not promise deletion from inaccessible historical records or backups. For rights requests, authenticate proportionately, use report IDs where possible, search all applicable stores, minimize the evidence log and document any lawful exceptions. Do not copy real report text, card data, recipient identifiers, tokens or credentials into CI or GitHub. Resolve legal basis/terms with the controller before publishing. No new sends, provider configuration, live tests, ASC writes, merge or deployment authorized here.
+
+Technical acceptance requires the existing Website/Telegram/Portal PR CI and both Chromium/WebKit private browser rehearsals on the new exact head. Live ASC preview skipped for stacked base is not PASS. Final A2 remains HOLD until all required operational/provider evidence and owner/legal/semantic review are completed. Do not auto-approve, activate, merge or deploy. No duplicate test pipeline or registry.
