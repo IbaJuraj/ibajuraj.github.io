@@ -232,7 +232,7 @@ class Tests(unittest.TestCase):
             return request(host,path,query,token)
         historic, history_counts=preview(cache,"mock",historic_request,include_history=True)
         self.assertEqual(historic["apps"]["strazca-terminov"]["verifiedLocalizations"]["sk"]["0.9"]["notes"],"Notes sk")
-        self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),6)
+        self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),len(LANGUAGES))
         def same_resource_request(host,path,query,token=None):
             if path.endswith("/appStoreVersions") and query["filter[versionString]"]=="0.9":
                 return {"data":[{**older_ready,"id":"v1"}]}
@@ -298,6 +298,27 @@ class Tests(unittest.TestCase):
             self.assertEqual(path,"/v1/appInfos/public/appInfoLocalizations")
             return {"data":localizations}
         self.assertEqual(read_app_info(app_id,eligible,"mock",request),names)
+        stamp={"version":"1.0","date":"2026-12-04T13:50:39Z"}
+        cache={"schemaVersion":1,"apps":{slug:{"id":aid,"locales":{"sk":dict(stamp)}} for slug,aid in PUBLIC_IDS.items()}}
+        def full_request(host,path,query,token=None):
+            if host=="itunes.apple.com":
+                return {"results":[{"trackId":query["id"],"version":stamp["version"],"currentVersionReleaseDate":stamp["date"]}]}
+            if path.endswith("/appStoreVersions"):
+                return {"data":[{"type":"appStoreVersions","id":"v1","attributes":{"platform":"IOS","versionString":stamp["version"],"appVersionState":"READY_FOR_DISTRIBUTION"}}]}
+            if path.endswith("/appStoreVersionLocalizations"):
+                return {"data":[{"type":"appStoreVersionLocalizations","attributes":{"locale":LANGUAGES[l],"whatsNew":"Notes","description":"Description"}} for l in eligible]}
+            if path.endswith("/appInfos"):
+                return {"data":[draft,current]}
+            self.assertEqual(path,"/v1/appInfos/public/appInfoLocalizations")
+            return {"data":localizations}
+        out,report=preview(cache,"mock",full_request,include_app_info=True)
+        for slug in PUBLIC_IDS:
+            record=out["apps"][slug]["verifiedLocalizations"]["en"][stamp["version"]]
+            self.assertEqual(record["name"],"Calculator 2 in 1")
+            self.assertEqual(record["subtitle"],"Quick calculations")
+            self.assertEqual(record["date"],stamp["date"])
+            self.assertEqual(report[slug]["appInfoNames"],["en","sk"])
+            self.assertNotIn("verifiedLocalizations",cache["apps"][slug])
         self.assertEqual(scope_for(f"/v1/apps/{app_id}/appInfos",{"limit":200}),f"GET /v1/apps/{app_id}/appInfos")
         self.assertEqual(scope_for("/v1/appInfos/public/appInfoLocalizations",{"limit":200}),"GET /v1/appInfos/public/appInfoLocalizations")
         for p,q in (("/v1/apps/123/appInfos",{"limit":200}),("/v1/appInfos/public",{"limit":200}),("/v1/appInfos/public/appInfoLocalizations",{"include":"app","limit":200})):

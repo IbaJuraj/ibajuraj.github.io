@@ -254,6 +254,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  const calc=namesCatalog.apps.jurajcalc,stamp=calc.locales.en||calc.locales.sk;
  const currentEn=calc.verifiedLocalizations.en[stamp.version];
  currentEn.name="Calculator Exact Fixture";
+ calc.verifiedLocalizations.sk[stamp.version].name="Kalkulačka 2v1";
  await ctx.route("**/assets/appstore/catalog.json",r=>r.fulfill({json:namesCatalog}));
  await page.goto(root+"/?lang=en");
  await page.waitForFunction(()=>[...document.querySelectorAll(".catalog-card h3")].some(n=>n.textContent==="Calculator Exact Fixture"));
