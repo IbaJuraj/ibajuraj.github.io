@@ -5,6 +5,7 @@ const os = require('node:os');
 const path = require('node:path');
 const {execFileSync} = require('node:child_process');
 const {createHash} = require('node:crypto');
+const {deflateSync} = require('node:zlib');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'http://r12.invalid';
 const PROPOSED = {es:'es',fr:'fr',hr:'hr',it:'it',nl:'nl',pt:'br',ro:'ro',ru:'ru'};
@@ -80,6 +81,21 @@ function prepare(root, stage) {
   overlays.set('/support.html',{body:support,contentType:'text/html; charset=utf-8'});
   return {cfg,pending,active,all,profile,overlays,policies,dictionaries,sourceBlob};
 }
+// A real PNG fixture with deterministic distinct content identity per locale/app.
+function pngFixture(label){
+  const chunk=(type,data)=>{
+    const payload=Buffer.concat([Buffer.from(type,'ascii'),data]);
+    let crc=0xffffffff;
+    for(const byte of payload){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+    const header=Buffer.alloc(4),footer=Buffer.alloc(4);
+    header.writeUInt32BE(data.length);footer.writeUInt32BE((crc^0xffffffff)>>>0);
+    return Buffer.concat([header,payload,footer]);
+  };
+  const header=Buffer.alloc(13);header.writeUInt32BE(240,0);header.writeUInt32BE(480,4);header[8]=8; // grayscale
+  const pixels=Buffer.alloc(241*480,127);
+  for(let y=0;y<480;y++)pixels[y*241]=0;
+  return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',header),chunk('tEXt',Buffer.from('Fixture\0'+label,'ascii')),chunk('IDAT',deflateSync(pixels)),chunk('IEND',Buffer.alloc(0))]);
+}
 function catalogFixture(plan){
   const version='9.9.9',date='2026-01-01T00:00:00Z';
   const media=new Map();const apps={};
@@ -91,10 +107,11 @@ function catalogFixture(plan){
       if(a.slug==='lexdrive' && l!=='sk')continue;
       entry.locales[l]={...stamp,minOS:'26.0',images:[],history:[]};
       entry.verifiedLocalizations[l]={[version]:{...stamp,source:'app-store-connect',language:l,notes:`FIXTURE ${l} ${a.slug}`,description:`FIXTURE ${l} ${a.slug}`}};
-      const digest=createHash('sha256').update(a.slug+':'+l).digest('hex');
+      const image=pngFixture(a.slug+':'+l);
+      const digest=createHash('sha256').update(image).digest('hex');
       const imagePath=`assets/appstore/verified-media/${a.slug}/${digest}.png`;
       entry.verifiedMedia.galleries[l]={...stamp,version:a.slug==='penazenka-kariet'&&l!=='sk'?'0.0.1':version,source:'app-store-connect',language:l,method:'asset-library',images:[{path:imagePath,sha256:digest,width:240,height:480}]};
-      media.set('/'+imagePath,{body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="480"><rect width="240" height="480" fill="gray"/></svg>',contentType:'image/svg+xml'});
+      media.set('/'+imagePath,{body:image,contentType:'image/png'});
     }
     apps[a.slug]=entry;
   }
@@ -192,8 +209,19 @@ async function run(browser, plan, stage){
           const expected=a.slug==='lexdrive'?'sk':l;
           const gallery=a.slug==='penazenka-kariet'?'sk':expected;
           await page.waitForFunction(x=>document.querySelector('[data-release-notes]')?.textContent.includes(x),`FIXTURE ${expected} ${a.slug}`);
-          await page.waitForFunction(x=>document.querySelector('[data-gallery]')?.dataset.mediaLanguage===x,gallery);
-          assert(await page.locator('[data-gallery] img').first().evaluate(n=>n.complete&&n.naturalWidth===240&&n.naturalHeight===480));
+          const item=fixture.catalog.apps[a.slug].verifiedMedia.galleries[gallery].images[0];
+          // WebKit can reset image readiness when a previously loaded image is attached.
+          // Require the final DOM to be fully loaded and exactly match the fixture, not merely a language marker.
+          try{
+            await page.waitForFunction(({gallery,item})=>{
+              const g=document.querySelector('[data-gallery]');
+              const images=g?[...g.querySelectorAll('img')]:[];
+              return !!g && g.dataset.storeGallery==='true' && g.dataset.mediaLanguage===gallery && !g.hidden && images.length===1 && images.every(n=>n.complete&&n.naturalWidth===item.width&&n.naturalHeight===item.height&&new URL(n.src).origin===location.origin&&new URL(n.src).pathname==='/'+item.path);
+            },{gallery,item},{timeout:15000});
+          }catch(error){
+            const state=await page.evaluate(()=>{const g=document.querySelector('[data-gallery]');return {language:g?.dataset.mediaLanguage,hidden:g?.hidden,images:[...(g?.querySelectorAll('img')||[])].map(n=>({path:new URL(n.src).pathname,complete:n.complete,width:n.naturalWidth,height:n.naturalHeight}))};});
+            throw new Error('Gallery readiness '+l+' '+width+' '+scheme+' '+a.slug+' expected '+gallery+' '+item.path+' state '+JSON.stringify(state),{cause:error});
+          }
           const stores=await page.locator('a[href*="apps.apple.com/"]').evaluateAll(nodes=>nodes.map(n=>new URL(n.href).pathname.split('/')[1]));
           assert(stores.includes(plan.profile[expected].storefront),'Storefront fallback '+l+' '+a.slug);
         }
@@ -237,5 +265,5 @@ async function main(){
     fs.rmSync(tmp,{recursive:true,force:true});
   }
 }
-module.exports={prepare,catalogFixture,replaceOnce,blob};
+module.exports={prepare,catalogFixture,replaceOnce,blob,pngFixture};
 if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});
