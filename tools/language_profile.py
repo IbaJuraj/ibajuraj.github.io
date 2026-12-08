@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Language configuration and readiness; no network, writes, translation or activation."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -71,11 +72,59 @@ def observed_locale_inventory(rows,cfg=None):
             "observedPendingWeb":sorted(reverse[v] for v in seen if v in reverse and reverse[v] not in active),
             "unmappedASC":sorted(seen-set(reverse))}
 
+def privacy_source_blob(path):
+    """Git blob identity of the exact source text, not a security or approval claim."""
+    raw=Path(path).read_bytes()
+    return hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw,usedforsecurity=False).hexdigest()
+
+
+def privacy_draft_valid(reference, data, source_blob):
+    """Check pending-only draft provenance, shape and exact safe link markup."""
+    if not isinstance(data,dict) or set(data)!={"hero","cards","review"}:
+        return False
+    review=data["review"]
+    if (not isinstance(review,dict) or set(review)!={"status","sourceBlob","translationApproved","privacyApproved"}
+            or review["status"]!="draft" or review["sourceBlob"]!=source_blob
+            or review["translationApproved"] is not False or review["privacyApproved"] is not False):
+        return False
+    anchor=re.compile(r"(<a\b[^<>]*>)([^<>]+)</a>")
+    def plain(value):
+        return isinstance(value,str) and bool(value.strip()) and not re.search(r"[<>§]",value)
+    def paragraph(expected,actual):
+        if not isinstance(actual,str) or not actual.strip() or actual==expected:
+            return False
+        if [m.group(1) for m in anchor.finditer(actual)]!=[m.group(1) for m in anchor.finditer(expected)]:
+            return False
+        if any(not m.group(2).strip() for m in anchor.finditer(actual)):
+            return False
+        return plain(anchor.sub("link",actual))
+    hero=data["hero"]
+    if not isinstance(hero,dict) or set(hero)!=set(reference["hero"]) or not all(plain(v) for v in hero.values()):
+        return False
+    cards=data["cards"]
+    if not isinstance(cards,dict) or set(cards)!=set(reference["cards"]):
+        return False
+    for card,expected in reference["cards"].items():
+        actual=cards[card]
+        if not isinstance(actual,dict) or set(actual)!=set(expected) or not plain(actual["title"]):
+            return False
+        for field in ("paragraphs","items"):
+            if field not in expected:
+                continue
+            values=actual[field]
+            if (not isinstance(values,list) or len(values)!=len(expected[field])
+                    or not all(paragraph(s,t) for s,t in zip(expected[field],values))):
+                return False
+    return True
+
+
 def web_readiness(root=ROOT):
     """Structural readiness only, not legal approval or translation quality."""
     cfg=load_profile(root)
     en=json.loads((root/"locales/en.json").read_text(encoding="utf-8"))
-    privacy_en=json.loads((root/"locales/privacy-en.json").read_text(encoding="utf-8"))
+    privacy_source=root/"locales/privacy-en.json"
+    privacy_en=json.loads(privacy_source.read_text(encoding="utf-8"))
+    privacy_blob=privacy_source_blob(privacy_source)
     match=re.search(r"const data=(\{[^\n]*\});",(root/"link-i18n.js").read_text(encoding="utf-8"))
     if not match:raise ValueError("Auxiliary localization inventory unavailable")
     aux=json.loads(match.group(1))
@@ -100,7 +149,12 @@ def web_readiness(root=ROOT):
             else:missing.append("web-dictionary")
             if privacy.is_file():
                 data=json.loads(privacy.read_text(encoding="utf-8"))
-                if set(data.get("cards",{}))!=set(privacy_en["cards"]) or set(data.get("hero",{}))!=set(privacy_en["hero"]):
+                if p["webStatus"]=="pending":
+                    if not privacy_draft_valid(privacy_en,data,privacy_blob):
+                        missing.append("privacy-draft-invalid-or-stale")
+                elif not isinstance(data,dict) or "review" in data:
+                    missing.append("privacy-review-not-accepted")
+                elif set(data.get("cards",{}))!=set(privacy_en["cards"]) or set(data.get("hero",{}))!=set(privacy_en["hero"]):
                     missing.append("privacy-structure")
                 else:
                     for card,value in privacy_en["cards"].items():
@@ -128,6 +182,8 @@ def validate(root=ROOT):
     for lang,r in readiness.items():
         if r["webStatus"]=="active" and r["missing"]:
             raise ValueError("Active web language structurally incomplete: "+lang)
+        if "privacy-draft-invalid-or-stale" in r["missing"]:
+            raise ValueError("Pending privacy draft invalid or stale: "+lang)
     for lang in expected:
         if lang=="sk":continue
         d=json.loads((root/f"locales/{lang}.json").read_text(encoding="utf-8"))

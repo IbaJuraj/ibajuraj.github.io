@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "eyebrow": "Confidențialitate",
+    "title": "Politica de confidențialitate",
+    "intro": "Modul de prelucrare a datelor depinde de aplicația concretă și de funcțiile activate. Multe date rămân numai pe dispozitivul utilizatorului sau, dacă sincronizarea este activată, sunt stocate prin serviciile Apple. IbaJuraj Apps nu utilizează urmărirea utilizatorilor între aplicații și site-uri în scop publicitar.",
+    "gridLabel": "Confidențialitate în funcție de aplicație",
+    "updated": "Ultima actualizare: 2 decembrie 2026"
+  },
+  "cards": {
+    "strazca-terminov": {
+      "title": "Strážca Termínov",
+      "paragraphs": [
+        "Strážca Termínov nu necesită un cont separat IbaJuraj Apps pentru autentificare. Aplicația poate utiliza profiluri și grupuri partajate. Datele introduse sunt utilizate pentru gestionarea termenelor, documentelor, vehiculelor, asigurărilor și notificărilor aferente.",
+        "În funcție de caracteristicile activate, datele rămân pe dispozitiv sau sunt sincronizate prin Apple iCloud/CloudKit. Aplicația permite, de asemenea, partajarea, copiile de siguranță și exportul opțional; utilizatorii activează sau folosesc aceste funcții atunci când au nevoie. Prelucrarea datelor de către serviciile Apple este reglementată de <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politica de confidențialitate Apple</a>.",
+        "Aplicația poate fi protejată prin Face ID, un cod PIN de 4–8 cifre și blocare automată. Autentificarea biometrică este gestionată de iOS; aplicația nu accesează datele biometrice ale utilizatorului."
+      ]
+    },
+    "lex-drive": {
+      "title": "Lex Drive",
+      "paragraphs": [
+        "Utilizarea obișnuită a Lex Drive nu necesită un cont separat IbaJuraj Apps. Aplicația nu solicită introducerea datelor cu caracter personal pentru consultarea informațiilor juridice.",
+        "Datele utilizate pentru funcțiile aplicației, cum ar fi setările, istoricul sau favoritele, servesc la furnizarea acestor funcții.",
+        "La verificarea disponibilității sau descărcarea actualizărilor de conținut juridic, Lex Drive poate accesa fișierele de distribuție găzduite prin GitHub Pages. În timpul unei astfel de solicitări de rețea, GitHub poate prelucra date tehnice obișnuite, precum adresa IP, informațiile despre dispozitiv și ora solicitării, în conformitate cu propria <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">declarație de confidențialitate</a>. Dacă utilizatorul deschide un alt link extern, prelucrarea ulterioară este reglementată de regulile site-ului sau serviciului de destinație.",
+        "Lex Drive oferă o funcție opțională de raportare a erorilor din aplicație. Când utilizatorul confirmă explicit trimiterea, aplicația transmite printr-o conexiune criptată descrierea problemei, categoria selectată, denumirea și identificatorul ecranului sau fișei, secțiunea și contextul ecranului, versiunea și numărul buildului aplicației, limba, data de referință juridică și un identificator al raportării generat aleatoriu. Nu sunt necesare numele, adresa de e-mail sau un cont IbaJuraj Apps. Nu includeți în textul liber nume, adrese, numere de înmatriculare ale vehiculelor, date din acte de identitate sau alte date personale inutile. Fotografiile și documentele nu sunt atașate automat.",
+        "Raportările directe sunt transmise prin Cloudflare Workers (IbaJuraj Reports API) către conversația privată a administratorului pe Telegram. Scopul este primirea, examinarea și, după caz, soluționarea problemelor raportate. Baza de date D1 păstrează numai identificatori tehnici ai raportărilor, starea livrării și marcaje temporale pentru prevenirea duplicatelor, de regulă cel mult 14 zile; contoarele zilnice sunt șterse după 30 de zile. Descrierea raportării nu este stocată în D1. Conținutul livrat către Telegram poate rămâne acolo până la ștergerea de către administrator; ștergerea automată din Telegram după 14 zile nu este garantată."
+      ]
+    },
+    "kalkulacka-2v1": {
+      "title": "Kalkulačka 2v1",
+      "paragraphs": [
+        "Kalkulačka 2v1 nu utilizează un cont separat IbaJuraj Apps. Calculele introduse și istoricul servesc funcțiilor aplicației și rămân în spațiul de stocare al acesteia, conform setărilor.",
+        "Utilizarea calculatorului în sine nu necesită trimiterea calculelor către IbaJuraj Apps. Dacă aplicația utilizează o funcție de sistem sau un serviciu Apple, prelucrarea este reglementată de setările dispozitivului și de <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politica de confidențialitate Apple</a>.",
+        "La verificarea manuală a actualizărilor sau când verificările automate sunt activate, aplicația preia informații publice despre propria versiune din App Store. Verificările automate pot fi dezactivate în setări. Solicitarea conține identificatorul aplicației și țara App Store, nu calculele introduse sau istoricul. Apple poate prelucra date tehnice obișnuite în timpul conectării. Rezultatul și ora verificării sunt stocate pe dispozitiv."
+      ]
+    },
+    "penazenka-kariet": {
+      "title": "Peňaženka Kariet",
+      "paragraphs": [
+        "Peňaženka Kariet nu necesită un cont separat IbaJuraj Apps. Datele cardurilor de fidelitate, de membru și de client sunt stocate în aplicație și utilizate pentru funcțiile acesteia. Dacă utilizatorul activează sincronizarea, datele pot fi stocate și sincronizate prin Apple iCloud/CloudKit. Prelucrarea datelor de către serviciile Apple este reglementată de <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politica de confidențialitate Apple</a>.",
+        "Portofelele partajate sunt opționale și sunt create numai printr-o acțiune explicită a utilizatorului. Sincronizarea și partajarea prin serviciile Apple nu necesită un cont separat IbaJuraj Apps.",
+        "Aplicația poate fi protejată prin Face ID, un cod PIN de 4–8 cifre și blocare automată. PIN-ul și setările de blocare rămân numai pe dispozitiv și nu sunt incluse în exporturi sau în sincronizarea cardurilor prin iCloud. Autentificarea biometrică este gestionată de iOS; aplicația nu accesează datele biometrice ale utilizatorului.",
+        "O fotografie sau captură de ecran utilizată pentru import servește recunoașterii datelor cardului; imaginea în sine nu este stocată împreună cu datele cardului și nu este sincronizată prin iCloud."
+      ]
+    },
+    "web": {
+      "title": "Site-ul IbaJuraj Apps",
+      "paragraphs": [
+        "Site-ul nu utilizează conturi de utilizator sau un sistem publicitar propriu. Site-ul este găzduit pe GitHub Pages; GitHub precizează că adresele IP ale vizitatorilor sunt înregistrate și stocate din motive de securitate. Pagina principală poate încărca versiunea actuală a IbaJuraj Application Standard de pe GitHub. În timpul unei astfel de conexiuni, GitHub poate prelucra date tehnice obișnuite legate de solicitarea web, potrivit propriei <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">declarații de confidențialitate</a>. Imaginile de prezentare ale aplicațiilor sunt găzduite local pe acest site, nu încărcate de pe serverele de imagini Apple. Imaginile demonstrative cu carduri și termene pregătite pentru site folosesc date demonstrative. Capturile obținute din App Store sunt afișate ca imagini ale versiunii publicate corespunzătoare și verificate.",
+        "Linkurile către App Store, GitHub, Telegram, Formspree sau alte site-uri externe duc către servicii ale terților. După deschidere, prelucrarea ulterioară este reglementată de politicile serviciului respectiv.",
+        "Automatizarea GitHub preia informații publice despre aplicații din interfața publică App Store și, atunci când integrarea relevantă este activată, poate utiliza și acces autorizat doar pentru citire la App Store Connect, pentru a prelua informații și imagini localizate ale versiunilor publicate verificate. Această integrare nu modifică datele în App Store Connect. Site-ul afișează copii stocate local; simpla navigare pe paginile produselor nu transmite solicitările vizitatorilor către API-ul Apple. Automatizarea nu trimite către Apple datele utilizatorilor aplicațiilor sau datele formularului de contact."
+      ]
+    },
+    "cookies-analytika": {
+      "title": "Cookie-uri și analiză",
+      "paragraphs": [
+        "Site-ul IbaJuraj Apps nu utilizează propriile instrumente de analiză publicitară, dispozitive de urmărire publicitară sau cookie-uri publicitare. Nu utilizăm tehnologii destinate urmăririi utilizatorilor între site-uri. Browserul salvează limba selectată în spațiul de stocare local (localStorage); nu îl utilizăm pentru urmărire publicitară. Preferința de aspect (luminos, întunecat sau automat) este, de asemenea, salvată local pentru a fi păstrată la o vizită ulterioară.",
+        "La utilizarea formularului de contact sau la deschiderea serviciilor externe, terții relevanți pot prelucra date tehnice sau utiliza propriile tehnologii în conformitate cu politicile lor de confidențialitate."
+      ]
+    },
+    "kontakt-podpora": {
+      "title": "Contact și asistență",
+      "paragraphs": [
+        "La trimiterea formularului, prelucrăm aplicația selectată, tipul solicitării și conținutul mesajului (câmpuri obligatorii). Versiunea aplicației, detaliile dispozitivului și adresa de e-mail sunt opționale. Indicați o adresă de e-mail dacă așteptați un răspuns; fără aceasta nu vă putem răspunde. Utilizăm datele pentru a gestiona solicitarea și a răspunde atunci când este posibil.",
+        "Temeiul juridic al prelucrării este interesul legitim al IbaJuraj Apps, conform articolului 6 alineatul (1) litera (f) din RGPD, de a gestiona solicitările utilizatorilor, a furniza asistență, a soluționa problemele raportate și a asigura fiabilitatea serviciului. Vă puteți opune prelucrării întemeiate pe interese legitime.",
+        "Formspree prelucrează formularul. Mesajele sunt stocate în arhiva sa și livrate în căsuța de e-mail a operatorului (Gmail). Formshield filtrează automat mesajele nedorite. Formspree poate prelucra și date tehnice precum adresa IP, browserul, ora sau pagina de proveniență. Formspree declară că utilizează clauze contractuale standard (SCC) pentru prelucrarea în Statele Unite. Scopul este păstrarea mesajelor numai pe durata gestionării solicitării și a comunicărilor ulterioare necesare. Planul gratuit Formspree afișează ultimele 30 de zile; mesajele mai vechi nu sunt șterse automat doar din cauza vechimii lor.",
+        "Raportările directe din aplicație nu utilizează formularul web Formspree. Cloudflare prelucrează solicitările de rețea și poate evalua temporar adresele IP și datele tehnice conexe pentru a preveni abuzurile; sistemul de raportare nu stochează intenționat aceste informații în propria bază de date de raportare. Telegram prelucrează conținutul mesajelor livrate conform propriilor condiții. Utilizarea acestor servicii poate implica prelucrarea sau transferuri în afara SEE, conform politicilor furnizorilor respectivi.",
+        "Raportările directe servesc asistenței utilizatorilor și fiabilității aplicațiilor, nu urmăririi publicitare. Trimiterea este opțională și necesită confirmare explicită în aplicație. Solicitările de acces la datele de asistență sau de ștergere a acestora pot fi transmise prin formularul de contact; furnizarea identificatorului raportării facilitează identificarea acesteia. Ștergerea unui mesaj din Telegram depinde de posibilitățile serviciului și de obligațiile de păstrare aplicabile."
+      ],
+      "items": [
+        "Informații despre prelucrare și garanțiile de transfer: <a class=\"text-link\" href=\"https://formspree.io/legal/privacy-policy/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Politica de confidențialitate</a> · <a class=\"text-link\" href=\"https://formspree.io/security/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Securitate</a> · <a class=\"text-link\" href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Google – Politica de confidențialitate</a>.",
+        "Telegram este un serviciu de comunicare separat; utilizarea comunității este opțională.",
+        "Nu trimiteți parole, fotografii ale actelor de identitate, numere complete de carduri, coduri de bare, coduri QR sau alte date care nu sunt necesare pentru soluționarea solicitării."
+      ]
+    },
+    "prava": {
+      "title": "Opțiunile și drepturile dumneavoastră",
+      "paragraphs": [
+        "Datele stocate direct într-o aplicație pot fi modificate sau șterse prin funcțiile disponibile. Datele stocate sau sincronizate prin serviciile Apple sunt reglementate și de setările și regulile serviciilor respective. Dezinstalarea unei aplicații nu șterge întotdeauna datele sincronizate separat în iCloud.",
+        "În condițiile RGPD, aveți dreptul de acces, rectificare, ștergere și restricționare a prelucrării. Vă puteți opune prelucrării întemeiate pe interese legitime. Dacă sunt îndeplinite condițiile legale, aveți și dreptul la portabilitatea datelor. Dacă prelucrarea se bazează pe consimțământ, îl puteți retrage în orice moment fără a afecta legalitatea prelucrării anterioare."
+      ],
+      "items": [
+        "Trimiteți solicitarea prin <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formularul de contact IbaJuraj Apps</a>.",
+        "Aveți dreptul de a depune o plângere la o autoritate de supraveghere competentă, de exemplu la <a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Oficiul pentru Protecția Datelor cu Caracter Personal al Republicii Slovace</a>."
+      ]
+    },
+    "prevadzkovatel": {
+      "title": "Operatorul și modificările politicii",
+      "paragraphs": [
+        "Operatorul aplicațiilor și al acestui site este Juraj Spevár, sub marca IbaJuraj Apps. Punctul de contact pentru întrebările privind confidențialitatea este <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formularul de contact IbaJuraj Apps</a>. Putem actualiza această politică atunci când se schimbă funcțiile aplicațiilor, site-ul sau serviciile utilizate; data ultimei actualizări este afișată la sfârșitul paginii."
+      ]
+    }
+  },
+  "review": {
+    "status": "draft",
+    "sourceBlob": "69056349989f11d522a02d6fa9483a1d1a5f084f",
+    "translationApproved": false,
+    "privacyApproved": false
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "eyebrow": "Privacidad",
+    "title": "Política de privacidad",
+    "intro": "El tratamiento de los datos depende de la aplicación concreta y de las funciones activadas. Muchos datos permanecen únicamente en el dispositivo del usuario o, si se activa la sincronización, se almacenan mediante servicios de Apple. IbaJuraj Apps no utiliza seguimiento publicitario de usuarios entre aplicaciones y sitios web.",
+    "gridLabel": "Privacidad por aplicación",
+    "updated": "Última actualización: 2 de diciembre de 2026"
+  },
+  "cards": {
+    "strazca-terminov": {
+      "title": "Strážca Termínov",
+      "paragraphs": [
+        "Strážca Termínov no requiere una cuenta de acceso independiente de IbaJuraj Apps. La aplicación puede utilizar perfiles y grupos compartidos. Los datos introducidos se utilizan para gestionar plazos, documentos, vehículos, seguros y recordatorios relacionados.",
+        "Según las funciones activadas, los datos permanecen en el dispositivo o se sincronizan mediante Apple iCloud/CloudKit. La aplicación también permite compartir, crear copias de seguridad y exportar de forma opcional; el usuario activa o utiliza estas funciones cuando las necesita. El tratamiento por los servicios de Apple se rige por la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Política de privacidad de Apple</a>.",
+        "La aplicación se puede proteger con Face ID, un PIN de 4 a 8 dígitos y bloqueo automático. iOS realiza la autenticación biométrica; la aplicación no accede a los datos biométricos del usuario."
+      ]
+    },
+    "lex-drive": {
+      "title": "Lex Drive",
+      "paragraphs": [
+        "El uso habitual de Lex Drive no requiere una cuenta independiente de IbaJuraj Apps. No es necesario introducir datos personales para consultar información jurídica.",
+        "Los datos necesarios para las funciones de la aplicación, como los ajustes, el historial o los favoritos, se utilizan para ofrecer esas funciones.",
+        "Al comprobar la disponibilidad o descargar actualizaciones del contenido jurídico, Lex Drive puede acceder a archivos de distribución alojados en GitHub Pages. Durante esa solicitud de red, GitHub puede tratar datos técnicos habituales, como la dirección IP, información del dispositivo y la hora de la solicitud, conforme a su <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">declaración de privacidad</a>. Si el usuario abre otro enlace externo, el tratamiento posterior se rige por las normas del sitio web o servicio de destino.",
+        "Lex Drive ofrece una función opcional para comunicar errores desde la aplicación. Cuando el usuario confirma expresamente el envío, la aplicación transmite mediante una conexión cifrada la descripción del problema, la categoría seleccionada, el nombre e identificador de la pantalla o tarjeta, la sección y el contexto de la pantalla, la versión y compilación de la aplicación, el idioma, la fecha de referencia jurídica y un identificador de informe generado aleatoriamente. No se requiere nombre, correo electrónico ni cuenta de IbaJuraj Apps. No incluya nombres, direcciones, matrículas, datos de documentos de identidad ni otros datos personales innecesarios en el texto libre. No se adjuntan automáticamente fotografías ni documentos.",
+        "Los informes directos se transmiten mediante Cloudflare Workers (IbaJuraj Reports API) al chat privado del administrador en Telegram. La finalidad es recibir, revisar y, cuando proceda, resolver los problemas comunicados. La base de datos D1 conserva únicamente identificadores técnicos de informes, estado de entrega y marcas de tiempo para evitar duplicados, normalmente durante un máximo de 14 días; los contadores diarios se eliminan después de 30 días. La descripción del informe no se almacena en D1. El contenido entregado a Telegram puede permanecer allí hasta que lo elimine el administrador; no se garantiza su eliminación automática de Telegram a los 14 días."
+      ]
+    },
+    "kalkulacka-2v1": {
+      "title": "Kalkulačka 2v1",
+      "paragraphs": [
+        "Kalkulačka 2v1 no utiliza una cuenta independiente de IbaJuraj Apps. Los cálculos introducidos y el historial se utilizan para las funciones de la aplicación y permanecen en su almacenamiento según los ajustes.",
+        "El uso de la calculadora no requiere enviar los cálculos a IbaJuraj Apps. Si la aplicación utiliza una función del sistema o un servicio de Apple, el tratamiento se rige por los ajustes del dispositivo y la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Política de privacidad de Apple</a>.",
+        "Durante una comprobación manual de actualizaciones o cuando están activadas las comprobaciones automáticas, la aplicación obtiene información pública sobre su versión de App Store. Las comprobaciones automáticas se pueden desactivar en los ajustes. La solicitud contiene el identificador de la aplicación y el país de App Store, no los cálculos introducidos ni el historial. Apple puede tratar datos técnicos habituales durante la conexión. El resultado y la hora de la comprobación se almacenan en el dispositivo."
+      ]
+    },
+    "penazenka-kariet": {
+      "title": "Peňaženka Kariet",
+      "paragraphs": [
+        "Peňaženka Kariet no requiere una cuenta independiente de IbaJuraj Apps. Los datos de tarjetas de fidelización, socios y clientes se almacenan en la aplicación y se utilizan para sus funciones. Si el usuario activa la sincronización, los datos pueden almacenarse y sincronizarse mediante Apple iCloud/CloudKit. El tratamiento por los servicios de Apple se rige por la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Política de privacidad de Apple</a>.",
+        "Las carteras compartidas son opcionales y solo se crean mediante una acción expresa del usuario. La sincronización y el uso compartido a través de los servicios de Apple no requieren una cuenta independiente de IbaJuraj Apps.",
+        "La aplicación se puede proteger con Face ID, un PIN de 4 a 8 dígitos y bloqueo automático. El PIN y los ajustes de bloqueo permanecen únicamente en el dispositivo y no se incluyen en las exportaciones ni en la sincronización de tarjetas con iCloud. iOS realiza la autenticación biométrica; la aplicación no accede a los datos biométricos del usuario.",
+        "Las fotos o capturas de pantalla utilizadas para importar sirven para reconocer los datos de las tarjetas; la imagen en sí no se almacena junto con los datos de la tarjeta ni se sincroniza mediante iCloud."
+      ]
+    },
+    "web": {
+      "title": "Sitio web de IbaJuraj Apps",
+      "paragraphs": [
+        "El sitio web no utiliza cuentas de usuario ni un sistema publicitario propio. Está alojado en GitHub Pages; GitHub documenta que las direcciones IP de los visitantes se registran y almacenan por motivos de seguridad. La página principal puede cargar la versión actual de IbaJuraj Application Standard desde GitHub. Durante esa conexión, GitHub puede tratar datos técnicos habituales relacionados con la solicitud web conforme a su <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">declaración de privacidad</a>. Las vistas previas de las aplicaciones se alojan localmente en este sitio, en lugar de cargarse desde los servidores de imágenes de Apple. Las imágenes de ejemplo de tarjetas y plazos preparadas para el sitio utilizan datos de demostración. Las capturas obtenidas de App Store se muestran como capturas de la correspondiente versión publicada y verificada.",
+        "Los enlaces a App Store, GitHub, Telegram, Formspree u otros sitios externos llevan a servicios de terceros. Una vez abiertos, el tratamiento posterior se rige por las políticas del servicio correspondiente.",
+        "La automatización de GitHub obtiene información pública sobre las aplicaciones a través de la interfaz pública de App Store y, cuando se activa la integración correspondiente, también puede utilizar acceso autorizado de solo lectura a App Store Connect para obtener información e imágenes localizadas de versiones publicadas verificadas. Esta integración no modifica datos en App Store Connect. El sitio muestra copias almacenadas localmente; la mera navegación por las páginas de productos no envía solicitudes de los visitantes a la API de Apple. Esta automatización no transmite a Apple datos de los usuarios de las aplicaciones ni del formulario de contacto."
+      ]
+    },
+    "cookies-analytika": {
+      "title": "Cookies y análisis",
+      "paragraphs": [
+        "El sitio web de IbaJuraj Apps no utiliza herramientas propias de análisis publicitario, rastreadores publicitarios ni cookies publicitarias. No utilizamos tecnologías destinadas a seguir a los usuarios entre sitios web. El navegador guarda el idioma seleccionado en el almacenamiento local (localStorage); no lo utilizamos para seguimiento publicitario. La preferencia de apariencia (clara, oscura o automática) también se guarda localmente para conservarla en visitas posteriores.",
+        "Al utilizar el formulario de contacto o abrir servicios externos, los terceros correspondientes pueden tratar datos técnicos o utilizar sus propias tecnologías conforme a sus políticas de privacidad."
+      ]
+    },
+    "kontakt-podpora": {
+      "title": "Contacto y asistencia",
+      "paragraphs": [
+        "Al enviar el formulario, tratamos la aplicación seleccionada, el tipo de solicitud y el contenido del mensaje (campos obligatorios). La versión de la aplicación, los datos del dispositivo y el correo electrónico son opcionales. Indique un correo electrónico si espera una respuesta; sin él no podemos responder. Utilizamos los datos para gestionar la solicitud y responder cuando sea posible.",
+        "La base jurídica es el interés legítimo de IbaJuraj Apps conforme al artículo 6, apartado 1, letra f), del RGPD en gestionar solicitudes de usuarios, prestar asistencia, resolver problemas comunicados y garantizar la fiabilidad del servicio. Puede oponerse al tratamiento basado en intereses legítimos.",
+        "Formspree procesa el formulario. Los mensajes se almacenan en su archivo y se entregan al buzón del responsable del tratamiento (Gmail). Formshield filtra automáticamente el correo no deseado. Formspree también puede tratar datos técnicos como la dirección IP, el navegador, la hora o la página de referencia. Formspree afirma que utiliza cláusulas contractuales tipo (CCT) para el tratamiento en Estados Unidos. El objetivo es conservar los mensajes solo mientras se gestiona la solicitud y la comunicación posterior necesaria. El plan gratuito de Formspree muestra los últimos 30 días; los envíos anteriores no se eliminan automáticamente por su antigüedad.",
+        "Los informes directos desde la aplicación no utilizan el formulario web de Formspree. Cloudflare procesa solicitudes de red y puede evaluar temporalmente direcciones IP y datos técnicos relacionados para evitar abusos; el sistema de informes no almacena intencionadamente esa información en su propia base de datos de informes. Telegram trata el contenido entregado conforme a sus propias condiciones. El uso de estos servicios puede implicar tratamiento o transferencias fuera del EEE, conforme a las respectivas políticas de los proveedores.",
+        "Los informes directos se utilizan para asistencia y fiabilidad de las aplicaciones, no para seguimiento publicitario. El envío es opcional y requiere confirmación expresa en la aplicación. Las solicitudes de acceso o eliminación de datos de asistencia se pueden enviar mediante el formulario de contacto; proporcionar el identificador del informe facilita su localización. Eliminar un mensaje de Telegram está sujeto a las posibilidades del servicio y a las obligaciones de conservación aplicables."
+      ],
+      "items": [
+        "Información sobre tratamiento y garantías de transferencia: <a class=\"text-link\" href=\"https://formspree.io/legal/privacy-policy/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Política de privacidad</a> · <a class=\"text-link\" href=\"https://formspree.io/security/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Seguridad</a> · <a class=\"text-link\" href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Google – Política de privacidad</a>.",
+        "Telegram es un servicio de comunicación independiente; el uso de la comunidad es opcional.",
+        "No envíe contraseñas, fotos de documentos de identidad, números completos de tarjetas, códigos de barras, códigos QR ni otros datos innecesarios para resolver la solicitud."
+      ]
+    },
+    "prava": {
+      "title": "Sus opciones y derechos",
+      "paragraphs": [
+        "Los datos almacenados directamente en una aplicación se pueden editar o eliminar mediante las funciones disponibles. Los datos almacenados o sincronizados mediante los servicios de Apple también se rigen por los ajustes y normas de dichos servicios. Desinstalar una aplicación no siempre elimina los datos que se hayan sincronizado por separado con iCloud.",
+        "Conforme a las condiciones del RGPD, tiene derecho de acceso, rectificación, supresión y limitación del tratamiento. Puede oponerse al tratamiento basado en intereses legítimos. Cuando se cumplan las condiciones legales, también tiene derecho a la portabilidad de los datos. Si el tratamiento se basa en el consentimiento, puede retirarlo en cualquier momento sin afectar a la licitud del tratamiento anterior."
+      ],
+      "items": [
+        "Envíe su solicitud mediante el <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formulario de contacto de IbaJuraj Apps</a>.",
+        "Tiene derecho a presentar una reclamación ante una autoridad de control competente, por ejemplo, la <a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Oficina de Protección de Datos Personales de la República Eslovaca</a>."
+      ]
+    },
+    "prevadzkovatel": {
+      "title": "Responsable del tratamiento y cambios de la política",
+      "paragraphs": [
+        "El responsable del tratamiento de las aplicaciones y de este sitio web es Juraj Spevár, bajo la marca IbaJuraj Apps. El punto de contacto para cuestiones de privacidad es el <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formulario de contacto de IbaJuraj Apps</a>. Podemos actualizar esta política cuando cambien las funciones de las aplicaciones, el sitio web o los servicios que utilizamos; la fecha de la última actualización figura al final de esta página."
+      ]
+    }
+  },
+  "review": {
+    "status": "draft",
+    "sourceBlob": "69056349989f11d522a02d6fa9483a1d1a5f084f",
+    "translationApproved": false,
+    "privacyApproved": false
+  }
+}

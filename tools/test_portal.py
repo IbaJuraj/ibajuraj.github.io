@@ -428,7 +428,8 @@ class Tests(unittest.TestCase):
         self.assertEqual(active_asc_languages(cfg),LANGUAGES)
         pending={lang for lang,r in report.items() if r["webStatus"]=="pending"}
         self.assertEqual(pending,{"es","fr","hr","it","nl","pt","ro","ru"})
-        self.assertTrue(all(report[lang]["missing"]==["privacy-dictionary"] for lang in pending))
+        self.assertTrue(all(not report[lang]["missing"] for lang in pending))
+        # Structural completion does not activate or approve a draft.
         self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
         self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
         self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
@@ -502,6 +503,74 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(en["meta"]),10)
         self.assertEqual(sum(len(x) for x in runtime["en"].values()),24)
         self.assertEqual(json.loads((ROOT/"locales/pt.json").read_text())["meta"]["ogLocale"],"pt_BR")
+
+
+    def test_pending_privacy_drafts_fail_closed(self):
+        import copy
+        import tempfile
+        import shutil
+        from language_profile import load_profile, privacy_draft_valid, privacy_source_blob, web_readiness, validate
+        from stage_public_site import allowed
+        cfg=load_profile(ROOT)
+        pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
+        reference_path=ROOT/"locales/privacy-en.json"
+        reference=json.loads(reference_path.read_text(encoding="utf-8"))
+        source_blob=privacy_source_blob(reference_path)
+        for lang in sorted(pending):
+            with self.subTest(lang=lang):
+                d=json.loads((ROOT/f"locales/privacy-{lang}.json").read_text(encoding="utf-8"))
+                self.assertTrue(privacy_draft_valid(reference,d,source_blob))
+                self.assertFalse(allowed(f"locales/privacy-{lang}.json"))
+                for mutation in ("stale","approved","fake_bool","blank","missing","extra","link","markup","english","hero","wrong_type","extra_key"):
+                    with self.subTest(mutation=mutation):
+                        candidate=copy.deepcopy(d)
+                        p=candidate["cards"]["strazca-terminov"]["paragraphs"]
+                        if mutation=="stale":candidate["review"]["sourceBlob"]="0"*40
+                        elif mutation=="approved":candidate["review"]["privacyApproved"]=True
+                        elif mutation=="fake_bool":candidate["review"]["translationApproved"]=0
+                        elif mutation=="blank":p[0]=" "
+                        elif mutation=="missing":p.pop()
+                        elif mutation=="extra":p.append("duplicate")
+                        elif mutation=="link":p[1]=p[1].replace("https://www.apple.com/","https://invalid.example/")
+                        elif mutation=="markup":p[0]+="<img src=x onerror=alert(1)>"
+                        elif mutation=="english":p[0]=reference["cards"]["strazca-terminov"]["paragraphs"][0]
+                        elif mutation=="hero":candidate["hero"]["intro"]=""
+                        elif mutation=="wrong_type":candidate["cards"]["strazca-terminov"]["paragraphs"]="invalid"
+                        elif mutation=="extra_key":candidate["cards"]["strazca-terminov"]["extra"]="unexpected"
+                        self.assertFalse(privacy_draft_valid(reference,candidate,source_blob))
+        # Use a disposable copy, never modify the real source or enable a language.
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"assets/appstore").mkdir(parents=True)
+            shutil.copyfile(ROOT/"assets/appstore/config.json",root/"assets/appstore/config.json")
+            for name in ("i18n.js","link-i18n.js"):
+                shutil.copyfile(ROOT/name,root/name)
+            shutil.copytree(ROOT/"locales",root/"locales")
+            en=root/"locales/privacy-en.json"
+            en.write_text(en.read_text(encoding="utf-8")+"\n",encoding="utf-8")
+            self.assertTrue(all("privacy-draft-invalid-or-stale" in web_readiness(root)[l]["missing"] for l in pending))
+            with self.assertRaisesRegex(ValueError,"Pending privacy draft invalid or stale"):
+                validate(root)
+            shutil.copyfile(reference_path,en)
+            config_path=root/"assets/appstore/config.json"
+            activated=json.loads(config_path.read_text(encoding="utf-8"))
+            activated["languageProfile"]["es"]["webStatus"]="active"
+            activated["languageProfile"]["es"]["storefront"]="es"
+            activated["storefronts"]["es"]="es"
+            config_path.write_text(json.dumps(activated),encoding="utf-8")
+            # Move only the mock auxiliary dictionary to simulate a later activation.
+            pending_aux=root/"locales/auxiliary-pending.json"
+            auxiliary=json.loads(pending_aux.read_text(encoding="utf-8"))
+            record=auxiliary.pop("es")
+            pending_aux.write_text(json.dumps(auxiliary),encoding="utf-8")
+            import re
+            link_path=root/"link-i18n.js"
+            runtime=link_path.read_text(encoding="utf-8")
+            match=re.search(r"const data=(\{[^\n]*\});",runtime)
+            values=json.loads(match.group(1))
+            values["es"]=record
+            link_path.write_text(runtime[:match.start(1)]+json.dumps(values,ensure_ascii=False)+runtime[match.end(1):],encoding="utf-8")
+            self.assertIn("privacy-review-not-accepted",web_readiness(root)["es"]["missing"])
 
 
     def test_cloud_acceptance_evidence_is_current_and_redacted(self):
