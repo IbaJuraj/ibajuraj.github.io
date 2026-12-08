@@ -49,3 +49,26 @@ Sources: https://apps.apple.com/sk/app/str%C3%A1%C5%BEca-term%C3%ADnov/id6779741
 4. App owners supply released-build evidence, Reports owner supply production and legacy privacy evidence, then consolidate final public policy and compare labels.
 
 Web copy now explicitly states GitHub Pages security IP logging and Formspree's no automatic 30-day erasure, frames minimal retention as aim rather than verified automated practice, links Google privacy policy, corrects Hungarian SCC terminology. No new retention commitment, provider configuration, App Store changes, or production operation. Final privacy HOLD remains. ASC cloud acceptance must remain independently gated; main-only manual workflow and production pause prerequisite; no secret exposure.
+
+## 8 December 2026 — A2 release reconciliation (draft, final HOLD)
+
+Exact base a02330ab9d3e396d9fc34d0a0a2cac9c74396e1b. Public App Store read-only observations, not Apple verification of actual processing:
+
+| App | Observed version / declaration | Outstanding evidence |
+|---|---|---|
+| Lex Drive | 1.25.0, Data Not Linked to You / User Content / Customer Support / App Functionality | exact release client and legacy Reports production contract |
+| Strážca Termínov | 1.62.0, Data Not Collected | released B152 source/runtime, iCloud, sharing, permissions, export/delete |
+| Kalkulačka 2v1 | 1.15.0, Data Not Collected | signed binary/source provenance and runtime network/permissions |
+| Peňaženka Kariet | 1.5.4, Data Not Linked to You / Other User Content / App Functionality | exact released build (B92 historical), import, cloud, sharing/access/revoke/delete |
+
+Sources: https://apps.apple.com/sk/app/lex-drive/id6794546464 ; https://apps.apple.com/sk/app/str%C3%A1%C5%BEca-term%C3%ADnov/id6779741336 ; https://apps.apple.com/es/app/calculadora-2-en-1/id6777232702 (supersedes stale 1.14.0 snapshot); https://apps.apple.com/sk/app/pe%C5%88a%C5%BEenka-kariet/id6779166726 .
+
+B66 R17 source ZIP SHA-256 38766d62fc135b8adc0d862c2b30d032d9d3da9eaa3d1191ee5368193a794736 rechecked, CRC PASS, project version 1.15.0/66. AppUpdatePolicy.swift creates HTTPS Apple lookup with app id, storefront country and entity=software; AppUpdateService.swift uses URLSession, automatic default on, local UserDefaults result/time, settings toggle and manual check. CalculatorRootView.swift and VoiceInputCoordinator.swift gate effective voice entry (entryVisible=false) despite compiled code and microphone/speech descriptions; runtime permissions and signed source-to-binary proof still OPEN. PrivacyInfo.xcprivacy empty collected types/tracking false, UserDefaults CA92.1. No calculation/history in explicit update query; Apple network metadata not independently measured. Candidate adds one factual paragraph in SK, CS, EN, DE, PL, HU; other privacy cards and labels unchanged. Source review, not runtime proof.
+
+Reports owner evidence required: exact Lex 1.25.0 legacy production endpoint/version and payload incl. identifiers, security and consent; actual D1 fields/text presence, TTL/cleanup/backup/log retention and deletion; Telegram content/access/deletion, processors/transfers, receipt/ACK meaning. Current staging R12/App Attest evidence cannot establish legacy production behavior. Do not run live requests or alter backend. Existing 14/30-day claims remain unverified and block final acceptance.
+
+Provider recheck: https://help.formspree.io/articles/account-management/account-limits confirms older submissions are not deleted after 30 days; https://formspree.io/security/ declares SCC reliance, not account-specific DPA or retention. https://support.google.com/policies/answer/9581826?hl=en confirms consumer Gmail lacks DPA; actual account/role/terms and alternative if necessary OPEN. https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages confirms security IP logging. Hosting retention/roles/transfers and controller legal bases/rights/retention operations OPEN. No duplicate provider outreach or settings changes.
+
+Acceptance: one release-bound evidence response per app/Reports owner, account-specific provider evidence and controller review, actual retention/deletion process, compare labels under https://developer.apple.com/app-store/app-privacy-details/ , language review and existing CI. No ASC write, merge, production activation or legal certification. All five flags remain false per last verified gate/owner; current settings not independently readable.
+
+Pre-commit static check: five locale JSON parse and exact single-paragraph semantic delta, HTML existing Calc card now three paragraphs and exact one-paragraph delta; CI/browser and native runtime NOT RUN at this point.

@@ -29,7 +29,8 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "A Kalkulačka 2v1 nem használ külön IbaJuraj Apps felhasználói fiókot. A megadott számítások és az előzmények az alkalmazás funkcióit szolgálják, és a beállításoknak megfelelően az alkalmazás tárhelyén maradnak.",
-        "A számológép használata önmagában nem igényli a számítások elküldését az IbaJuraj Apps részére. Ha az alkalmazás rendszerfunkciót vagy Apple-szolgáltatást használ, az adatkezelésre az eszköz beállításai és az <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Apple adatvédelmi szabályzata</a> vonatkozik."
+        "A számológép használata önmagában nem igényli a számítások elküldését az IbaJuraj Apps részére. Ha az alkalmazás rendszerfunkciót vagy Apple-szolgáltatást használ, az adatkezelésre az eszköz beállításai és az <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Apple adatvédelmi szabályzata</a> vonatkozik.",
+        "Kézi vagy bekapcsolt automatikus frissítés-ellenőrzéskor az alkalmazás nyilvános információkat kér le saját verziójáról az App Store-ból. Az automatikus ellenőrzés a beállításokban kikapcsolható. A kérés az alkalmazás azonosítóját és az App Store országát tartalmazza, nem a megadott számításokat vagy az előzményeket. Az Apple a kapcsolódás során szokásos technikai adatokat kezelhet. Az ellenőrzés eredménye és időpontja az eszközön tárolódik."
       ]
     },
     "penazenka-kariet": {

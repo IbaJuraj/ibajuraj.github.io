@@ -29,7 +29,8 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "Kalkulačka 2v1 does not use a separate IbaJuraj Apps user account. Entered calculations and history are used for app features and remain in the app’s storage according to its settings.",
-        "Using the calculator itself does not require calculations to be sent to IbaJuraj Apps. If the app uses a system feature or Apple service, processing is governed by the device settings and <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Apple’s Privacy Policy</a>."
+        "Using the calculator itself does not require calculations to be sent to IbaJuraj Apps. If the app uses a system feature or Apple service, processing is governed by the device settings and <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Apple’s Privacy Policy</a>.",
+        "During a manual update check or when automatic update checks are enabled, the app retrieves public information about its version from the App Store. Automatic checks can be disabled in settings. The request contains the app identifier and the App Store country, not entered calculations or history. Apple may process ordinary technical data when connecting. The check result and time are stored on the device."
       ]
     },
     "penazenka-kariet": {

@@ -29,7 +29,8 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "Kalkulačka 2v1 nemá vlastní uživatelský účet IbaJuraj Apps. Zadané výpočty a historie slouží funkcím aplikace a zůstávají v úložišti aplikace podle jejího nastavení.",
-        "Samotné používání kalkulačky nevyžaduje odesílání výpočtů IbaJuraj Apps. Pokud aplikace využije systémovou funkci nebo službu Apple, zpracování se řídí nastavením zařízení a <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">zásadami ochrany osobních údajů společnosti Apple</a>."
+        "Samotné používání kalkulačky nevyžaduje odesílání výpočtů IbaJuraj Apps. Pokud aplikace využije systémovou funkci nebo službu Apple, zpracování se řídí nastavením zařízení a <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">zásadami ochrany osobních údajů společnosti Apple</a>.",
+        "Při ruční nebo zapnuté automatické kontrole aktualizací aplikace načítá veřejné informace o své verzi z App Store. Automatickou kontrolu lze vypnout v nastavení. Požadavek obsahuje identifikátor aplikace a zemi App Store, nikoli zadané výpočty ani historii. Apple může při připojení zpracovávat běžné technické údaje. Výsledek kontroly a čas ověření se ukládají v zařízení."
       ]
     },
     "penazenka-kariet": {
