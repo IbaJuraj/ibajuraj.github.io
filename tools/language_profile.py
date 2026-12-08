@@ -29,6 +29,11 @@ def load_profile(root=ROOT):
                 raise ValueError("Active web language requires explicit storefront")
         elif p["webStatus"]!="pending" or p["storefront"] is not None:
             raise ValueError("Pending web language cannot configure public lookup")
+    pending={k for k,v in profiles.items() if v["webStatus"]=="pending"}
+    proposed=cfg.get("proposedStorefronts")
+    if (not isinstance(proposed,dict) or set(proposed)!=pending or
+            any(not isinstance(v,str) or not re.fullmatch(r"[a-z]{2}",v) for v in proposed.values())):
+        raise ValueError("Invalid pending storefront proposals")
     active={k:v for k,v in profiles.items() if v["webStatus"]=="active"}
     if "sk" not in active or active["sk"]["ascLocale"]!="sk" or active["sk"]["storefront"]!="sk":
         raise ValueError("Slovak release source must remain explicit")
@@ -175,9 +180,10 @@ def web_readiness(root=ROOT):
 def validate(root=ROOT):
     cfg=load_profile(root)
     expected=browser_projection(cfg)
-    match=re.search(r"^  const LANGUAGE_PROFILE = (\{[^\n]*\});$",(root/"i18n.js").read_text(encoding="utf-8"),re.M)
-    if not match or json.loads(match.group(1))!=expected:
-        raise ValueError("Browser language projection drift")
+    for script in ("i18n.js","link-i18n.js"):
+        match=re.search(r"^  const LANGUAGE_PROFILE = (\{[^\n]*\});$",(root/script).read_text(encoding="utf-8"),re.M)
+        if not match or json.loads(match.group(1))!=expected:
+            raise ValueError("Browser language projection drift: "+script)
     readiness=web_readiness(root)
     for lang,r in readiness.items():
         if r["webStatus"]=="active" and r["missing"]:

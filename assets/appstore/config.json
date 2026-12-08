@@ -197,5 +197,15 @@
       "webStatus": "pending",
       "mappingEvidence": "calc-b66-pilot"
     }
+  },
+  "proposedStorefronts": {
+    "es": "es",
+    "fr": "fr",
+    "hr": "hr",
+    "it": "it",
+    "nl": "nl",
+    "pt": "br",
+    "ro": "ro",
+    "ru": "ru"
   }
 }

@@ -433,6 +433,8 @@ class Tests(unittest.TestCase):
         self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
         self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
         self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
+        self.assertEqual(cfg["proposedStorefronts"],{"es":"es","fr":"fr","hr":"hr","it":"it","nl":"nl","pt":"br","ro":"ro","ru":"ru"})
+        self.assertFalse(set(cfg["proposedStorefronts"]) & set(cfg["storefronts"]))
         for a in cfg["apps"]:
             if a["slug"]=="jurajcalc":
                 self.assertEqual(set(a["uiLanguageEvidence"]["languages"]),set(report))
@@ -557,6 +559,7 @@ class Tests(unittest.TestCase):
             activated["languageProfile"]["es"]["webStatus"]="active"
             activated["languageProfile"]["es"]["storefront"]="es"
             activated["storefronts"]["es"]="es"
+            del activated["proposedStorefronts"]["es"]
             config_path.write_text(json.dumps(activated),encoding="utf-8")
             # Move only the mock auxiliary dictionary to simulate a later activation.
             pending_aux=root/"locales/auxiliary-pending.json"

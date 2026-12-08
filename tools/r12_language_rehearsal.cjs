@@ -8,7 +8,6 @@ const {createHash} = require('node:crypto');
 const {deflateSync} = require('node:zlib');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'http://r12.invalid';
-const PROPOSED = {es:'es',fr:'fr',hr:'hr',it:'it',nl:'nl',pt:'br',ro:'ro',ru:'ru'};
 const json = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const sameKeys = (a,b) => assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort());
 const blob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
@@ -21,15 +20,15 @@ function prepare(root, stage) {
   const cfg = json(path.join(root,'assets/appstore/config.json'));
   const pending = Object.keys(cfg.languageProfile).filter(l=>cfg.languageProfile[l].webStatus==='pending');
   const active = Object.keys(cfg.languageProfile).filter(l=>cfg.languageProfile[l].webStatus==='active');
-  sameKeys(Object.fromEntries(pending.map(l=>[l,1])),PROPOSED);
+  const proposed=cfg.proposedStorefronts;
+  sameKeys(Object.fromEntries(pending.map(l=>[l,1])),proposed);
   assert.equal(active.length,6);
   assert(pending.every(l=>cfg.languageProfile[l].storefront===null));
   const all = [...active,...pending];
   const profile = Object.fromEntries(all.map(l=>{
     const p=cfg.languageProfile[l];
-    return [l,{name:p.name,storefront:p.storefront||PROPOSED[l],appleLanguage:p.appleLanguage,autoLabel:p.autoLabel}];
+    return [l,{name:p.name,storefront:p.storefront||proposed[l],appleLanguage:p.appleLanguage,autoLabel:p.autoLabel}];
   }));
-  const overlays = new Map();
   const stageText = file=>fs.readFileSync(path.join(stage,file),'utf8');
   const ref = fs.readFileSync(path.join(stage,'locales/privacy-en.json'));
   const sourceBlob = blob(ref);
@@ -42,12 +41,13 @@ function prepare(root, stage) {
       assert(!fs.existsSync(path.join(stage,ui)) && !fs.existsSync(path.join(stage,privacy)), 'Pending locale leaked to public stage');
       const p=json(path.join(root,privacy));
       assert.deepEqual(p.review,{status:'draft',sourceBlob,translationApproved:false,privacyApproved:false});
-      // Remove review metadata ONLY from the intercepted browser response.
+      // Materialize the real runtime dictionaries in the disposable PRIVATE artifact only.
+      // Draft approval metadata stays unchanged in committed source. Never feed this artifact to Pages.
       const {review,...renderable}=p;
       policies[l]=renderable;
       dictionaries[l]=json(path.join(root,ui));
-      overlays.set('/'+ui,{json:dictionaries[l]});
-      overlays.set('/'+privacy,{json:renderable});
+      fs.copyFileSync(path.join(root,ui),path.join(stage,ui),fs.constants.COPYFILE_EXCL);
+      fs.writeFileSync(path.join(stage,privacy),JSON.stringify(renderable),{flag:'wx'});
     }else{
       dictionaries[l]=json(path.join(stage,ui));
       policies[l]=json(path.join(stage,privacy));
@@ -55,31 +55,21 @@ function prepare(root, stage) {
     sameKeys(policies[l].cards,refPolicy.cards);
   }
   assert(!fs.existsSync(path.join(stage,'locales/auxiliary-pending.json')));
-  let i18n=stageText('i18n.js');
-  i18n=replaceOnce(i18n,/^  const LANGUAGE_PROFILE = \{[^\n]*\};$/m,()=>`  const LANGUAGE_PROFILE = ${JSON.stringify(profile)};`);
-  // BCP 47 display metadata for Brazilian Portuguese; internal file code stays pt.
-  i18n=replaceOnce(i18n,/document\.documentElement\.lang = currentLanguage;/,()=> 'document.documentElement.lang = currentLanguage === "pt" ? "pt-BR" : currentLanguage;');
-  i18n=replaceOnce(i18n,/link\.hreflang = code;/,()=> 'link.hreflang = code === "pt" ? "pt-BR" : code;');
-  overlays.set('/i18n.js',{body:i18n,contentType:'application/javascript; charset=utf-8'});
-  let links=stageText('link-i18n.js');
-  const auxMatch=links.match(/const data=(\{[^\n]*\});/);
-  assert(auxMatch);
-  const aux={...JSON.parse(auxMatch[1]),...json(path.join(root,'locales/auxiliary-pending.json'))};
-  sameKeys(aux,Object.fromEntries(all.filter(l=>l!=='sk').map(l=>[l,1])));
-  links=replaceOnce(links,/const data=\{[^\n]*\};/,()=>`const data=${JSON.stringify(aux)};`);
-  links=replaceOnce(links,/let lang=\(param\|\|saved\|\|navigator\.language\|\|"sk"\)\.toLowerCase\(\)\.split\(\/\[-_\]\/\)\[0\];/,()=>`const profile=${JSON.stringify(profile)};
-  const normalize=v=>{const c=String(v||'').toLowerCase().split(/[-_]/)[0];return c==='cz'?'cs':Object.hasOwn(profile,c)?c:null;};
-  const pref=param==='auto'||normalize(param)?param:saved;
-  let lang=pref==='auto'||!normalize(pref)?(navigator.languages||[navigator.language]).map(normalize).find(Boolean)||'sk':normalize(pref);`);
-  links=replaceOnce(links,/if\(!Object\.prototype\.hasOwnProperty\.call\(data,lang\)\)\{document\.documentElement\.lang="sk";return;\}/,()=>`const store=document.querySelector('#store,#app-store');
-  if(store){const u=new URL(store.href);if(u.hostname==='apps.apple.com'){const p=u.pathname.split('/');p[1]=profile[lang].storefront;u.pathname=p.join('/');u.searchParams.set('l',profile[lang].appleLanguage);store.href=u.toString();}}
-  if(!Object.prototype.hasOwnProperty.call(data,lang)){document.documentElement.lang="sk";return;}`);
-  links=replaceOnce(links,/document\.documentElement\.lang=lang;/,()=> 'document.documentElement.lang=lang==="pt"?"pt-BR":lang;');
-  overlays.set('/link-i18n.js',{body:links,contentType:'application/javascript; charset=utf-8'});
-  // The pending-language help would be misleading in an all-language rehearsal.
-  const support=replaceOnce(stageText('support.html'),/<details id="additional-support-languages">[\s\S]*?<\/details>/,()=> '');
-  overlays.set('/support.html',{body:support,contentType:'text/html; charset=utf-8'});
-  return {cfg,pending,active,all,profile,overlays,policies,dictionaries,sourceBlob};
+  // Materialize both generated registry projections and the auxiliary locale records.
+  // All runtime behavior (detection, BCP47, links, help notice) now lives in the actual JS sources.
+  for(const name of ['i18n.js','link-i18n.js']){
+    let source=stageText(name);
+    source=replaceOnce(source,/^  const LANGUAGE_PROFILE = \{[^\n]*\};$/m,()=>`  const LANGUAGE_PROFILE = ${JSON.stringify(profile)};`);
+    if(name==='link-i18n.js'){
+      const auxMatch=source.match(/const data=(\{[^\n]*\});/);
+      assert(auxMatch);
+      const aux={...JSON.parse(auxMatch[1]),...json(path.join(root,'locales/auxiliary-pending.json'))};
+      sameKeys(aux,Object.fromEntries(all.filter(l=>l!=='sk').map(l=>[l,1])));
+      source=replaceOnce(source,/const data=\{[^\n]*\};/,()=>`const data=${JSON.stringify(aux)};`);
+    }
+    fs.writeFileSync(path.join(stage,name),source);
+  }
+  return {cfg,pending,active,all,profile,policies,dictionaries,sourceBlob};
 }
 // A real PNG fixture with deterministic distinct content identity per locale/app.
 function pngFixture(label){
@@ -130,7 +120,6 @@ async function run(browser, plan, stage){
         return route.abort();
       }
       if(u.pathname==='/assets/appstore/catalog.json')return route.fulfill({json:fixture.catalog});
-      if(plan.overlays.has(u.pathname))return route.fulfill(plan.overlays.get(u.pathname));
       if(fixture.media.has(u.pathname))return route.fulfill(fixture.media.get(u.pathname));
       const relative=u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname;
       const file=path.resolve(stage,'.'+relative);
@@ -251,7 +240,7 @@ async function main(){
   execFileSync('git',['-C',ROOT,'diff','--quiet','HEAD','--']);
   execFileSync('python3',[path.join(ROOT,'tools/language_profile.py')],{cwd:ROOT,stdio:'pipe'});
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ibajuraj-r12-'));
-  const stage=path.join(tmp,'public');
+  const stage=path.join(tmp,'private-candidate');
   let browser;
   try{
     execFileSync('python3',[path.join(ROOT,'tools/stage_public_site.py'),'--output',stage],{cwd:ROOT,stdio:'pipe'});
@@ -259,7 +248,7 @@ async function main(){
     const engine=process.env.PORTAL_BROWSER==='webkit'?'webkit':'chromium';
     browser=await require('playwright')[engine].launch({headless:true});
     const result=await run(browser,plan,stage);
-    console.log(JSON.stringify({scope:'R1.2 isolated browser rehearsal; synthetic ASC/media',engine,sourceBlob:plan.sourceBlob,active:plan.active.length,pending:plan.pending.length,...result},null,2));
+    console.log(JSON.stringify({scope:'R1.2 materialized private candidate; synthetic ASC/media',engine,sourceBlob:plan.sourceBlob,active:plan.active.length,pending:plan.pending.length,...result},null,2));
   }finally{
     if(browser)await browser.close();
     fs.rmSync(tmp,{recursive:true,force:true});
