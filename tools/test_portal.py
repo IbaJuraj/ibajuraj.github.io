@@ -51,7 +51,11 @@ class Tests(unittest.TestCase):
             for lang, versions in app.get("verifiedLocalizations",{}).items():
                 self.assertIn(lang,LANGUAGES)
                 for version, record in versions.items():
-                    self.assertEqual(set(record),{"source","language","version","date","notes","description"})
+                    required={"source","language","version","date","notes","description"}
+                    self.assertTrue(required<=set(record)<=required|{"name","subtitle"})
+                    from asc_localization_preview import app_info_text
+                    if "name" in record:self.assertTrue(app_info_text(record["name"]))
+                    if "subtitle" in record:self.assertTrue("name" in record and app_info_text(record["subtitle"]))
                     self.assertEqual((record["source"],record["language"],record["version"]),("app-store-connect",lang,version))
                     for key in ("notes","description"):
                         self.assertTrue(record[key].strip())
@@ -264,6 +268,62 @@ class Tests(unittest.TestCase):
             counts3=refresh(p,"mock",request)
             self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),24)
             self.assertEqual(json.loads(p.read_text()),out)
+    def test_published_app_info_names(self):
+        from asc_localization_preview import published_app_info, select_app_info_localizations, read_app_info, app_info_text
+        def row(rid,state=None,legacy=None):
+            return {"type":"appInfos","id":rid,"attributes":{"state":state,"appStoreState":legacy}}
+        current=row("public","READY_FOR_DISTRIBUTION","READY_FOR_SALE")
+        draft=row("draft","PREPARE_FOR_SUBMISSION")
+        self.assertEqual(published_app_info([draft,current]),"public")
+        self.assertEqual(published_app_info([row("legacy",None,"READY_FOR_SALE")]),"legacy")
+        for bad in ([draft],[current,row("other",None,"READY_FOR_SALE")],[row("conflict","IN_REVIEW","READY_FOR_SALE")],[current,current]):
+            with self.assertRaises(ValueError):published_app_info(bad)
+        def loc(code,name,subtitle=None):
+            return {"type":"appInfoLocalizations","attributes":{"locale":code,"name":name,"subtitle":subtitle}}
+        eligible={"sk":{},"en":{}}
+        localizations=[loc("sk","Kalkulačka"),loc("en-US","Calculator 2 in 1","Quick calculations"),loc("en-GB","Wrong dialect"),loc("de-DE","Not eligible")]
+        names=select_app_info_localizations(localizations,eligible)
+        self.assertEqual(names,{"sk":{"name":"Kalkulačka"},"en":{"name":"Calculator 2 in 1","subtitle":"Quick calculations"}})
+        self.assertFalse(app_info_text("a"*31))
+        self.assertFalse(app_info_text("bad"+chr(10)+"name"))
+        self.assertEqual(select_app_info_localizations([loc("en-US","", "Not a name")],eligible),{})
+        with self.assertRaises(ValueError):select_app_info_localizations(localizations+[loc("en-US","duplicate")],eligible)
+        app_id=PUBLIC_IDS["jurajcalc"]
+        def request(host,path,query,token):
+            self.assertEqual(host,"api.appstoreconnect.apple.com")
+            self.assertEqual(token,"mock")
+            self.assertEqual(query,{"limit":200})
+            if path==f"/v1/apps/{app_id}/appInfos":return {"data":[draft,current]}
+            self.assertEqual(path,"/v1/appInfos/public/appInfoLocalizations")
+            return {"data":localizations}
+        self.assertEqual(read_app_info(app_id,eligible,"mock",request),names)
+        stamp={"version":"1.0","date":"2026-12-04T13:50:39Z"}
+        cache={"schemaVersion":1,"apps":{slug:{"id":aid,"locales":{"sk":dict(stamp)}} for slug,aid in PUBLIC_IDS.items()}}
+        def full_request(host,path,query,token=None):
+            if host=="itunes.apple.com":
+                return {"results":[{"trackId":query["id"],"version":stamp["version"],"currentVersionReleaseDate":stamp["date"]}]}
+            if path.endswith("/appStoreVersions"):
+                return {"data":[{"type":"appStoreVersions","id":"v1","attributes":{"platform":"IOS","versionString":stamp["version"],"appVersionState":"READY_FOR_DISTRIBUTION"}}]}
+            if path.endswith("/appStoreVersionLocalizations"):
+                return {"data":[{"type":"appStoreVersionLocalizations","attributes":{"locale":LANGUAGES[l],"whatsNew":"Notes","description":"Description"}} for l in eligible]}
+            if path.endswith("/appInfos"):
+                return {"data":[draft,current]}
+            self.assertEqual(path,"/v1/appInfos/public/appInfoLocalizations")
+            return {"data":localizations}
+        out,report=preview(cache,"mock",full_request,include_app_info=True)
+        for slug in PUBLIC_IDS:
+            record=out["apps"][slug]["verifiedLocalizations"]["en"][stamp["version"]]
+            self.assertEqual(record["name"],"Calculator 2 in 1")
+            self.assertEqual(record["subtitle"],"Quick calculations")
+            self.assertEqual(record["date"],stamp["date"])
+            self.assertIs(report[slug]["appInfoRead"],True)
+            self.assertEqual(report[slug]["appInfoNames"],["en","sk"])
+            self.assertEqual(report[slug]["appInfoMissingNames"],[])
+            self.assertNotIn("verifiedLocalizations",cache["apps"][slug])
+        self.assertEqual(scope_for(f"/v1/apps/{app_id}/appInfos",{"limit":200}),f"GET /v1/apps/{app_id}/appInfos")
+        self.assertEqual(scope_for("/v1/appInfos/public/appInfoLocalizations",{"limit":200}),"GET /v1/appInfos/public/appInfoLocalizations")
+        for p,q in (("/v1/apps/123/appInfos",{"limit":200}),("/v1/appInfos/public",{"limit":200}),("/v1/appInfos/public/appInfoLocalizations",{"include":"app","limit":200})):
+            with self.assertRaises(ValueError):scope_for(p,q)
     def test_asc_scopes_and_signature_encoding(self):
         path = "/v1/apps/123/appStoreVersions"
         query = {"filter[platform]":"IOS","filter[versionString]":"1.0","limit":200}
@@ -533,6 +593,8 @@ class Tests(unittest.TestCase):
         report={"appleWrites":0,"mediaCandidatePrepared":True,"catalogUpdatedLocally":False,"apps":{}}
         stamp={"version":"1.0.0","date":"2026-12-01T10:00:00Z"}
         missing=sorted(set(LANGUAGES)-{"sk"})
+        cfg=load_profile(ROOT)
+        observed_pending=sorted(k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending")[:1]
         for slug,aid in PUBLIC_IDS.items():
             public["apps"][slug]={"id":aid,"locales":{"sk":dict(stamp)}}
             a=copy.deepcopy(public["apps"][slug])
@@ -544,14 +606,44 @@ class Tests(unittest.TestCase):
             staged["apps"][slug]=a
             report["apps"][slug]={"verified":["sk"],"missing":missing,
                 "languageInventory":{"observedActive":["sk"],"missingActive":missing,
-                                     "observedPendingWeb":["fr"],"unmappedASC":["ja"]},
+                                     "observedPendingWeb":observed_pending,"unmappedASC":["ja"]},
                 "media":{"icon":"verified","locales":{lang:({"status":"verified","count":1,"method":"asset-library","group":"fixture-group"} if lang=="sk" else {"status":"missing"}) for lang in LANGUAGES}}}
-        cfg=load_profile(ROOT)
         summary=validate_evidence(report,public,staged,cfg)
         self.assertEqual(set(summary),set(PUBLIC_IDS))
         self.assertEqual(summary["jurajcalc"]["version"],"1.0.0")
-        self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],1)
+        self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],len(observed_pending))
         self.assertNotIn("SECRET_FIXTURE",json.dumps(summary))
+        self.assertTrue(all(v["appInfoEvidence"]=="NOT_RUN" for v in summary.values()))
+        with self.assertRaises(ValueError):
+            validate_evidence(report,public,staged,cfg,require_app_info=True)
+        for slug in PUBLIC_IDS:
+            report["apps"][slug].update(appInfoRead=True,appInfoNames=["sk"],appInfoMissingNames=[])
+            staged["apps"][slug]["verifiedLocalizations"]["sk"][stamp["version"]].update(
+                name="SECRET_FIXTURE_NAME",subtitle="SECRET_FIXTURE_SUBTITLE")
+        names=validate_evidence(report,public,staged,cfg,require_app_info=True)
+        self.assertTrue(all(v["appInfoEvidence"]=="COMPLETE" and v["verifiedAppInfoNames"]==1 for v in names.values()))
+        self.assertNotIn("SECRET_FIXTURE",json.dumps(names))
+        a=report["apps"]["jurajcalc"]
+        row=staged["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"][stamp["version"]]
+        for mutation in ("notRead","noPartition","overlap","notVerified","invalidName","subtitleOnly","missingReadMarker"):
+            with self.subTest(appInfoMutation=mutation):
+                rr,cc=copy.deepcopy((report,staged))
+                ar=rr["apps"]["jurajcalc"]
+                cr=cc["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"][stamp["version"]]
+                if mutation=="notRead":ar["appInfoRead"]=False
+                elif mutation=="noPartition":ar["appInfoNames"]=[]
+                elif mutation=="overlap":ar["appInfoMissingNames"]=["sk"]
+                elif mutation=="notVerified":ar["appInfoNames"].append("en")
+                elif mutation=="invalidName":cr["name"]="x"*31
+                elif mutation=="subtitleOnly":ar["appInfoNames"]=[];ar["appInfoMissingNames"]=["sk"];cr.pop("name")
+                elif mutation=="missingReadMarker":ar.pop("appInfoRead")
+                with self.assertRaises(ValueError):
+                    validate_evidence(rr,public,cc,cfg,require_app_info=True)
+        a.update(appInfoNames=[],appInfoMissingNames=["sk"])
+        row.pop("name");row.pop("subtitle")
+        partial=validate_evidence(report,public,staged,cfg,require_app_info=True)
+        self.assertEqual(partial["jurajcalc"]["appInfoEvidence"],"PARTIAL")
+        self.assertEqual(partial["jurajcalc"]["missingAppInfoNames"],["sk"])
         for mutation in ("appleWrite","staleText","staleIcon","staleGallery","held","missingSK","incompleteLocale","extraLocale","wrongID","duplicate","galleryCount","changedStorefront"):
             with self.subTest(mutation=mutation):
                 r,p,c=copy.deepcopy((report,public,staged))
@@ -563,7 +655,7 @@ class Tests(unittest.TestCase):
                 elif mutation=="held":a["media"]["held"]="ValueError"
                 elif mutation=="missingSK":a["verified"]=[];a["missing"]=sorted(LANGUAGES)
                 elif mutation=="incompleteLocale":a["languageInventory"]["observedActive"].append("en");a["languageInventory"]["missingActive"].remove("en")
-                elif mutation=="extraLocale":row["verifiedLocalizations"]["fr"]={}
+                elif mutation=="extraLocale":row["verifiedLocalizations"]["xx"]={}
                 elif mutation=="wrongID":row["id"]=123
                 elif mutation=="duplicate":a["verified"].append("sk")
                 elif mutation=="galleryCount":a["media"]["locales"]["sk"]["count"]=2

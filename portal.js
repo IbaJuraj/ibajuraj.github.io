@@ -20,6 +20,14 @@
     return v && v.source === "app-store-connect" && v.language === language &&
       v.version === release.version && v.date === release.date ? v : null;
   };
+  // A localized name must carry the same published release and language provenance.
+  const nameFor = (entry, release) => {
+    const validName = value => typeof value==="string" && Array.from(value).length<=30 && !!value.trim() && Array.from(value).every(ch=>ch.charCodeAt(0)>=32&&ch.charCodeAt(0)!==127);
+    const exact=verified(entry,lang(),release)?.name;
+    if(validName(exact))return exact;
+    const canonical=verified(entry,"sk",release)?.name;
+    return validName(canonical)?canonical:tr(entry.name);
+  };
   const missing = () => tr("Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.");
   const textFor = (entry, release, key) => {
     const v = verified(entry, lang(), release);
@@ -52,11 +60,18 @@
     document.querySelectorAll("[data-version]").forEach(n=>{const r=record(n.dataset.version);n.textContent=r?label(r):"";});
     document.querySelectorAll(".catalog-card").forEach(root=>{
       const slug=root.querySelector("[data-version]")?.dataset.version,r=slug&&record(slug);
-      if(r)updateIcon(root,slug,r,renderGeneration);
+      if(r){
+        updateIcon(root,slug,r,renderGeneration);
+        const heading=root.querySelector("h3");if(heading)heading.textContent=nameFor(r.entry,r.data);
+      }
     });
     document.querySelectorAll("[data-product]").forEach(root=>{
       const slug=root.dataset.product,r=record(slug);if(!r)return;
       const {data}=r;
+      const title=nameFor(r.entry,data),heading=root.querySelector("h1");
+      if(heading)heading.textContent=title;
+      document.title=title+" – IbaJuraj Apps";
+      const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=document.title;
       updateIcon(root,slug,r,renderGeneration);
       for(const [selector,key] of [["[data-release-notes]","notes"],["[data-description]","description"]]){const n=root.querySelector(selector);if(n)n.textContent=textFor(r.entry,data,key);}
       const os=root.querySelector("[data-min-os]");if(os && data.minOS){os.hidden=false;os.textContent=tr("Minimálna verzia iOS")+": "+data.minOS;}
@@ -105,6 +120,18 @@
         }
       }
     });
+    document.querySelectorAll("#news-filter option").forEach(option=>{
+      const r=record(option.value);if(r)option.textContent=nameFor(r.entry,r.data);
+    });
+    document.querySelectorAll(".support-shortcuts a.shortcut").forEach(a=>{
+      const slug=new URL(a.href,location.href).searchParams.get("app"),r=record(slug),label=a.querySelector("strong");
+      if(r&&label)label.textContent=nameFor(r.entry,r.data);
+    });
+    // Preserve form option values and submission routing; change only visible labels.
+    document.querySelectorAll("form select option").forEach(option=>{
+      const slug=Object.keys(allowed).find(k=>catalog.apps?.[k]?.name===option.value),r=slug&&record(slug);
+      if(r)option.textContent=nameFor(r.entry,r.data);
+    });
     document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(a=>{
       try{
         const u=new URL(a.href);
@@ -122,7 +149,7 @@
       entries.sort((a,b)=>String(b.r.data.date||"").localeCompare(String(a.r.data.date||"")));
       const limit=Number(list.dataset.news)||entries.length;list.replaceChildren();
       for(const {slug,r} of entries.slice(0,limit)){
-        const article=el("article",undefined,"news-item"),title=el("h3"),a=el("a",tr(r.entry.name),"text-link");
+        const article=el("article",undefined,"news-item"),title=el("h3"),a=el("a",nameFor(r.entry,r.data),"text-link");
         a.href="/apps/"+slug+"/"; if(window.IbaJurajI18n?.preference!=="auto")a.href+="?lang="+lang();
         title.append(a);article.append(title,el("p",label(r)));
         {const detail=el("details"),summary=el("summary",tr("Čo je nové?"));detail.append(summary,el("p",textFor(r.entry,r.data,"notes")));article.append(detail);}
