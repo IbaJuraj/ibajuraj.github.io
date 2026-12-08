@@ -21,7 +21,7 @@
     "card": {
       "title": "Tarjeta compartida",
       "lead": "Si tienes Peňaženka Kariet instalado, este enlace debería abrir la aplicación y ofrecerte guardar la tarjeta.",
-      "privacy": "Los datos de la tarjeta se descodifican localmente desde el fragmento del enlace. Las etiquetas, notas, el historial y los datos en la nube no se comparten.",
+      "privacy": "El enlace contiene datos de la tarjeta codificados, no cifrados, incluido su número. Esta página lee los datos localmente desde el fragmento de la URL. Cualquiera que tenga el enlace puede leerlos. Compártelo solo con el destinatario previsto.",
       "store": "Descargar / abrir en App Store",
       "merchant": "Comercio",
       "card": "Tarjeta",
@@ -51,7 +51,7 @@
     "card": {
       "title": "Carte partagée",
       "lead": "Si Peňaženka Kariet est installé, ce lien devrait ouvrir l’application et proposer d’enregistrer la carte.",
-      "privacy": "Les données de la carte sont décodées localement depuis le fragment de l’URL. Les libellés, notes, historiques et données dans le cloud ne sont pas partagés.",
+      "privacy": "Le lien contient des données de carte encodées, et non chiffrées, dont le numéro de carte. Cette page lit les données localement à partir du fragment de l’URL. Toute personne disposant du lien peut les lire. Partagez-le uniquement avec le destinataire prévu.",
       "store": "Télécharger / ouvrir dans l’App Store",
       "merchant": "Commerce",
       "card": "Carte",
@@ -81,7 +81,7 @@
     "card": {
       "title": "Podijeljena kartica",
       "lead": "Ako je Peňaženka Kariet instaliran, ova bi poveznica trebala otvoriti aplikaciju i ponuditi spremanje kartice.",
-      "privacy": "Podaci kartice dekodiraju se lokalno iz fragmenta URL-a. Oznake, bilješke, povijest i podaci u oblaku ne dijele se.",
+      "privacy": "Poveznica sadrži kodirane, ali ne i šifrirane podatke kartice, uključujući broj kartice. Ova stranica lokalno čita podatke iz fragmenta URL-a. Svatko tko ima poveznicu može pročitati podatke. Dijelite je samo s namijenjenim primateljem.",
       "store": "Preuzmi / otvori u App Storeu",
       "merchant": "Trgovina",
       "card": "Kartica",
@@ -111,7 +111,7 @@
     "card": {
       "title": "Carta condivisa",
       "lead": "Se Peňaženka Kariet è installato, questo link dovrebbe aprire l’app e proporre di salvare la carta.",
-      "privacy": "I dati della carta vengono decodificati localmente dal frammento dell’URL. Etichette, note, cronologia e dati nel cloud non sono condivisi.",
+      "privacy": "Il link contiene dati della carta codificati, non cifrati, compreso il numero della carta. Questa pagina legge i dati localmente dal frammento dell’URL. Chiunque abbia il link può leggere i dati. Condividilo solo con il destinatario previsto.",
       "store": "Scarica / apri in App Store",
       "merchant": "Negozio",
       "card": "Carta",
@@ -141,7 +141,7 @@
     "card": {
       "title": "Gedeelde kaart",
       "lead": "Als Peňaženka Kariet is geïnstalleerd, zou deze link de app moeten openen en aanbieden de kaart op te slaan.",
-      "privacy": "Kaartgegevens worden lokaal gedecodeerd uit het URL-fragment. Labels, notities, geschiedenis en cloudgegevens worden niet gedeeld.",
+      "privacy": "De link bevat gecodeerde, niet-versleutelde kaartgegevens, waaronder het kaartnummer. Deze pagina leest de gegevens lokaal uit het URL-fragment. Iedereen met de link kan de gegevens lezen. Deel de link alleen met de beoogde ontvanger.",
       "store": "Download / open in de App Store",
       "merchant": "Winkel",
       "card": "Kaart",
@@ -171,7 +171,7 @@
     "card": {
       "title": "Cartão compartilhado",
       "lead": "Se Peňaženka Kariet estiver instalado, este link deverá abrir o aplicativo e oferecer a opção de salvar o cartão.",
-      "privacy": "Os dados do cartão são decodificados localmente a partir do fragmento do URL. Rótulos, anotações, histórico e dados na nuvem não são compartilhados.",
+      "privacy": "O link contém dados do cartão codificados, e não criptografados, incluindo o número do cartão. Esta página lê os dados localmente a partir do fragmento da URL. Qualquer pessoa com o link pode ler os dados. Compartilhe-o apenas com o destinatário pretendido.",
       "store": "Baixar / abrir na App Store",
       "merchant": "Loja",
       "card": "Cartão",
@@ -201,7 +201,7 @@
     "card": {
       "title": "Card partajat",
       "lead": "Dacă Peňaženka Kariet este instalat, acest link ar trebui să deschidă aplicația și să ofere opțiunea de salvare a cardului.",
-      "privacy": "Datele cardului sunt decodificate local din fragmentul URL. Etichetele, notițele, istoricul și datele din cloud nu sunt partajate.",
+      "privacy": "Linkul conține datele cardului codificate, nu criptate, inclusiv numărul cardului. Această pagină citește datele local din fragmentul URL. Oricine deține linkul poate citi datele. Partajați-l doar cu destinatarul vizat.",
       "store": "Descarcă / deschide în App Store",
       "merchant": "Magazin",
       "card": "Card",
@@ -231,7 +231,7 @@
     "card": {
       "title": "Общая карта",
       "lead": "Если Peňaženka Kariet установлен, эта ссылка должна открыть приложение и предложить сохранить карту.",
-      "privacy": "Данные карты декодируются локально из фрагмента URL. Метки, заметки, история и облачные данные не передаются.",
+      "privacy": "Ссылка содержит закодированные, но не зашифрованные данные карты, включая её номер. Эта страница считывает данные локально из фрагмента URL. Любой, у кого есть ссылка, может прочитать данные. Делитесь ссылкой только с нужным получателем.",
       "store": "Скачать / открыть в App Store",
       "merchant": "Магазин",
       "card": "Карта",

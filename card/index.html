@@ -28,7 +28,7 @@
   <h1 id="title">Zdieľaná karta</h1>
   <p class="lead" id="lead">Ak máte Peňaženku Kariet nainštalovanú, tento odkaz sa má otvoriť priamo v aplikácii a ponúknuť uloženie karty.</p>
   <div id="content"></div>
-  <p class="note" id="privacy">Údaje karty sa nachádzajú iba vo fragmente tohto odkazu a táto stránka ich dekóduje lokálne v prehliadači. Označenie, poznámky, história ani cloudové údaje sa nezdieľajú.</p>
+  <p class="note" id="privacy">Odkaz obsahuje zakódované, nie zašifrované údaje karty vrátane jej čísla. Táto stránka ich číta lokálne z fragmentu URL. Údaje môže prečítať ktokoľvek, kto má odkaz. Zdieľajte ho iba s určeným príjemcom.</p>
   <a class="button" href="https://apps.apple.com/sk/app/pe%C5%88a%C5%BEenka-kariet/id6779166726?l=sk" id="store">Stiahnuť / otvoriť v App Store</a>
   <a class="secondary" href="/" id="home">IbaJuraj Apps</a>
 </main>
@@ -41,11 +41,11 @@
   const cs=languageChoice.toLowerCase().split(/[-_]/)[0]==='cs';
   const t = cs ? {
     title:'Sdílená karta', lead:'Pokud máte Peňaženku Kariet nainstalovanou, tento odkaz se má otevřít přímo v aplikaci a nabídnout uložení karty.',
-    privacy:'Údaje karty jsou pouze ve fragmentu tohoto odkazu a tato stránka je dekóduje lokálně v prohlížeči. Označení, poznámky, historie ani cloudové údaje se nesdílejí.',
+    privacy:'Odkaz obsahuje zakódované, nikoli zašifrované údaje karty včetně jejího čísla. Tato stránka je čte lokálně z fragmentu URL. Údaje může přečíst každý, kdo má odkaz. Sdílejte jej pouze s určeným příjemcem.',
     store:'Stáhnout / otevřít v App Store', merchant:'Obchod', card:'Karta', number:'Číslo karty', invalid:'Sdílený odkaz není platný nebo je poškozený.'
   } : {
     title:'Zdieľaná karta', lead:'Ak máte Peňaženku Kariet nainštalovanú, tento odkaz sa má otvoriť priamo v aplikácii a ponúknuť uloženie karty.',
-    privacy:'Údaje karty sa nachádzajú iba vo fragmente tohto odkazu a táto stránka ich dekóduje lokálne v prehliadači. Označenie, poznámky, história ani cloudové údaje sa nezdieľajú.',
+    privacy:'Odkaz obsahuje zakódované, nie zašifrované údaje karty vrátane jej čísla. Táto stránka ich číta lokálne z fragmentu URL. Údaje môže prečítať ktokoľvek, kto má odkaz. Zdieľajte ho iba s určeným príjemcom.',
     store:'Stiahnuť / otvoriť v App Store', merchant:'Obchod', card:'Karta', number:'Číslo karty', invalid:'Zdieľaný odkaz nie je platný alebo je poškodený.'
   };
   document.documentElement.lang = cs ? 'cs' : 'sk';
