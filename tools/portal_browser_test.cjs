@@ -273,6 +273,10 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  assert((await page.title()).startsWith("Calculator Exact Fixture"));
  await page.goto(root+"/news.html?lang=en");
  await page.waitForFunction(()=>document.querySelector('#news-filter option[value="jurajcalc"]')?.textContent==="Calculator Exact Fixture");
+ await page.goto(root+"/support.html?lang=en&app=jurajcalc#support");
+ await page.waitForFunction(()=>document.querySelector('#app option[value="Kalkulačka 2v1"]')?.textContent==="Calculator Exact Fixture");
+ assert.equal(await page.locator("#app").inputValue(),"Kalkulačka 2v1");
+ assert.equal(await page.locator("#contact-form").evaluate(f=>new FormData(f).get("aplikacia")),"Kalkulačka 2v1");
  currentEn.date="2000-01-01T00:00:00Z";
  await page.goto(root+"/apps/jurajcalc/?lang=en");
  await page.waitForFunction(()=>document.querySelector("[data-product] h1")?.textContent==="Kalkulačka 2v1");

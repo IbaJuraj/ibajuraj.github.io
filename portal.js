@@ -26,7 +26,7 @@
     const exact=verified(entry,lang(),release)?.name;
     if(validName(exact))return exact;
     const canonical=verified(entry,"sk",release)?.name;
-    return validName(canonical)?canonical:entry.name;
+    return validName(canonical)?canonical:tr(entry.name);
   };
   const missing = () => tr("Overený preklad zatiaľ nie je dostupný. Informácie nájdete v App Store.");
   const textFor = (entry, release, key) => {
