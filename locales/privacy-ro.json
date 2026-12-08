@@ -12,7 +12,8 @@
       "paragraphs": [
         "Strážca Termínov nu necesită un cont separat IbaJuraj Apps pentru autentificare. Aplicația poate utiliza profiluri și grupuri partajate. Datele introduse sunt utilizate pentru gestionarea termenelor, documentelor, vehiculelor, asigurărilor și notificărilor aferente.",
         "În funcție de caracteristicile activate, datele rămân pe dispozitiv sau sunt sincronizate prin Apple iCloud/CloudKit. Aplicația permite, de asemenea, partajarea, copiile de siguranță și exportul opțional; utilizatorii activează sau folosesc aceste funcții atunci când au nevoie. Prelucrarea datelor de către serviciile Apple este reglementată de <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politica de confidențialitate Apple</a>.",
-        "Aplicația poate fi protejată prin Face ID, un cod PIN de 4–8 cifre și blocare automată. Autentificarea biometrică este gestionată de iOS; aplicația nu accesează datele biometrice ale utilizatorului."
+        "Aplicația poate fi protejată prin Face ID, un cod PIN de 4–8 cifre și blocare automată. Autentificarea biometrică este gestionată de iOS; aplicația nu accesează datele biometrice ale utilizatorului.",
+        "La crearea unei invitații într-un grup partajat, Strážca Termínov poate utiliza baza de date publică Apple CloudKit. Înregistrarea invitației poate conține identificatori și metadate ale grupului și invitației, numele persoanei care invită și un hash al adresei de e-mail normalizate a destinatarului. Hashingul nu înlocuiește anonimizarea datelor cu caracter personal. La partajare, utilizați doar informațiile necesare și trimiteți invitațiile numai destinatarilor vizați."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "Peňaženka Kariet nu necesită un cont separat IbaJuraj Apps. Datele cardurilor de fidelitate, de membru și de client sunt stocate în aplicație și utilizate pentru funcțiile acesteia. Dacă utilizatorul activează sincronizarea, datele pot fi stocate și sincronizate prin Apple iCloud/CloudKit. Prelucrarea datelor de către serviciile Apple este reglementată de <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politica de confidențialitate Apple</a>.",
         "Portofelele partajate sunt opționale și sunt create numai printr-o acțiune explicită a utilizatorului. Sincronizarea și partajarea prin serviciile Apple nu necesită un cont separat IbaJuraj Apps.",
         "Aplicația poate fi protejată prin Face ID, un cod PIN de 4–8 cifre și blocare automată. PIN-ul și setările de blocare rămân numai pe dispozitiv și nu sunt incluse în exporturi sau în sincronizarea cardurilor prin iCloud. Autentificarea biometrică este gestionată de iOS; aplicația nu accesează datele biometrice ale utilizatorului.",
-        "O fotografie sau captură de ecran utilizată pentru import servește recunoașterii datelor cardului; imaginea în sine nu este stocată împreună cu datele cardului și nu este sincronizată prin iCloud."
+        "O fotografie sau captură de ecran utilizată pentru import servește recunoașterii datelor cardului; imaginea în sine nu este stocată împreună cu datele cardului și nu este sincronizată prin iCloud.",
+        "La partajarea unui card individual printr-un link, datele cardului, precum numele magazinului, numele cardului, numărul cardului și eventualul număr de membru, sunt codificate în link. Această codificare nu este criptare. Persoana care obține linkul poate citi datele codificate. Trimiteți linkul numai destinatarului vizat; prelucrarea și păstrarea mesajului depind și de serviciul de comunicare ales."
       ]
     },
     "web": {
@@ -92,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "69056349989f11d522a02d6fa9483a1d1a5f084f",
+    "sourceBlob": "af126d712e8029ad385d4558e755e11ccb7dd2a4",
     "translationApproved": false,
     "privacyApproved": false
   }

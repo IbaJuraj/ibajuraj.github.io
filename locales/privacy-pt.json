@@ -12,7 +12,8 @@
       "paragraphs": [
         "O Strážca Termínov não exige uma conta de acesso separada da IbaJuraj Apps. O aplicativo pode usar perfis e grupos compartilhados. Os dados inseridos são utilizados para gerenciar prazos, documentos, veículos, seguros e lembretes relacionados.",
         "Dependendo dos recursos ativados, os dados permanecem no dispositivo ou são sincronizados pelo Apple iCloud/CloudKit. O aplicativo também oferece compartilhamento, backups e exportação opcionais; os usuários ativam ou utilizam esses recursos conforme necessário. O tratamento pelos serviços da Apple é regido pela <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Política de Privacidade da Apple</a>.",
-        "O aplicativo pode ser protegido com Face ID, PIN de 4 a 8 dígitos e bloqueio automático. A autenticação biométrica é realizada pelo iOS; o aplicativo não acessa os dados biométricos do usuário."
+        "O aplicativo pode ser protegido com Face ID, PIN de 4 a 8 dígitos e bloqueio automático. A autenticação biométrica é realizada pelo iOS; o aplicativo não acessa os dados biométricos do usuário.",
+        "Ao criar um convite para um grupo compartilhado, o Strážca Termínov pode utilizar o banco de dados público do Apple CloudKit. O registro do convite pode conter identificadores e metadados do grupo e do convite, o nome de quem convida e um hash do endereço de e-mail normalizado do destinatário. O uso de hash não substitui a anonimização de dados pessoais. Ao compartilhar dados, utilize somente as informações necessárias e envie os convites apenas aos destinatários pretendidos."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "O Peňaženka Kariet não exige uma conta separada da IbaJuraj Apps. Os dados de cartões de fidelidade, associação e clientes são armazenados no aplicativo e utilizados por seus recursos. Se o usuário ativar a sincronização, os dados poderão ser armazenados e sincronizados pelo Apple iCloud/CloudKit. O tratamento pelos serviços da Apple é regido pela <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Política de Privacidade da Apple</a>.",
         "As carteiras compartilhadas são opcionais e criadas somente por uma ação expressa do usuário. A sincronização e o compartilhamento pelos serviços da Apple não exigem uma conta separada da IbaJuraj Apps.",
         "O aplicativo pode ser protegido com Face ID, PIN de 4 a 8 dígitos e bloqueio automático. O PIN e as configurações de bloqueio permanecem apenas no dispositivo e não são incluídos nas exportações nem na sincronização de cartões pelo iCloud. A autenticação biométrica é realizada pelo iOS; o aplicativo não acessa os dados biométricos do usuário.",
-        "Uma foto ou captura de tela utilizada para importação serve para reconhecer os dados do cartão; a imagem em si não é armazenada junto aos dados do cartão nem sincronizada pelo iCloud."
+        "Uma foto ou captura de tela utilizada para importação serve para reconhecer os dados do cartão; a imagem em si não é armazenada junto aos dados do cartão nem sincronizada pelo iCloud.",
+        "Ao compartilhar um cartão individual por link, dados do cartão, como o nome da loja, o nome do cartão, o número do cartão e um eventual número de associação, são codificados no link. Essa codificação não é criptografia. Quem obtiver o link poderá ler os dados codificados. Envie o link somente ao destinatário pretendido; o tratamento e a retenção da mensagem também dependem do serviço de comunicação escolhido."
       ]
     },
     "web": {
@@ -92,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "69056349989f11d522a02d6fa9483a1d1a5f084f",
+    "sourceBlob": "af126d712e8029ad385d4558e755e11ccb7dd2a4",
     "translationApproved": false,
     "privacyApproved": false
   }

@@ -12,7 +12,8 @@
       "paragraphs": [
         "Strážca Termínov vereist geen afzonderlijk IbaJuraj Apps-account om in te loggen. De app kan profielen en gedeelde groepen gebruiken. De gegevens die u invoert, dienen voor het beheren van termijnen, documenten, voertuigen, verzekeringen en bijbehorende herinneringen.",
         "Afhankelijk van de ingeschakelde functies blijven gegevens op het apparaat of worden ze gesynchroniseerd via Apple iCloud/CloudKit. De app ondersteunt ook optioneel delen, back-ups en exporteren; gebruikers schakelen deze functies in of gebruiken ze wanneer nodig. De verwerking door Apple-diensten valt onder het <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">privacybeleid van Apple</a>.",
-        "De app kan worden beveiligd met Face ID, een app-pincode van 4 tot 8 cijfers en automatische vergrendeling. Biometrische authenticatie wordt door iOS verzorgd; de app heeft geen toegang tot de biometrische gegevens van de gebruiker."
+        "De app kan worden beveiligd met Face ID, een app-pincode van 4 tot 8 cijfers en automatische vergrendeling. Biometrische authenticatie wordt door iOS verzorgd; de app heeft geen toegang tot de biometrische gegevens van de gebruiker.",
+        "Bij het aanmaken van een uitnodiging voor een gedeelde groep kan Strážca Termínov de openbare database van Apple CloudKit gebruiken. Het uitnodigingsrecord kan identificaties en metadata van de groep en uitnodiging bevatten, de naam van de uitnodigende persoon en een hash van het genormaliseerde e-mailadres van de ontvanger. Hashing vervangt anonimisering van persoonsgegevens niet. Gebruik bij het delen alleen noodzakelijke informatie en stuur uitnodigingen uitsluitend naar de beoogde ontvangers."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "Peňaženka Kariet vereist geen afzonderlijk IbaJuraj Apps-account. Gegevens van klantenkaarten, lidmaatschapskaarten en spaarkaarten worden in de app opgeslagen en voor de appfuncties gebruikt. Als de gebruiker synchronisatie inschakelt, kunnen gegevens via Apple iCloud/CloudKit worden opgeslagen en gesynchroniseerd. De verwerking door Apple-diensten valt onder het <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">privacybeleid van Apple</a>.",
         "Gedeelde portemonnees zijn optioneel en worden alleen door een uitdrukkelijke handeling van de gebruiker aangemaakt. Synchroniseren en delen via Apple-diensten vereisen geen afzonderlijk IbaJuraj Apps-account.",
         "De app kan worden beveiligd met Face ID, een app-pincode van 4 tot 8 cijfers en automatische vergrendeling. De pincode en vergrendelingsinstellingen blijven uitsluitend op het apparaat en worden niet opgenomen in exports of iCloud-synchronisatie van kaarten. Biometrische authenticatie wordt door iOS verzorgd; de app heeft geen toegang tot de biometrische gegevens van de gebruiker.",
-        "Een foto of schermafbeelding die voor import wordt gebruikt, dient om kaartgegevens te herkennen; de afbeelding zelf wordt niet bij de kaartgegevens opgeslagen en niet via iCloud gesynchroniseerd."
+        "Een foto of schermafbeelding die voor import wordt gebruikt, dient om kaartgegevens te herkennen; de afbeelding zelf wordt niet bij de kaartgegevens opgeslagen en niet via iCloud gesynchroniseerd.",
+        "Bij het delen van een afzonderlijke kaart via een link worden kaartgegevens, zoals de winkelnaam, kaartnaam, het kaartnummer en een eventueel lidmaatschapsnummer, in de link gecodeerd. Deze codering is geen versleuteling. Wie de link verkrijgt, kan de gecodeerde gegevens lezen. Stuur de link alleen naar de beoogde ontvanger; de verwerking en bewaring van het bericht hangen ook af van de gekozen communicatiedienst."
       ]
     },
     "web": {
@@ -92,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "69056349989f11d522a02d6fa9483a1d1a5f084f",
+    "sourceBlob": "af126d712e8029ad385d4558e755e11ccb7dd2a4",
     "translationApproved": false,
     "privacyApproved": false
   }

@@ -12,7 +12,8 @@
       "paragraphs": [
         "Strážca Termínov ne nécessite pas de compte de connexion IbaJuraj Apps distinct. L’application peut utiliser des profils et des groupes partagés. Les données saisies servent à gérer les échéances, documents, véhicules, assurances et rappels associés.",
         "Selon les fonctionnalités activées, les données restent sur l’appareil ou sont synchronisées via Apple iCloud/CloudKit. L’application permet également le partage, les sauvegardes et l’exportation facultatifs ; l’utilisateur active ou utilise ces fonctions selon ses besoins. Le traitement par les services Apple est régi par la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité d’Apple</a>.",
-        "L’application peut être protégée par Face ID, un code PIN de 4 à 8 chiffres et un verrouillage automatique. L’authentification biométrique est assurée par iOS ; l’application n’accède pas aux données biométriques de l’utilisateur."
+        "L’application peut être protégée par Face ID, un code PIN de 4 à 8 chiffres et un verrouillage automatique. L’authentification biométrique est assurée par iOS ; l’application n’accède pas aux données biométriques de l’utilisateur.",
+        "Lors de la création d’une invitation à un groupe partagé, Strážca Termínov peut utiliser la base de données publique Apple CloudKit. L’enregistrement de l’invitation peut contenir des identifiants et métadonnées du groupe et de l’invitation, le nom de la personne qui invite et une empreinte de hachage de l’adresse e-mail normalisée du destinataire. Le hachage ne remplace pas l’anonymisation des données personnelles. Lors du partage, utilisez uniquement les informations nécessaires et envoyez les invitations seulement aux destinataires prévus."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "Peňaženka Kariet ne nécessite pas de compte IbaJuraj Apps distinct. Les données des cartes de fidélité, d’adhésion et de client sont stockées dans l’application et utilisées pour ses fonctionnalités. Si l’utilisateur active la synchronisation, les données peuvent être stockées et synchronisées via Apple iCloud/CloudKit. Le traitement par les services Apple est régi par la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité d’Apple</a>.",
         "Les portefeuilles partagés sont facultatifs et ne sont créés que sur action explicite de l’utilisateur. La synchronisation et le partage via les services Apple ne nécessitent pas de compte IbaJuraj Apps distinct.",
         "L’application peut être protégée par Face ID, un code PIN de 4 à 8 chiffres et un verrouillage automatique. Le PIN et les réglages de verrouillage restent uniquement sur l’appareil et ne sont pas inclus dans les exports ni dans la synchronisation iCloud des cartes. L’authentification biométrique est assurée par iOS ; l’application n’accède pas aux données biométriques de l’utilisateur.",
-        "Une photo ou une capture d’écran utilisée pour l’importation sert à reconnaître les données de la carte ; l’image elle-même n’est pas stockée avec les données de la carte et n’est pas synchronisée via iCloud."
+        "Une photo ou une capture d’écran utilisée pour l’importation sert à reconnaître les données de la carte ; l’image elle-même n’est pas stockée avec les données de la carte et n’est pas synchronisée via iCloud.",
+        "Lors du partage d’une carte individuelle par lien, des données de la carte, telles que le nom du magasin, le nom de la carte, son numéro et, le cas échéant, le numéro d’adhérent, sont encodées dans le lien. Cet encodage n’est pas un chiffrement. Toute personne obtenant le lien peut lire les données encodées. Envoyez le lien uniquement au destinataire prévu ; le traitement et la conservation du message dépendent également du service de communication choisi."
       ]
     },
     "web": {
@@ -92,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "69056349989f11d522a02d6fa9483a1d1a5f084f",
+    "sourceBlob": "af126d712e8029ad385d4558e755e11ccb7dd2a4",
     "translationApproved": false,
     "privacyApproved": false
   }

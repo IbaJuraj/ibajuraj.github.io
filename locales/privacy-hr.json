@@ -12,7 +12,8 @@
       "paragraphs": [
         "Strážca Termínov ne zahtijeva zaseban korisnički račun IbaJuraj Apps za prijavu. Aplikacija može koristiti profile i dijeljene grupe. Podaci koje unesete služe za upravljanje rokovima, dokumentima, vozilima, osiguranjem i povezanim podsjetnicima.",
         "Ovisno o uključenim funkcijama, podaci ostaju na uređaju ili se sinkroniziraju putem Apple iCloud/CloudKit. Aplikacija podržava i neobavezno dijeljenje, sigurnosne kopije i izvoz; korisnik ih uključuje ili koristi prema potrebi. Obrada podataka putem Appleovih usluga uređena je <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Appleovim pravilima privatnosti</a>.",
-        "Aplikaciju je moguće zaštititi značajkom Face ID, PIN-om od 4 do 8 znamenaka i automatskim zaključavanjem. Biometrijsku autentifikaciju provodi iOS; aplikacija ne pristupa biometrijskim podacima korisnika."
+        "Aplikaciju je moguće zaštititi značajkom Face ID, PIN-om od 4 do 8 znamenaka i automatskim zaključavanjem. Biometrijsku autentifikaciju provodi iOS; aplikacija ne pristupa biometrijskim podacima korisnika.",
+        "Pri izradi pozivnice za dijeljenu grupu Strážca Termínov može koristiti javnu bazu podataka Apple CloudKit. Zapis pozivnice može sadržavati identifikatore i metapodatke grupe i pozivnice, ime pozivatelja te hash normalizirane adrese e-pošte primatelja. Hashiranje nije zamjena za anonimizaciju osobnih podataka. Pri dijeljenju koristite samo potrebne informacije i šaljite pozivnice samo predviđenim primateljima."
       ]
     },
     "lex-drive": {
@@ -39,7 +40,8 @@
         "Peňaženka Kariet ne zahtijeva zaseban korisnički račun IbaJuraj Apps. Podaci kartica vjernosti, članskih i korisničkih kartica pohranjuju se u aplikaciji i služe njezinim funkcijama. Ako korisnik uključi sinkronizaciju, podaci se mogu pohranjivati i sinkronizirati putem Apple iCloud/CloudKit. Obrada podataka putem Appleovih usluga uređena je <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Appleovim pravilima privatnosti</a>.",
         "Dijeljeni novčanici nisu obavezni i stvaraju se samo izričitom radnjom korisnika. Sinkronizacija i dijeljenje putem Appleovih usluga ne zahtijevaju zaseban račun IbaJuraj Apps.",
         "Aplikaciju je moguće zaštititi značajkom Face ID, PIN-om od 4 do 8 znamenaka i automatskim zaključavanjem. PIN i postavke zaključavanja ostaju samo na uređaju i ne uključuju se u izvoz ili iCloud sinkronizaciju kartica. Biometrijsku autentifikaciju provodi iOS; aplikacija ne pristupa biometrijskim podacima korisnika.",
-        "Fotografija ili snimka zaslona korištena za uvoz služi prepoznavanju podataka kartice; sama slika ne pohranjuje se s podacima kartice i ne sinkronizira se putem iClouda."
+        "Fotografija ili snimka zaslona korištena za uvoz služi prepoznavanju podataka kartice; sama slika ne pohranjuje se s podacima kartice i ne sinkronizira se putem iClouda.",
+        "Pri dijeljenju pojedinačne kartice putem poveznice podaci kartice, poput naziva trgovine, naziva kartice, broja kartice i eventualnog članskog broja, kodiraju se u poveznici. To kodiranje nije šifriranje. Osoba koja dobije poveznicu može pročitati kodirane podatke. Poveznicu pošaljite samo predviđenom primatelju; obrada i čuvanje poruke ovise i o odabranoj komunikacijskoj usluzi."
       ]
     },
     "web": {
@@ -92,7 +94,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "69056349989f11d522a02d6fa9483a1d1a5f084f",
+    "sourceBlob": "af126d712e8029ad385d4558e755e11ccb7dd2a4",
     "translationApproved": false,
     "privacyApproved": false
   }
