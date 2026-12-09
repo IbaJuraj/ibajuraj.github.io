@@ -14,6 +14,10 @@ jobs:
       - run: python3 tools/test_portal.py
       - name: Report offline catalog, language and verified media coverage
         run: python3 -B tools/asc_acceptance_evidence.py --committed-inventory
+      - name: Validate consolidated private NEWS-02 release-review packet
+        run: |
+          python3 -B tools/test_news02_release_gate.py
+          python3 -B tools/news02_release_gate.py
       - name: Test ASC candidate filesystem boundary (offline)
         run: python3 -B tools/test_asc_candidate_boundary.py
       - name: Validate committed public artifact and observation gates
