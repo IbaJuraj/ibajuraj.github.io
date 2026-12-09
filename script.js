@@ -161,7 +161,8 @@
 
     const messageInput=document.getElementById("message");
     const messageCount=document.getElementById("message-count");
-    const updateCount=()=>{if(messageInput&&messageCount)messageCount.textContent=messageInput.value.length+" / 2000";};
+    const updateCount=()=>{if(messageInput&&messageCount){const format=n=>window.IbaJurajI18n?.formatNumber?.(n,{useGrouping:false})||String(n);messageCount.textContent=format(messageInput.value.length)+" / "+format(2000);}};
+    document.addEventListener("ibajuraj:language-ready",updateCount);
     messageInput?.addEventListener("input",updateCount);
     form?.addEventListener("reset",()=>setTimeout(updateCount,0));
     updateCount();

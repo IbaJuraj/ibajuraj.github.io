@@ -2,7 +2,7 @@ name: Validate IbaJuraj Apps website
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, news-02-a2-privacy-evidence-2026-12-08]
   push:
     branches: [main]
 
@@ -183,19 +183,24 @@ jobs:
                   errors.append('Legacy low-resolution Apple preview remains in manifest')
           # Ensure locale dictionaries stay parseable and the offline state is translated.
           import json
+          sys.path.insert(0,str(Path('tools').resolve()))
+          from language_profile import load_profile, validate
+          registry=load_profile(Path('.'))
+          validate(Path('.'))
+          active_languages=sorted(set(registry['storefronts'])-{'sk'})
           offline_key = 'Verziu sa nepodarilo overiť; aktuálnosť overte v repozitári'
-          for lang in ('cs', 'en', 'de', 'pl', 'hu'):
+          for lang in active_languages:
               data = json.loads(Path(f'locales/{lang}.json').read_text(encoding='utf-8'))
               if not data.get('strings', {}).get(offline_key):
                   errors.append(f'Missing localized offline Standard notice for {lang}')
 
-          # Strict six-language coverage for public copy and privacy disclosures.
+          # Registry-driven coverage for public copy and privacy disclosures.
           copy_keys = (
               'Obrázky aplikácií obsahujú ukážkové údaje.',
               'Jednotný základ aplikácií.',
               'Spoločné pravidlá pre ovládanie, prístupnosť a súkromie. Aplikácie ich preberajú postupne.',
           )
-          for lang in ('cs','en','de','pl','hu'):
+          for lang in active_languages:
               main_locale = json.loads(Path(f'locales/{lang}.json').read_text(encoding='utf-8'))
               privacy_locale = json.loads(Path(f'locales/privacy-{lang}.json').read_text(encoding='utf-8'))
               for key in copy_keys:
@@ -205,15 +210,11 @@ jobs:
                   errors.append(f'Missing language storage disclosure in {lang} privacy')
               if len(privacy_locale.get('cards',{})) != 9:
                   errors.append(f'Unexpected privacy section count: {lang}')
-          if "const cs=languageChoice.toLowerCase().split" not in Path('card/index.html').read_text(encoding='utf-8'):
-              errors.append('Shared-card page must honor explicit/saved language before browser defaults.')
+          card=Path('card/index.html').read_text(encoding='utf-8')
+          if '/link-i18n.js' not in card or 'ACTIVE_LANGUAGES' in card:
+              errors.append('Shared-card page must use the registry-generated deep-link runtime.')
           if not Path('link-i18n.js').is_file():
-              errors.append('Missing six-language auxiliary page support')
-          else:
-              helper = Path('link-i18n.js').read_text(encoding='utf-8')
-              for code in ('cs','en','de','pl','hu'):
-                  if '"' + code + '"' not in helper:
-                      errors.append(f'Missing deep-link language {code}')
+              errors.append('Missing auxiliary page language runtime')
 
           if errors:
               print('\n'.join(f'ERROR: {error}' for error in errors))

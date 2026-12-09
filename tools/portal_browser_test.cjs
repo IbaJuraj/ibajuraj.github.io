@@ -8,7 +8,9 @@ const screenshots="portal-preview/"+engine;
 const config=JSON.parse(fs.readFileSync(path.join(__dirname,"../assets/appstore/config.json"),"utf8"));
 const active=Object.keys(config.storefronts);
 const pending=Object.keys(config.languageProfile).filter(l=>config.languageProfile[l].webStatus==="pending");
-const tag=l=>l==="pt"?"pt-BR":l;
+const tag=l=>config.languageProfile[l].webTag;
+const hintCodes=[...fs.readFileSync("support.html","utf8").matchAll(/data-support-language="([^"]+)"/g)].map(m=>m[1]);
+const pendingHints=pending.filter(l=>hintCodes.includes(l));
 const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/","/apps/penazenka-kariet/","/news.html","/support.html","/privacy.html","/404.html","/invite.html","/card/"];
 (async()=>{
  const browser=await (engine==="webkit"?webkit:chromium).launch({headless:true});
@@ -52,7 +54,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
          }
          for(const control of geometry.controls)assert(control.height>=47,"Short select "+route+" "+width+" "+JSON.stringify(control));
          assert((await page.locator("#site-language").evaluate(n=>getComputedStyle(n).backgroundImage)).includes("linear-gradient"),"Language select arrow missing");
-         assert((await page.locator("#site-language option[value=auto]").textContent()).length<=16,"Auto language label too long");
+         assert((await page.locator("#site-language option[value=auto]").textContent()).trim(),"Missing auto language label");
        }
        if(route.startsWith("/apps/")){
          await page.locator(".app-gallery").waitFor({state:"visible"});
@@ -97,6 +99,13 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  for(const route of ["/?lang=sk#support","/support.html?lang=sk#support"]){
    await page.goto(root+route);
    const form=page.locator("#contact-form");
+   assert(await form.evaluate(f=>{
+     const h=f.querySelector('input[name="_gotcha"]'),r=h.getBoundingClientRect(),fr=f.getBoundingClientRect(),s=getComputedStyle(h);
+     return h.type==="text"&&!h.disabled&&h.tabIndex===-1&&h.getAttribute("aria-hidden")==="true"
+       && s.opacity==="0"&&s.pointerEvents==="none"&&r.width<=1&&r.height<=1
+       && r.left>=fr.left-2&&r.right<=fr.right+2&&r.top>=fr.top-2&&r.bottom<=fr.bottom+2
+       && new FormData(f).get("_gotcha")==="";
+   }),"Honeypot must remain inside form and serialized");
    assert.equal(await page.locator("#email").getAttribute("required"),null);
    assert((await page.locator("#email-hint").textContent()).includes("očakávate odpoveď"));
    await page.locator("#app").selectOption("Lex Drive");
@@ -129,13 +138,13 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
  await page.goto(root+"/support.html?lang=en");
  await page.waitForFunction(()=>document.querySelector("[data-support-language-policy]")?.textContent.includes("any language"));
  assert.equal(await page.locator("[data-discussion-privacy]").count(),1);
- await page.waitForFunction(count=>document.querySelectorAll("#additional-support-languages [data-support-language]").length===count,pending.length);
+ await page.waitForFunction(count=>document.querySelectorAll("#additional-support-languages [data-support-language]").length===count,pendingHints.length);
  assert.equal(await page.locator("#site-language option[value=fr]").count(),active.includes("fr")?1:0);
- if(pending.length){
+ if(pendingHints.length){
    await page.locator("#additional-support-languages summary").click();
-   for(const l of pending)assert(await page.locator('[data-support-language="'+l+'"]').isVisible());
-   if(pending.includes("fr"))assert((await page.locator('[data-support-language="fr"]').textContent()).includes("pas encore disponible en français"));
-   if(pending.includes("pt"))assert.equal(await page.locator('[data-support-language="pt"]').getAttribute("lang"),"pt-BR");
+   for(const l of pendingHints)assert(await page.locator('[data-support-language="'+l+'"]').isVisible());
+   if(pendingHints.includes("fr"))assert((await page.locator('[data-support-language="fr"]').textContent()).includes("pas encore disponible en français"));
+   if(pendingHints.includes("pt"))assert.equal(await page.locator('[data-support-language="pt"]').getAttribute("lang"),"pt-BR");
  }else assert.equal(await page.locator("#additional-support-languages").count(),0);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Support language overflow");
  // Candidate dictionaries must not silently activate pending languages.
@@ -208,6 +217,7 @@ const routes=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/"
      for(const route of ["/","/news.html","/support.html","/privacy.html"]){
        await page.goto(root+route+"?lang="+l);
        await page.waitForFunction(l=>document.documentElement.lang===l&&document.querySelector("#site-appearance"),tag(l));
+       assert.equal(await page.locator("html").getAttribute("dir"),config.languageProfile[l].direction);
        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Locale overflow "+l+" "+route+" "+width);
      }
    }

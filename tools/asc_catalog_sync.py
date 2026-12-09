@@ -18,12 +18,17 @@ def refresh(path, signer, request=None, include_media=False, media_output=None, 
             if "sk" not in app["verified"]:
                 raise ValueError("Missing current Slovak release metadata")
     if include_media:
-        from asc_media_sync import collect, persist
+        from asc_media_sync import collect, persist, capacity_plan
+        from asc_localization_preview import LANGUAGES
         with diagnostic_stage("media-stage", None, None):
             if media_output is None:raise ValueError("Missing isolated media staging directory")
             stage = Path(media_output).resolve()
             if stage.is_relative_to(ROOT) or stage.exists():raise ValueError("Unsafe media staging directory")
-        out, blobs, media_report = collect(out, signer)
+        # Advisory worst-case batch plan; actual bytes still use the unchanged hard cap.
+        plan=capacity_plan(LANGUAGES)
+        with diagnostic_stage("media-budget",None,None):
+            out, blobs, media_report = collect(out, signer)
+        for slug in counts:counts[slug]["mediaCapacity"]={"languages":plan["languages"],"worstCaseBatches":len(plan["batches"]),"maxBytes":plan["maxBytes"]}
         with diagnostic_stage("media-persist", None, None):
             stage.mkdir(mode=0o700)
             persist(stage, blobs)

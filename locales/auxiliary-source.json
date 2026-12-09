@@ -1,4 +1,154 @@
 {
+  "cs": {
+    "invite": {
+      "brand": "Pozvánka do sdílené skupiny",
+      "eyebrow": "Pozvánka",
+      "title": "Otevřete pozvánku v aplikaci.",
+      "lead": "Pokud máte Strážca Termínov nainstalovaný, použijte tlačítko níže.",
+      "codeLabel": "Kód pozvánky",
+      "open": "Otevřít pozvánku v aplikaci",
+      "store": "Stáhnout Strážca Termínov",
+      "copy": "Kopírovat kód",
+      "note": "Po instalaci znovu otevřete původní odkaz. Pozvánku lze přijmout také pomocí kódu.",
+      "invalid": "Tento odkaz neobsahuje platný kód pozvánky. Požádejte odesílatele o nový odkaz.",
+      "invalidLead": "Platnost odkazu se nepodařilo ověřit.",
+      "opening": "Otevírám aplikaci…",
+      "openFail": "Aplikace se neotevřela? Nainstalujte ji z App Store nebo zadejte kód ručně.",
+      "copied": "Kód byl zkopírován.",
+      "copyFail": "Kód se nepodařilo zkopírovat. Zkuste to ručně.",
+      "privacy": "Ochrana soukromí"
+    },
+    "card": {
+      "title": "Sdílená karta",
+      "lead": "Pokud máte Peňaženku Kariet nainstalovanou, odkaz by měl otevřít aplikaci a nabídnout uložení karty.",
+      "privacy": "Odkaz obsahuje zakódované, nikoli zašifrované údaje karty včetně jejího čísla. Tato stránka je čte lokálně z fragmentu URL. Údaje může přečíst každý, kdo má odkaz. Sdílejte jej pouze s určeným příjemcem.",
+      "store": "Stáhnout / otevřít v App Store",
+      "merchant": "Obchod",
+      "card": "Karta",
+      "number": "Číslo karty",
+      "invalid": "Sdílený odkaz je neplatný nebo poškozený."
+    }
+  },
+  "en": {
+    "invite": {
+      "brand": "Shared group invitation",
+      "eyebrow": "Invitation",
+      "title": "Open the invitation in the app.",
+      "lead": "If Strážca Termínov is installed, use the button below.",
+      "codeLabel": "Invitation code",
+      "open": "Open invitation in app",
+      "store": "Get Strážca Termínov",
+      "copy": "Copy code",
+      "note": "After installing the app, reopen the original link. You can also accept the invitation manually using its code.",
+      "invalid": "This link does not contain a valid invitation code. Ask the sender for a new link.",
+      "invalidLead": "The link could not be verified.",
+      "opening": "Opening the app…",
+      "openFail": "Didn't open? Install from the App Store or use the code manually.",
+      "copied": "Code copied.",
+      "copyFail": "Unable to copy the code. Please copy it manually.",
+      "privacy": "Privacy policy"
+    },
+    "card": {
+      "title": "Shared card",
+      "lead": "If Peňaženka Kariet is installed, this link should open the app and offer to save the card.",
+      "privacy": "The link contains encoded, not encrypted, card data, including the card number. This page reads the data locally from the URL fragment. Anyone with the link can read the data. Share it only with the intended recipient.",
+      "store": "Get / open in App Store",
+      "merchant": "Store",
+      "card": "Card",
+      "number": "Card number",
+      "invalid": "Invalid or damaged card-sharing link."
+    }
+  },
+  "de": {
+    "invite": {
+      "brand": "Einladung zu einer geteilten Gruppe",
+      "eyebrow": "Einladung",
+      "title": "Einladung in der App öffnen.",
+      "lead": "Wenn Strážca Termínov installiert ist, nutzen Sie die Schaltfläche unten.",
+      "codeLabel": "Einladungscode",
+      "open": "Einladung in der App öffnen",
+      "store": "Strážca Termínov laden",
+      "copy": "Code kopieren",
+      "note": "Nach der Installation den ursprünglichen Link erneut öffnen. Alternativ können Sie den Einladungscode manuell eingeben.",
+      "invalid": "Dieser Link enthält keinen gültigen Einladungscode. Bitten Sie den Absender um einen neuen Link.",
+      "invalidLead": "Der Link konnte nicht überprüft werden.",
+      "opening": "App wird geöffnet…",
+      "openFail": "App öffnet sich nicht? Installieren Sie sie aus dem App Store oder geben Sie den Code manuell ein.",
+      "copied": "Code kopiert.",
+      "copyFail": "Code konnte nicht kopiert werden. Bitte manuell kopieren.",
+      "privacy": "Datenschutz"
+    },
+    "card": {
+      "title": "Geteilte Karte",
+      "lead": "Wenn Peňaženka Kariet installiert ist, sollte der Link die App öffnen und das Speichern der Karte anbieten.",
+      "privacy": "Der Link enthält kodierte, nicht verschlüsselte Kartendaten einschließlich der Kartennummer. Diese Seite liest die Daten lokal aus dem URL-Fragment. Jeder, der den Link hat, kann die Daten lesen. Teilen Sie ihn nur mit dem vorgesehenen Empfänger.",
+      "store": "Im App Store laden / öffnen",
+      "merchant": "Geschäft",
+      "card": "Karte",
+      "number": "Kartennummer",
+      "invalid": "Ungültiger oder beschädigter Freigabelink."
+    }
+  },
+  "pl": {
+    "invite": {
+      "brand": "Zaproszenie do grupy współdzielonej",
+      "eyebrow": "Zaproszenie",
+      "title": "Otwórz zaproszenie w aplikacji.",
+      "lead": "Jeśli masz Strážca Termínov, użyj przycisku poniżej.",
+      "codeLabel": "Kod zaproszenia",
+      "open": "Otwórz zaproszenie",
+      "store": "Pobierz Strážca Termínov",
+      "copy": "Kopiuj kod",
+      "note": "Po instalacji ponownie otwórz pierwotny link. Zaproszenie można także przyjąć ręcznie za pomocą kodu.",
+      "invalid": "Link nie zawiera prawidłowego kodu zaproszenia. Poproś nadawcę o nowy link.",
+      "invalidLead": "Nie udało się zweryfikować linku.",
+      "opening": "Otwieranie aplikacji…",
+      "openFail": "Aplikacja się nie otworzyła? Zainstaluj ją z App Store lub użyj kodu ręcznie.",
+      "copied": "Kod skopiowany.",
+      "copyFail": "Nie można skopiować kodu. Skopiuj go ręcznie.",
+      "privacy": "Polityka prywatności"
+    },
+    "card": {
+      "title": "Udostępniona karta",
+      "lead": "Jeśli masz Peňaženka Kariet, link powinien otworzyć aplikację i umożliwić zapisanie karty.",
+      "privacy": "Link zawiera zakodowane, a nie zaszyfrowane dane karty, w tym jej numer. Ta strona odczytuje dane lokalnie z fragmentu adresu URL. Każdy, kto ma link, może odczytać dane. Udostępniaj go tylko zamierzonemu odbiorcy.",
+      "store": "Pobierz / otwórz w App Store",
+      "merchant": "Sklep",
+      "card": "Karta",
+      "number": "Numer karty",
+      "invalid": "Nieprawidłowy lub uszkodzony link do karty."
+    }
+  },
+  "hu": {
+    "invite": {
+      "brand": "Meghívás megosztott csoportba",
+      "eyebrow": "Meghívó",
+      "title": "Nyissa meg a meghívót az alkalmazásban.",
+      "lead": "Ha telepítette a Strážca Termínov alkalmazást, használja az alábbi gombot.",
+      "codeLabel": "Meghívókód",
+      "open": "Meghívó megnyitása",
+      "store": "Strážca Termínov letöltése",
+      "copy": "Kód másolása",
+      "note": "Telepítés után nyissa meg újra az eredeti hivatkozást. A meghívókódot kézzel is beírhatja.",
+      "invalid": "A hivatkozás nem tartalmaz érvényes meghívókódot. Kérjen újat a küldőtől.",
+      "invalidLead": "A hivatkozás nem ellenőrizhető.",
+      "opening": "Alkalmazás megnyitása…",
+      "openFail": "Nem nyílt meg? Telepítse az App Store-ból, vagy adja meg kézzel a kódot.",
+      "copied": "Kód másolva.",
+      "copyFail": "Nem sikerült másolni a kódot. Másolja kézzel.",
+      "privacy": "Adatvédelmi szabályzat"
+    },
+    "card": {
+      "title": "Megosztott kártya",
+      "lead": "Ha telepítette a Peňaženka Kariet alkalmazást, a hivatkozás megnyitja, és felajánlja a kártya mentését.",
+      "privacy": "A hivatkozás kódolt, de nem titkosított kártyaadatokat tartalmaz, beleértve a kártyaszámot is. Ez az oldal helyben, az URL töredékéből olvassa ki az adatokat. Bárki elolvashatja az adatokat, aki rendelkezik a hivatkozással. Csak a kívánt címzettel ossza meg.",
+      "store": "Letöltés / megnyitás az App Store-ban",
+      "merchant": "Üzlet",
+      "card": "Kártya",
+      "number": "Kártyaszám",
+      "invalid": "Érvénytelen vagy sérült kártyamegosztási hivatkozás."
+    }
+  },
   "es": {
     "invite": {
       "brand": "Invitación a un grupo compartido",
@@ -21,7 +171,7 @@
     "card": {
       "title": "Tarjeta compartida",
       "lead": "Si tienes Peňaženka Kariet instalado, este enlace debería abrir la aplicación y ofrecerte guardar la tarjeta.",
-      "privacy": "Los datos de la tarjeta se descodifican localmente desde el fragmento del enlace. Las etiquetas, notas, el historial y los datos en la nube no se comparten.",
+      "privacy": "El enlace contiene datos de la tarjeta codificados, no cifrados, incluido su número. Esta página lee los datos localmente desde el fragmento de la URL. Cualquiera que tenga el enlace puede leerlos. Compártelo solo con el destinatario previsto.",
       "store": "Descargar / abrir en App Store",
       "merchant": "Comercio",
       "card": "Tarjeta",
@@ -51,7 +201,7 @@
     "card": {
       "title": "Carte partagée",
       "lead": "Si Peňaženka Kariet est installé, ce lien devrait ouvrir l’application et proposer d’enregistrer la carte.",
-      "privacy": "Les données de la carte sont décodées localement depuis le fragment de l’URL. Les libellés, notes, historiques et données dans le cloud ne sont pas partagés.",
+      "privacy": "Le lien contient des données de carte encodées, et non chiffrées, dont le numéro de carte. Cette page lit les données localement à partir du fragment de l’URL. Toute personne disposant du lien peut les lire. Partagez-le uniquement avec le destinataire prévu.",
       "store": "Télécharger / ouvrir dans l’App Store",
       "merchant": "Commerce",
       "card": "Carte",
@@ -81,7 +231,7 @@
     "card": {
       "title": "Podijeljena kartica",
       "lead": "Ako je Peňaženka Kariet instaliran, ova bi poveznica trebala otvoriti aplikaciju i ponuditi spremanje kartice.",
-      "privacy": "Podaci kartice dekodiraju se lokalno iz fragmenta URL-a. Oznake, bilješke, povijest i podaci u oblaku ne dijele se.",
+      "privacy": "Poveznica sadrži kodirane, ali ne i šifrirane podatke kartice, uključujući broj kartice. Ova stranica lokalno čita podatke iz fragmenta URL-a. Svatko tko ima poveznicu može pročitati podatke. Dijelite je samo s namijenjenim primateljem.",
       "store": "Preuzmi / otvori u App Storeu",
       "merchant": "Trgovina",
       "card": "Kartica",
@@ -111,7 +261,7 @@
     "card": {
       "title": "Carta condivisa",
       "lead": "Se Peňaženka Kariet è installato, questo link dovrebbe aprire l’app e proporre di salvare la carta.",
-      "privacy": "I dati della carta vengono decodificati localmente dal frammento dell’URL. Etichette, note, cronologia e dati nel cloud non sono condivisi.",
+      "privacy": "Il link contiene dati della carta codificati, non cifrati, compreso il numero della carta. Questa pagina legge i dati localmente dal frammento dell’URL. Chiunque abbia il link può leggere i dati. Condividilo solo con il destinatario previsto.",
       "store": "Scarica / apri in App Store",
       "merchant": "Negozio",
       "card": "Carta",
@@ -141,7 +291,7 @@
     "card": {
       "title": "Gedeelde kaart",
       "lead": "Als Peňaženka Kariet is geïnstalleerd, zou deze link de app moeten openen en aanbieden de kaart op te slaan.",
-      "privacy": "Kaartgegevens worden lokaal gedecodeerd uit het URL-fragment. Labels, notities, geschiedenis en cloudgegevens worden niet gedeeld.",
+      "privacy": "De link bevat gecodeerde, niet-versleutelde kaartgegevens, waaronder het kaartnummer. Deze pagina leest de gegevens lokaal uit het URL-fragment. Iedereen met de link kan de gegevens lezen. Deel de link alleen met de beoogde ontvanger.",
       "store": "Download / open in de App Store",
       "merchant": "Winkel",
       "card": "Kaart",
@@ -171,7 +321,7 @@
     "card": {
       "title": "Cartão compartilhado",
       "lead": "Se Peňaženka Kariet estiver instalado, este link deverá abrir o aplicativo e oferecer a opção de salvar o cartão.",
-      "privacy": "Os dados do cartão são decodificados localmente a partir do fragmento do URL. Rótulos, anotações, histórico e dados na nuvem não são compartilhados.",
+      "privacy": "O link contém dados do cartão codificados, e não criptografados, incluindo o número do cartão. Esta página lê os dados localmente a partir do fragmento da URL. Qualquer pessoa com o link pode ler os dados. Compartilhe-o apenas com o destinatário pretendido.",
       "store": "Baixar / abrir na App Store",
       "merchant": "Loja",
       "card": "Cartão",
@@ -201,7 +351,7 @@
     "card": {
       "title": "Card partajat",
       "lead": "Dacă Peňaženka Kariet este instalat, acest link ar trebui să deschidă aplicația și să ofere opțiunea de salvare a cardului.",
-      "privacy": "Datele cardului sunt decodificate local din fragmentul URL. Etichetele, notițele, istoricul și datele din cloud nu sunt partajate.",
+      "privacy": "Linkul conține datele cardului codificate, nu criptate, inclusiv numărul cardului. Această pagină citește datele local din fragmentul URL. Oricine deține linkul poate citi datele. Partajați-l doar cu destinatarul vizat.",
       "store": "Descarcă / deschide în App Store",
       "merchant": "Magazin",
       "card": "Card",
@@ -231,7 +381,7 @@
     "card": {
       "title": "Общая карта",
       "lead": "Если Peňaženka Kariet установлен, эта ссылка должна открыть приложение и предложить сохранить карту.",
-      "privacy": "Данные карты декодируются локально из фрагмента URL. Метки, заметки, история и облачные данные не передаются.",
+      "privacy": "Ссылка содержит закодированные, но не зашифрованные данные карты, включая её номер. Эта страница считывает данные локально из фрагмента URL. Любой, у кого есть ссылка, может прочитать данные. Делитесь ссылкой только с нужным получателем.",
       "store": "Скачать / открыть в App Store",
       "merchant": "Магазин",
       "card": "Карта",

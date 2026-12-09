@@ -1,0 +1,101 @@
+{
+  "hero": {
+    "eyebrow": "Privacy",
+    "title": "Privacybeleid",
+    "intro": "De verwerking van gegevens hangt af van de specifieke app en de ingeschakelde functies. Veel gegevens blijven uitsluitend op het apparaat van de gebruiker of worden, wanneer synchronisatie is ingeschakeld, via Apple-diensten opgeslagen. IbaJuraj Apps volgt gebruikers niet voor advertentiedoeleinden tussen apps en websites.",
+    "gridLabel": "Privacy per app",
+    "updated": "Laatst bijgewerkt: 2 december 2026"
+  },
+  "cards": {
+    "strazca-terminov": {
+      "title": "Strážca Termínov",
+      "paragraphs": [
+        "Strážca Termínov vereist geen afzonderlijk IbaJuraj Apps-account om in te loggen. De app kan profielen en gedeelde groepen gebruiken. De gegevens die u invoert, dienen voor het beheren van termijnen, documenten, voertuigen, verzekeringen en bijbehorende herinneringen.",
+        "Afhankelijk van de ingeschakelde functies blijven gegevens op het apparaat of worden ze gesynchroniseerd via Apple iCloud/CloudKit. De app ondersteunt ook optioneel delen, back-ups en exporteren; gebruikers schakelen deze functies in of gebruiken ze wanneer nodig. De verwerking door Apple-diensten valt onder het <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">privacybeleid van Apple</a>.",
+        "De app kan worden beveiligd met Face ID, een app-pincode van 4 tot 8 cijfers en automatische vergrendeling. Biometrische authenticatie wordt door iOS verzorgd; de app heeft geen toegang tot de biometrische gegevens van de gebruiker.",
+        "Bij het aanmaken van een uitnodiging voor een gedeelde groep kan Strážca Termínov de openbare database van Apple CloudKit gebruiken. Het uitnodigingsrecord kan identificaties en metadata van de groep en uitnodiging bevatten, de naam van de uitnodigende persoon en een hash van het genormaliseerde e-mailadres van de ontvanger. Hashing vervangt anonimisering van persoonsgegevens niet. Gebruik bij het delen alleen noodzakelijke informatie en stuur uitnodigingen uitsluitend naar de beoogde ontvangers. CloudKit kan ook een index van ontvangen uitnodigingen bevatten. Het verlopen of annuleren van een uitnodiging bewijst niet dat de bijbehorende records zijn verwijderd. Bij een updatecontrole kan de app openbare informatie bij Apple opvragen met de app-ID en het App Store-land; beheerde gegevens maken geen deel uit van dit verzoek."
+      ]
+    },
+    "lex-drive": {
+      "title": "Lex Drive",
+      "paragraphs": [
+        "Normaal gebruik van Lex Drive vereist geen afzonderlijk IbaJuraj Apps-account. De app vereist geen invoer van persoonsgegevens om juridische informatie te bekijken.",
+        "Gegevens voor appfuncties, zoals instellingen, geschiedenis en favorieten, worden gebruikt om die functies aan te bieden.",
+        "Bij het controleren van beschikbaarheid of downloaden van updates van juridische inhoud kan Lex Drive distributiebestanden op GitHub Pages benaderen. Bij zo’n netwerkverzoek kan GitHub gebruikelijke technische gegevens verwerken, zoals het IP-adres, informatie over het apparaat en het tijdstip van het verzoek, overeenkomstig zijn <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">privacyverklaring</a>. Als de gebruiker een andere externe link opent, gelden voor de verdere verwerking de regels van de betreffende website of dienst.",
+        "In de beoordeelde broncode van versie 1.25.0 (build 331) kan de gebruiker een concept van een foutmelding opstellen, kopiëren of delen via systeemfuncties. Het concept kan de probleembeschrijving, categorie, meldings-ID, schermcontext en -identificatoren, appversie en build, taal en juridische referentiedatum bevatten. De gebruiker kiest de ontvanger en communicatiedienst; de verwerking hangt ook van die dienst af. Een afzonderlijk IbaJuraj Apps-account is niet vereist. Voeg geen onnodige foto’s of documenten toe en vermeld geen namen, adressen, kentekens, identiteitsdocumentgegevens of andere onnodige persoonsgegevens. Rechtstreekse verzending via Reports API is voor dit onderzochte pad niet aangetoond; het gedrag van de gedistribueerde binaire versie is nog niet onafhankelijk geverifieerd.",
+        "Bij historische meldingen en eventuele meldingen die via Cloudflare Workers (IbaJuraj Reports API) worden verwerkt, kan de inhoud aan de privéchat van de beheerder in Telegram worden bezorgd om het probleem te onderzoeken en op te lossen. Het D1-databasemechanisme registreert de verzoekidentificatie, ontvangstidentificatie, technische status en tijd om dubbele meldingen te voorkomen, evenals het dagelijkse aantal meldingen. Volgens de geïmplementeerde regels is de dagelijkse opschoning bedoeld om records ouder dan 14 dagen en dagelijkse tellers ouder dan 30 dagen te verwijderen. Dit zijn geen gegarandeerde maximale bewaartermijnen, bijvoorbeeld wanneer de opschoning mislukt. Deze implementatie schrijft de beschrijving van de melding en het IP-adres niet naar D1. Deze regels gelden niet voor logbestanden en back-ups van aanbieders of de berichtinhoud in Telegram, die opgeslagen kan blijven totdat de beheerder deze verwijdert; automatische verwijdering uit Telegram na 14 dagen is niet gegarandeerd."
+      ]
+    },
+    "kalkulacka-2v1": {
+      "title": "Kalkulačka 2v1",
+      "paragraphs": [
+        "Kalkulačka 2v1 gebruikt geen afzonderlijk IbaJuraj Apps-account. Ingevoerde berekeningen en de geschiedenis dienen voor de appfuncties en blijven overeenkomstig de instellingen in de opslag van de app.",
+        "Voor het gebruik van de rekenmachine zelf hoeven berekeningen niet naar IbaJuraj Apps te worden verzonden. Als de app een systeemfunctie of Apple-dienst gebruikt, gelden voor de verwerking de apparaatinstellingen en het <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">privacybeleid van Apple</a>.",
+        "Bij een handmatige updatecontrole of wanneer automatische updatecontroles zijn ingeschakeld, haalt de app openbare informatie over zijn versie op uit de App Store. Automatische controles kunnen in de instellingen worden uitgeschakeld. Het verzoek bevat de app-identificatie en het land van de App Store, niet de ingevoerde berekeningen of geschiedenis. Apple kan bij de verbinding gebruikelijke technische gegevens verwerken. Het resultaat en tijdstip van de controle worden op het apparaat opgeslagen."
+      ]
+    },
+    "penazenka-kariet": {
+      "title": "Peňaženka Kariet",
+      "paragraphs": [
+        "Peňaženka Kariet vereist geen afzonderlijk IbaJuraj Apps-account. Gegevens van klantenkaarten, lidmaatschapskaarten en spaarkaarten worden in de app opgeslagen en voor de appfuncties gebruikt. Als de gebruiker synchronisatie inschakelt, kunnen gegevens via Apple iCloud/CloudKit worden opgeslagen en gesynchroniseerd. De verwerking door Apple-diensten valt onder het <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">privacybeleid van Apple</a>.",
+        "Gedeelde portemonnees zijn optioneel en worden alleen door een uitdrukkelijke handeling van de gebruiker aangemaakt. Synchroniseren en delen via Apple-diensten vereisen geen afzonderlijk IbaJuraj Apps-account. In de beoordeelde broncode wordt de inhoud van een gedeelde portefeuille versleuteld met AES-GCM; de ruimte-ID, updatetijd, vervaltijd en schemaversie zijn metadata buiten de versleutelde inhoud in de openbare CloudKit-database. Het verlopen van een uitnodiging of verwijderen van een cloudrecord garandeert niet dat reeds door ontvangers verkregen kopieën worden verwijderd.",
+        "De app kan worden beveiligd met Face ID, een app-pincode van 4 tot 8 cijfers en automatische vergrendeling. De pincode en vergrendelingsinstellingen blijven uitsluitend op het apparaat en worden niet opgenomen in exports of iCloud-synchronisatie van kaarten. Biometrische authenticatie wordt door iOS verzorgd; de app heeft geen toegang tot de biometrische gegevens van de gebruiker.",
+        "Een foto of schermafbeelding die voor import wordt gebruikt, dient om kaartgegevens te herkennen. De bewaring van de geïmporteerde afbeelding zelf door de app en de synchronisatie ervan via iCloud zijn voor de gepubliceerde versie nog niet geverifieerd.",
+        "Bij het delen van een afzonderlijke kaart via een link worden kaartgegevens, zoals de winkelnaam, kaartnaam, het kaartnummer en een eventueel lidmaatschapsnummer, in de link gecodeerd. Deze codering is geen versleuteling. Wie de link verkrijgt, kan de gecodeerde gegevens lezen. Stuur de link alleen naar de beoogde ontvanger; de verwerking en bewaring van het bericht hangen ook af van de gekozen communicatiedienst."
+      ]
+    },
+    "web": {
+      "title": "Website van IbaJuraj Apps",
+      "paragraphs": [
+        "De website gebruikt geen gebruikersaccounts of eigen advertentiesysteem. De website wordt gehost op GitHub Pages; GitHub vermeldt dat IP-adressen van bezoekers om veiligheidsredenen worden geregistreerd en opgeslagen. De homepage kan de huidige versie van IbaJuraj Application Standard ophalen van GitHub. Bij die verbinding kan GitHub gebruikelijke technische gegevens over het webverzoek verwerken overeenkomstig zijn <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">privacyverklaring</a>. Voorbeelden van apps worden lokaal op deze website gehost in plaats van geladen vanaf Apple-beeldservers. Voorbeeldafbeeldingen van kaarten en termijnen die voor de website zijn gemaakt, bevatten demonstratiegegevens. Schermafbeeldingen uit de App Store worden getoond als schermafbeeldingen van de overeenkomstige geverifieerde gepubliceerde versie.",
+        "Links naar de App Store, GitHub, Telegram, Formspree of andere externe websites leiden naar diensten van derden. Na het openen gelden voor de verdere verwerking de beleidsregels van de betreffende dienst.",
+        "GitHub-automatisering haalt openbare appgegevens op via de openbare App Store-interface en kan, wanneer de betreffende integratie is ingeschakeld, ook geautoriseerde alleen-lezen-toegang tot App Store Connect gebruiken om gelokaliseerde informatie en afbeeldingen van geverifieerde gepubliceerde versies op te halen. Deze integratie wijzigt geen gegevens in App Store Connect. De website toont lokaal opgeslagen kopieën; alleen het bekijken van productpagina’s verstuurt geen verzoeken van bezoekers naar de Apple-API. Deze automatisering verzendt geen gegevens van appgebruikers of het contactformulier naar Apple."
+      ]
+    },
+    "cookies-analytika": {
+      "title": "Cookies en analyse",
+      "paragraphs": [
+        "De website van IbaJuraj Apps gebruikt zelf geen advertentieanalyse, advertentietrackers of advertentiecookies. Wij gebruiken geen technologie om gebruikers tussen websites te volgen. De browser slaat de gekozen taal op in lokale opslag (localStorage); wij gebruiken die niet voor advertentietracking. De weergavevoorkeur (licht, donker of automatisch) wordt ook lokaal opgeslagen, zodat deze bij een volgend bezoek behouden blijft.",
+        "Bij gebruik van het contactformulier of het openen van externe diensten kunnen de betreffende derden technische gegevens verwerken of eigen technologieën gebruiken volgens hun privacybeleid."
+      ]
+    },
+    "kontakt-podpora": {
+      "title": "Contact en ondersteuning",
+      "paragraphs": [
+        "Wanneer u het formulier verstuurt, verwerken wij de gekozen app, het type verzoek en de inhoud van het bericht (verplichte velden). Appversie, apparaatgegevens en e-mailadres zijn optioneel. Vermeld een e-mailadres als u een antwoord verwacht; zonder e-mailadres kunnen wij niet antwoorden. Wij gebruiken de gegevens om het verzoek te behandelen en zo mogelijk te beantwoorden.",
+        "De rechtsgrond voor deze verwerking is het gerechtvaardigde belang van IbaJuraj Apps op grond van artikel 6, lid 1, onder f), AVG, om gebruikersverzoeken te behandelen, ondersteuning te bieden, gemelde problemen op te lossen en de betrouwbaarheid van de dienst te waarborgen. U kunt bezwaar maken tegen verwerking op grond van gerechtvaardigde belangen.",
+        "Formspree verwerkt het formulier. Berichten worden opgeslagen in zijn archief en afgeleverd in de e-mailinbox van de verwerkingsverantwoordelijke (Gmail). Formshield filtert automatisch ongewenste berichten. Formspree kan ook technische gegevens verwerken, zoals IP-adres, browser, tijdstip of verwijzende pagina. Formspree verklaart publiekelijk zich voor verwerking in de Verenigde Staten te baseren op standaardcontractbepalingen (SCC’s); de toepasselijkheid op ons account en de relevante waarborgen voor de doorgifte zijn nog niet bevestigd. Het doel is berichten uitsluitend te bewaren tijdens de behandeling van het verzoek en de noodzakelijke vervolgcommunicatie. Het gratis abonnement van Formspree toont de afgelopen 30 dagen; oudere inzendingen worden niet automatisch verwijderd vanwege hun ouderdom.",
+        "Meldingen die rechtstreeks via Reports API worden verwerkt, gebruiken het webformulier van Formspree niet. Cloudflare verwerkt netwerkverzoeken en kan IP-adressen en gerelateerde technische gegevens tijdelijk beoordelen om misbruik te voorkomen; het meldingssysteem slaat die informatie niet opzettelijk op in zijn eigen meldingsdatabase. Telegram verwerkt de inhoud van afgeleverde berichten volgens zijn eigen voorwaarden. Het gebruik van deze diensten kan verwerking of doorgifte buiten de EER met zich meebrengen, volgens het beleid van de betreffende aanbieders.",
+        "Zo verwerkte meldingen dienen voor ondersteuning en betrouwbaarheid van apps, niet voor advertentietracking. De beschikbaarheid van rechtstreekse verzending hangt af van de versie en operationele status; handmatig delen is een aparte functie. Verzoeken om inzage in of verwijdering van ondersteuningsgegevens kunnen via het contactformulier worden ingediend; vermelding van de meldingsidentificatie helpt de melding te vinden. Verwijdering van een Telegram-bericht is afhankelijk van de mogelijkheden van die dienst en de toepasselijke bewaarplichten."
+      ],
+      "items": [
+        "Informatie over verwerking en doorgiftewaarborgen: <a class=\"text-link\" href=\"https://formspree.io/legal/privacy-policy/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Privacybeleid</a> · <a class=\"text-link\" href=\"https://formspree.io/security/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Beveiliging</a> · <a class=\"text-link\" href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Google – Privacybeleid</a>.",
+        "Telegram is een afzonderlijke communicatiedienst; gebruik van de community is optioneel.",
+        "Stuur geen wachtwoorden, foto’s van identiteitsdocumenten, volledige kaartnummers, barcodes, QR-codes of andere gegevens die niet nodig zijn om het verzoek af te handelen."
+      ]
+    },
+    "prava": {
+      "title": "Uw keuzes en rechten",
+      "paragraphs": [
+        "Gegevens die rechtstreeks in een app zijn opgeslagen, kunnen via de beschikbare appfuncties worden bewerkt of verwijderd. Gegevens die via Apple-diensten worden opgeslagen of gesynchroniseerd, vallen ook onder de instellingen en regels van die diensten. Het verwijderen van een app verwijdert niet altijd gegevens die afzonderlijk met iCloud zijn gesynchroniseerd.",
+        "Onder de voorwaarden van de AVG hebt u recht op inzage, rectificatie, wissing en beperking van de verwerking. U kunt bezwaar maken tegen verwerking op grond van gerechtvaardigde belangen. Wanneer aan de wettelijke voorwaarden is voldaan, hebt u ook recht op gegevensoverdraagbaarheid. Als de verwerking op toestemming berust, kunt u die op elk moment intrekken zonder de rechtmatigheid van eerdere verwerking aan te tasten."
+      ],
+      "items": [
+        "Dien uw verzoek in via het <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">contactformulier van IbaJuraj Apps</a>.",
+        "U hebt het recht een klacht in te dienen bij een bevoegde toezichthoudende autoriteit, bijvoorbeeld het <a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Bureau voor de bescherming van persoonsgegevens van de Slowaakse Republiek</a>."
+      ]
+    },
+    "prevadzkovatel": {
+      "title": "Verwerkingsverantwoordelijke en wijzigingen in het beleid",
+      "paragraphs": [
+        "De verwerkingsverantwoordelijke voor de apps en deze website is Juraj Spevár onder het merk IbaJuraj Apps. Het contactpunt voor privacyvragen is het <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">contactformulier van IbaJuraj Apps</a>. Wij kunnen dit beleid bijwerken wanneer appfuncties, de website of de gebruikte diensten veranderen; de datum van de laatste wijziging staat onderaan deze pagina."
+      ]
+    }
+  },
+  "review": {
+    "status": "draft",
+    "sourceBlob": "d24f30c415010c4e55e34f8c444a583f616104cc",
+    "translationApproved": false,
+    "privacyApproved": false
+  }
+}

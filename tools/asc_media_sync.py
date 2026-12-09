@@ -20,6 +20,29 @@ from asc_localization_preview import (ROOT, BASE, PUBLIC_IDS, LANGUAGES, NoRedir
 
 MAX_BYTES = 5 * 1024 * 1024
 RUN_BYTES = 100 * 1024 * 1024
+MAX_GALLERY_IMAGES = 8
+
+class MediaBudgetHold(ValueError):
+    pass
+
+def capacity_plan(language_codes, app_slugs=PUBLIC_IDS, images_per_gallery=MAX_GALLERY_IMAGES):
+    """Worst-case complete-gallery batches; planning only, never provider operations."""
+    from language_profile import MAX_LANGUAGES, WEB_KEY
+    codes=list(language_codes);apps=list(app_slugs)
+    if (not 1<=len(codes)<=MAX_LANGUAGES or any(not isinstance(c,str) or not WEB_KEY.fullmatch(c) for c in codes)
+            or len(codes)!=len(set(codes)) or not apps or len(apps)!=len(set(apps))
+            or not set(apps)<=set(PUBLIC_IDS) or type(images_per_gallery) is not int or not 1<=images_per_gallery<=MAX_GALLERY_IMAGES):
+        raise ValueError("Invalid media capacity inventory")
+    jobs=[(slug,None,1) for slug in apps]+[(slug,lang,images_per_gallery) for slug in apps for lang in codes]
+    batches=[];batch=[];used=0
+    for slug,lang,count in jobs:
+        size=count*MAX_BYTES
+        if size>RUN_BYTES:raise MediaBudgetHold("Run byte budget exceeded")
+        if batch and used+size>RUN_BYTES:
+            batches.append({"items":batch,"maxBytes":used});batch=[];used=0
+        batch.append({"app":slug,"language":lang,"images":count});used+=size
+    if batch:batches.append({"items":batch,"maxBytes":used})
+    return {"languages":len(codes),"apps":len(apps),"images":sum(x[2] for x in jobs),"maxBytes":sum(b["maxBytes"] for b in batches),"batches":batches,"singleRunGuaranteed":len(batches)==1}
 ASC = "api.appstoreconnect.apple.com"
 PLACEMENTS = {"filter[placementType]":"APP_SCREENSHOT","sort":"placementGroupPosition",
               "include":"image","fields[appAssetLibraryImages]":"state,imageAsset","limit":200}
@@ -182,7 +205,7 @@ def modern_assets(doc):
             a=included.get(rid,{})
             if a.get("state")!="APPROVED":raise MediaHold("asset-state",a.get("state"))
             result.append(screenshot_url(a.get("imageAsset") or {}))
-        if not 1<=len(result)<=10:raise ValueError("Invalid placement count")
+        if not 1<=len(result)<=MAX_GALLERY_IMAGES:raise ValueError("Invalid placement count")
         return group,result[:8]
     return None,[]
 
@@ -207,7 +230,7 @@ def legacy_assets(localization,signer,request):
             if a.get("assetDeliveryState",{}).get("state")!="COMPLETE":raise ValueError("Screenshot incomplete")
             result.append(screenshot_url(a.get("imageAsset") or {}))
         if not result:continue
-        if len(result)>10:raise ValueError("Invalid screenshot count")
+        if len(result)>MAX_GALLERY_IMAGES:raise ValueError("Invalid screenshot count")
         return group,result[:8]
     return None,[]
 
@@ -246,11 +269,12 @@ def collect(cache, signer, request=get_json, fetch=download):
     if out.get("schemaVersion")!=1 or set(out.get("apps",{}))!=set(PUBLIC_IDS):raise ValueError("Invalid catalog")
     def fetch_record(slug,url,kind):
         nonlocal used
-        if used>=RUN_BYTES:raise ValueError("Run byte budget exceeded")
+        if used>=RUN_BYTES:raise MediaBudgetHold("Run byte budget exceeded")
         data=fetch(image_url(url))
-        item=media_record(slug,data,kind)
+        if not isinstance(data,bytes):raise ValueError("Invalid image bytes")
         used+=len(data)
-        if used>RUN_BYTES:raise ValueError("Run byte budget exceeded")
+        if used>RUN_BYTES:raise MediaBudgetHold("Run byte budget exceeded")
+        item=media_record(slug,data,kind)
         return item,data
     for slug,app_id in PUBLIC_IDS.items():
         app=out["apps"][slug]; release=app["locales"]["sk"]
@@ -283,6 +307,8 @@ def collect(cache, signer, request=get_json, fetch=download):
             item,data=fetch_record(slug,public[0].get("artworkUrl512"),"icon")
             media["icon"]={**stamp,"source":"public-app-store","image":item}
             blobs[item["path"]]=data;status["icon"]="verified"
+        except MediaBudgetHold:
+            raise
         except Exception as exc:
             status["icon"]="held:"+type(exc).__name__
             status["iconDiagnostic"]=media_diagnostic(exc,"media-icon",slug)
@@ -305,6 +331,8 @@ def collect(cache, signer, request=get_json, fetch=download):
                                  "method":method,"displayGroup":group,"images":[x[0] for x in batch]}
                 blobs.update({item["path"]:data for item,data in batch})
                 status["locales"][lang]={"status":"verified","count":len(batch),"method":method,"group":group}
+            except MediaBudgetHold:
+                raise
             except Exception as exc:
                 result={"status":"held","reason":type(exc).__name__,
                         "diagnostic":media_diagnostic(exc,"media-gallery",slug,lang)}
