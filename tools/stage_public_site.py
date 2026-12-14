@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APPS = ("strazca-terminov", "lexdrive", "jurajcalc", "penazenka-kariet")
 STATIC = {
     "index.html", "404.html", "invite.html", "news.html", "privacy.html",
-    "support.html", "card/index.html", "standard/index.html",
+    "support.html", "card/index.html", "standard/index.html", "wow/index.html",
     "style.css", "i18n.css", "script.js", "portal.js", "appearance.js",
     "i18n.js", "link-i18n.js", "robots.txt", "sitemap.xml",
     "apple-app-site-association", ".well-known/apple-app-site-association",

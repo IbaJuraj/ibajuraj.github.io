@@ -24,6 +24,9 @@ class Tests(unittest.TestCase):
                      "lexdrive/legal/staging/UPLOAD_TO_GITHUB.md", "lexdrive/legal/production/packages/SK-2026.07.30-staging.1-staging.zip"):
             self.assertFalse(allowed(path), path)
         self.assertTrue(allowed(".well-known/apple-app-site-association"))
+        self.assertTrue(allowed("wow/index.html"))
+        self.assertFalse(allowed("wow/private.json"))
+        self.assertFalse(allowed("wow/sw.js"))
         self.assertTrue(allowed("lexdrive/legal/production/packages/SK-2026.09.01-production.1-production.lexlegal.json"))
         self.assertTrue(allowed("lexdrive/legal/staging/packages/SK-2026.07.30-staging.1-staging.zip"))
     def test_committed_public_artifact(self):
@@ -42,6 +45,13 @@ class Tests(unittest.TestCase):
                     if target.is_dir():
                         target = target/"index.html"
                     self.assertTrue(target.is_file(), (page.relative_to(out),ref))
+            redirect = (out/"wow/index.html").read_text(encoding="utf-8")
+            target = "https://ibajuraj.github.io/wow-forever-navigator/"
+            self.assertIn('http-equiv="refresh" content="0;url='+target+'"', redirect)
+            self.assertIn('rel="canonical" href="'+target+'"', redirect)
+            self.assertIn('<a href="'+target+'">', redirect)
+            self.assertNotIn("<script", redirect)
+            self.assertNotIn("localStorage", redirect)
             self.assertFalse((out/"tools").exists())
             self.assertFalse((out/".github").exists())
             self.assertFalse((out/"docs").exists())
