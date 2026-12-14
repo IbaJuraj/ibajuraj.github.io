@@ -1,7 +1,7 @@
 .language-switcher {
   display: inline-flex;
   align-items: center;
-  margin-left: 0.15rem;
+  margin-inline-start: 0.15rem;
 }
 
 .language-select {

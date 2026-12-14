@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
-from stage_public_site import ROOT, allowed, stage
+from stage_public_site import ROOT, allowed, stage, locale_paths
 from public_release_observation import observation, stamp, require_current
 from publication_guidelines import RULES, report_for, warnings_for
 
@@ -26,6 +26,12 @@ class Tests(unittest.TestCase):
         self.assertTrue(allowed(".well-known/apple-app-site-association"))
         self.assertTrue(allowed("lexdrive/legal/production/packages/SK-2026.09.01-production.1-production.lexlegal.json"))
         self.assertTrue(allowed("lexdrive/legal/staging/packages/SK-2026.07.30-staging.1-staging.zip"))
+        self.assertEqual(locale_paths({"sk","es"}),{"locales/es.json","locales/privacy-es.json"})
+        self.assertFalse(allowed("locales/es.json"))
+        self.assertTrue(allowed("locales/es.json",{"sk","es"}))
+        self.assertFalse(allowed("locales/privacy-fr.json",{"sk","es"}))
+        self.assertFalse(allowed("locales/auxiliary-pending.json",{"sk","es"}))
+        self.assertFalse(allowed("locales/auxiliary-source.json",{"sk","es"}))
     def test_committed_public_artifact(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)/"site"
@@ -47,11 +53,15 @@ class Tests(unittest.TestCase):
             self.assertFalse((out/"docs").exists())
             # Unapproved translations remain in the candidate source only.
             from language_profile import load_profile
-            for lang,p in load_profile(ROOT)["languageProfile"].items():
-                if p["webStatus"]=="pending":
-                    self.assertFalse((out/f"locales/{lang}.json").exists())
-                    self.assertFalse((out/f"locales/privacy-{lang}.json").exists())
+            profile=load_profile(ROOT)["languageProfile"]
+            for lang,p in profile.items():
+                if lang=="sk":continue
+                for prefix in ("","privacy-"):
+                    self.assertEqual((out/f"locales/{prefix}{lang}.json").is_file(),p["webStatus"]=="active")
+            self.assertEqual({p.name for p in (out/"locales").glob("*.json")},
+                {Path(p).name for p in locale_paths({k for k,v in profile.items() if v["webStatus"]=="active"})})
             self.assertFalse((out/"locales/auxiliary-pending.json").exists())
+            self.assertFalse((out/"locales/auxiliary-source.json").exists())
     def test_freshness(self):
         now = datetime(2026,12,2,12,tzinfo=timezone.utc)
         release = {"version":"1.62.0","date":"2026-11-28T12:00:00Z"}

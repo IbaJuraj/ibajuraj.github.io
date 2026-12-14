@@ -116,13 +116,167 @@ def validate_evidence(report, public, candidate, cfg=None, *, require_app_info=F
             require(not (set(after.get("verifiedLocalizations",{}))|set(galleries)) - active)
         summary[slug]={"version":stamp[0],"date":stamp[1],"verified":sorted(verified),"missing":sorted(missing),
                        "observedPendingWebCount":len(pending_seen),"unmappedASCCount":len(unmapped),
+                       "observedPendingWeb":sorted(pending_seen),
+                       "notObservedPendingWeb":sorted(pending-pending_seen),
+                       "verifiedGalleryCounts":{lang:media["locales"][lang]["count"] for lang in sorted(verified)},
                        "verifiedGalleryImages":images,"iconVerified":True,
                        "verifiedAppInfoNames":len(names),
+                       "verifiedAppInfoNameLocales":sorted(names),
                        "appInfoEvidence":name_status,
                        "missingAppInfoNames":sorted(missing_names)}
     return summary
 
+
+def cache_state(row, stamp):
+    """Compare with the catalog's own Slovak release stamp, never a live read."""
+    if row is None:
+        return "NOT_CACHED"
+    require(isinstance(row, dict))
+    return "CACHED_EXACT" if release_stamp(row) == stamp else "STALE"
+
+
+def catalog_coverage(catalog, cfg, readiness):
+    """Offline evidence matrix. Missing cache is not proof of unavailability."""
+    from asc_localization_preview import app_info_text
+    from asc_media_sync import capacity_plan, MAX_GALLERY_IMAGES
+    from language_profile import active_asc_languages
+
+    profiles = cfg["languageProfile"]
+    active = set(active_asc_languages(cfg))
+    pending = set(profiles) - active
+    require(set(readiness) == set(profiles) and active == set(cfg["storefronts"]))
+    require(all(readiness[l]["webStatus"] == p["webStatus"] for l,p in profiles.items()))
+    require(catalog.get("schemaVersion") == 1 and set(catalog["apps"]) == set(PUBLIC_IDS))
+    app_cfg = {a["slug"]: a for a in cfg["apps"]}
+    require(len(cfg["apps"]) == len(app_cfg) and set(app_cfg) == set(PUBLIC_IDS))
+    apps = {}
+    totals = dict(appLanguagePairs=0, activePairs=0, pendingPairs=0, exactTextPairs=0,
+                  exactNamePairs=0, exactSubtitlePairs=0, exactGalleryPairs=0,
+                  exactGalleryImages=0, exactIcons=0, sameReleaseStorefrontCachePairs=0)
+    for slug, app_id in PUBLIC_IDS.items():
+        app = catalog["apps"][slug]
+        require(app["id"] == app_cfg[slug]["id"] == app_id)
+        stamp = release_stamp(app["locales"]["sk"])
+        ver, date = stamp
+        text = app.get("verifiedLocalizations", {})
+        media = app.get("verifiedMedia", {})
+        galleries = media.get("galleries", {})
+        require(all(isinstance(rows, dict) for rows in (text, media, galleries)))
+        require((set(app["locales"]) | set(text) | set(galleries)) <= active)
+        icon = media.get("icon")
+        icon_state = cache_state(icon, stamp)
+        if icon is not None:
+            require(icon.get("source") == "public-app-store")
+        totals["exactIcons"] += int(icon_state == "CACHED_EXACT")
+        ui = app_cfg[slug].get("uiLanguageEvidence", {})
+        ui_known = ui.get("status") == "source-inventory"
+        ui_state = ("SOURCE_SAME_VERSION" if ui.get("version") == ver else
+                    "SOURCE_OTHER_VERSION") if ui_known else "UNKNOWN"
+        ui_languages = set(ui.get("languages", [])) if ui_known else set()
+        matrix = {}
+        for lang, profile in sorted(profiles.items()):
+            versions = text.get(lang, {})
+            require(isinstance(versions, dict))
+            row = versions.get(ver)
+            text_state = cache_state(row, stamp)
+            if row is None and versions:
+                text_state = "HISTORICAL_ONLY"
+            if row is not None:
+                require(row.get("language") == lang and row.get("source") == "app-store-connect"
+                        and row["version"] == ver)
+                for key in ("notes", "description"):
+                    require(isinstance(row.get(key), str) and bool(row[key].strip()) and len(row[key]) <= 4000)
+                if "name" in row:
+                    require(app_info_text(row["name"]))
+                if "subtitle" in row:
+                    require("name" in row and app_info_text(row["subtitle"]))
+            name_state = text_state if row is not None and "name" in row else "NOT_CACHED"
+            subtitle_state = text_state if row is not None and "subtitle" in row else "NOT_CACHED"
+            gallery = galleries.get(lang)
+            gallery_state = cache_state(gallery, stamp)
+            if gallery is not None:
+                require(gallery.get("source") == "app-store-connect" and gallery.get("language") == lang
+                        and isinstance(gallery.get("images"), list)
+                        and 1 <= len(gallery["images"]) <= MAX_GALLERY_IMAGES)
+            images = len(gallery["images"]) if gallery_state == "CACHED_EXACT" else 0
+            store_state = cache_state(app["locales"].get(lang), stamp)
+            matrix[lang] = {
+                "webStatus": profile["webStatus"], "ascLocale": profile["ascLocale"],
+                "storefront": cfg["storefronts"].get(lang),
+                "proposedStorefront": cfg["proposedStorefronts"].get(lang),
+                "storefrontCache": store_state, "liveStorefrontAvailability": "NOT_VERIFIED",
+                "liveASCVersionLocale": "NOT_OBSERVED",
+                "versionTextCache": text_state, "appNameCache": name_state,
+                "subtitleCache": subtitle_state, "galleryCache": gallery_state,
+                "exactGalleryImages": images, "webStructuralGaps": list(readiness[lang]["missing"]),
+                "nativeUISource": ("LISTED" if lang in ui_languages else "NOT_LISTED")
+                                  if ui_known else "UNKNOWN",
+            }
+            totals["appLanguagePairs"] += 1
+            totals["activePairs" if lang in active else "pendingPairs"] += 1
+            for key, state in (("exactTextPairs", text_state), ("exactNamePairs", name_state),
+                               ("exactSubtitlePairs", subtitle_state), ("exactGalleryPairs", gallery_state),
+                               ("sameReleaseStorefrontCachePairs", store_state)):
+                totals[key] += int(state == "CACHED_EXACT")
+            totals["exactGalleryImages"] += images
+        apps[slug] = {"catalogVersion": ver, "catalogReleaseDate": date,
+                      "iconCache": icon_state, "nativeUIEvidence": ui_state, "locales": matrix}
+    plan = capacity_plan(profiles)
+    return {
+        "scope": "offline-catalog-coverage", "liveASCRead": False,
+        "liveAvailabilityVerified": False, "privacyApproved": False, "publicationAuthorized": False,
+        "registeredLanguages": len(profiles), "activeLanguages": len(active),
+        "pendingLanguages": len(pending), "totals": totals,
+        "capacityPlanningOnly": {"worstCaseImages": plan["images"], "worstCaseBytes": plan["maxBytes"],
+                                 "worstCaseBatches": len(plan["batches"]),
+                                 "singleRunGuaranteed": plan["singleRunGuaranteed"]},
+        "apps": apps,
+    }
+
+
+def committed_inventory():
+    """Validate local source and media without credentials or network."""
+    import hashlib
+    from asc_localization_preview import ROOT
+    from asc_media_optimize import checked_media_records, verify_media_bytes
+    from asc_media_sync import MAX_BYTES
+    from language_profile import validate
+
+    path = BASE / "catalog.json"
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_JSON + 1)
+    require(len(raw) <= MAX_JSON)
+    catalog = json.loads(raw)
+    cfg = load_profile(ROOT)
+    report = catalog_coverage(catalog, cfg, validate(ROOT))
+    records = checked_media_records(catalog)
+    seen = {}
+    for _, _, item in records:
+        name = item["path"]
+        if name in seen:
+            require(seen[name] == item)
+            continue
+        file = ROOT / name
+        require(file.resolve() == file and file.is_file())
+        with file.open("rb") as stream:
+            data = stream.read(MAX_BYTES + 1)
+        require(len(data) <= MAX_BYTES)
+        verify_media_bytes(item, data)
+        seen[name] = item
+    report["catalogSHA256"] = hashlib.sha256(raw).hexdigest()
+    report["mediaIntegrity"] = {"status": "PASS", "references": len(records), "uniqueFiles": len(seen)}
+    return report
+
+
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--committed-inventory", action="store_true",
+                        help="Offline coverage of checked-out catalog and media; no live ASC read")
+    args = parser.parse_args()
+    if args.committed_inventory:
+        print(json.dumps(committed_inventory(), ensure_ascii=False, sort_keys=True))
+        return
     temp=Path(os.environ["RUNNER_TEMP"])
     summary=validate_evidence(load(temp/"asc-acceptance.json"),load(BASE/"catalog.json"),
                               load(temp/"asc-media-candidate/catalog.json"),require_app_info=True)

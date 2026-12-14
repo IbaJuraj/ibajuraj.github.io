@@ -1,0 +1,101 @@
+{
+  "hero": {
+    "eyebrow": "Confidentialité",
+    "title": "Politique de confidentialité",
+    "intro": "Le traitement des données dépend de l’application concernée et des fonctionnalités activées. De nombreuses données restent uniquement sur l’appareil de l’utilisateur ou, si la synchronisation est activée, sont stockées via les services Apple. IbaJuraj Apps n’utilise pas de suivi publicitaire des utilisateurs entre applications et sites web.",
+    "gridLabel": "Confidentialité par application",
+    "updated": "Dernière mise à jour : 2 décembre 2026"
+  },
+  "cards": {
+    "strazca-terminov": {
+      "title": "Strážca Termínov",
+      "paragraphs": [
+        "Strážca Termínov ne nécessite pas de compte de connexion IbaJuraj Apps distinct. L’application peut utiliser des profils et des groupes partagés. Les données saisies servent à gérer les échéances, documents, véhicules, assurances et rappels associés.",
+        "Selon les fonctionnalités activées, les données restent sur l’appareil ou sont synchronisées via Apple iCloud/CloudKit. L’application permet également le partage, les sauvegardes et l’exportation facultatifs ; l’utilisateur active ou utilise ces fonctions selon ses besoins. Le traitement par les services Apple est régi par la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité d’Apple</a>.",
+        "L’application peut être protégée par Face ID, un code PIN de 4 à 8 chiffres et un verrouillage automatique. L’authentification biométrique est assurée par iOS ; l’application n’accède pas aux données biométriques de l’utilisateur.",
+        "Lors de la création d’une invitation à un groupe partagé, Strážca Termínov peut utiliser la base de données publique Apple CloudKit. L’enregistrement de l’invitation peut contenir des identifiants et métadonnées du groupe et de l’invitation, le nom de la personne qui invite et une empreinte de hachage de l’adresse e-mail normalisée du destinataire. Le hachage ne remplace pas l’anonymisation des données personnelles. Lors du partage, utilisez uniquement les informations nécessaires et envoyez les invitations seulement aux destinataires prévus. CloudKit peut aussi contenir un index des invitations reçues. L’expiration ou l’annulation d’une invitation ne prouve pas la suppression des enregistrements associés. Lors de la recherche de mises à jour, l’application peut demander à Apple des informations publiques à l’aide de l’identifiant de l’application et du pays de l’App Store ; les données gérées ne figurent pas dans cette requête."
+      ]
+    },
+    "lex-drive": {
+      "title": "Lex Drive",
+      "paragraphs": [
+        "L’utilisation habituelle de Lex Drive ne nécessite pas de compte IbaJuraj Apps distinct. La consultation des informations juridiques ne nécessite pas la saisie de données personnelles.",
+        "Les données utilisées pour les fonctionnalités de l’application, comme les réglages, l’historique ou les favoris, servent à fournir ces fonctionnalités.",
+        "Lors de la vérification de disponibilité ou du téléchargement de mises à jour du contenu juridique, Lex Drive peut accéder aux fichiers de distribution hébergés sur GitHub Pages. Lors d’une telle requête réseau, GitHub peut traiter des données techniques courantes, telles que l’adresse IP, les informations sur l’appareil et l’heure de la requête, conformément à sa <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">déclaration de confidentialité</a>. Si l’utilisateur ouvre un autre lien externe, le traitement ultérieur est régi par les règles du site ou service de destination.",
+        "Dans le code source examiné de la version 1.25.0 (build 331), l’utilisateur peut préparer un brouillon de signalement d’erreur, le copier ou le partager via les fonctions du système. Le brouillon peut contenir la description du problème, la catégorie, l’identifiant du signalement, le contexte et les identifiants de l’écran, la version et le build, la langue et la date de référence juridique. L’utilisateur choisit le destinataire et le service de communication ; le traitement dépend aussi de ce service. Aucun compte IbaJuraj Apps distinct n’est nécessaire. Ne joignez pas de photos ou documents inutiles et n’indiquez pas de noms, adresses, plaques d’immatriculation, données de pièces d’identité ou autres données personnelles inutiles. L’envoi direct via Reports API n’est pas établi pour ce parcours examiné ; le comportement du binaire distribué n’a pas encore été vérifié indépendamment.",
+        "Pour les signalements historiques et ceux éventuellement traités via Cloudflare Workers (IbaJuraj Reports API), le contenu peut être transmis à la conversation Telegram privée de l’administrateur afin d’examiner et de résoudre le problème. Le mécanisme de base de données D1 enregistre l’identifiant de la requête, l’identifiant de réception, l’état technique et l’horodatage pour éviter les doublons, ainsi que le nombre quotidien de signalements. Selon les règles mises en œuvre, le nettoyage quotidien vise à supprimer les enregistrements datant de plus de 14 jours et les compteurs quotidiens datant de plus de 30 jours. Il ne s’agit pas de durées maximales de conservation garanties, notamment en cas d’échec du nettoyage. Cette implémentation n’écrit ni la description du signalement ni l’adresse IP dans D1. Ces règles ne couvrent pas les journaux et sauvegardes des fournisseurs ni le contenu du message dans Telegram, qui peut rester stocké jusqu’à sa suppression par l’administrateur ; la suppression automatique de Telegram après 14 jours n’est pas garantie."
+      ]
+    },
+    "kalkulacka-2v1": {
+      "title": "Kalkulačka 2v1",
+      "paragraphs": [
+        "Kalkulačka 2v1 n’utilise pas de compte IbaJuraj Apps distinct. Les calculs saisis et l’historique servent aux fonctionnalités de l’application et restent dans son espace de stockage selon les réglages.",
+        "L’utilisation de la calculatrice ne nécessite pas l’envoi des calculs à IbaJuraj Apps. Si l’application utilise une fonction système ou un service Apple, le traitement est régi par les réglages de l’appareil et la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité d’Apple</a>.",
+        "Lors d’une vérification manuelle des mises à jour ou si les vérifications automatiques sont activées, l’application récupère des informations publiques sur sa version auprès de l’App Store. Les vérifications automatiques peuvent être désactivées dans les réglages. La requête contient l’identifiant de l’application et le pays de l’App Store, et non les calculs saisis ou l’historique. Apple peut traiter des données techniques courantes lors de la connexion. Le résultat et l’heure de la vérification sont stockés sur l’appareil."
+      ]
+    },
+    "penazenka-kariet": {
+      "title": "Peňaženka Kariet",
+      "paragraphs": [
+        "Peňaženka Kariet ne nécessite pas de compte IbaJuraj Apps distinct. Les données des cartes de fidélité, d’adhésion et de client sont stockées dans l’application et utilisées pour ses fonctionnalités. Si l’utilisateur active la synchronisation, les données peuvent être stockées et synchronisées via Apple iCloud/CloudKit. Le traitement par les services Apple est régi par la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité d’Apple</a>.",
+        "Les portefeuilles partagés sont facultatifs et ne sont créés que sur action explicite de l’utilisateur. La synchronisation et le partage via les services Apple ne nécessitent pas de compte IbaJuraj Apps distinct. Dans le code examiné, le contenu du portefeuille partagé est chiffré par AES-GCM ; l’identifiant de l’espace, l’heure de mise à jour, l’heure d’expiration et la version du schéma sont des métadonnées hors du contenu chiffré dans la base publique CloudKit. L’expiration d’une invitation ou la suppression d’un enregistrement cloud ne garantit pas la suppression des copies déjà obtenues par les destinataires.",
+        "L’application peut être protégée par Face ID, un code PIN de 4 à 8 chiffres et un verrouillage automatique. Le PIN et les réglages de verrouillage restent uniquement sur l’appareil et ne sont pas inclus dans les exports ni dans la synchronisation iCloud des cartes. L’authentification biométrique est assurée par iOS ; l’application n’accède pas aux données biométriques de l’utilisateur.",
+        "Une photo ou une capture d’écran utilisée pour l’importation sert à reconnaître les données de la carte. La conservation de l’image importée elle-même par l’application et sa synchronisation via iCloud n’ont pas encore été vérifiées pour la version publiée.",
+        "Lors du partage d’une carte individuelle par lien, des données de la carte, telles que le nom du magasin, le nom de la carte, son numéro et, le cas échéant, le numéro d’adhérent, sont encodées dans le lien. Cet encodage n’est pas un chiffrement. Toute personne obtenant le lien peut lire les données encodées. Envoyez le lien uniquement au destinataire prévu ; le traitement et la conservation du message dépendent également du service de communication choisi."
+      ]
+    },
+    "web": {
+      "title": "Site web IbaJuraj Apps",
+      "paragraphs": [
+        "Le site n’utilise ni comptes utilisateurs ni système publicitaire propre. Il est hébergé sur GitHub Pages ; GitHub indique que les adresses IP des visiteurs sont enregistrées et conservées pour des raisons de sécurité. La page d’accueil peut charger la version actuelle d’IbaJuraj Application Standard depuis GitHub. Lors de cette connexion, GitHub peut traiter des données techniques courantes liées à la requête web conformément à sa <a class=\"text-link\" href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener noreferrer\">déclaration de confidentialité</a>. Les aperçus des applications sont hébergés localement sur ce site et non chargés depuis les serveurs d’images d’Apple. Les images d’exemple de cartes et d’échéances préparées pour le site utilisent des données de démonstration. Les captures obtenues depuis l’App Store sont présentées comme celles de la version publiée correspondante et vérifiée.",
+        "Les liens vers l’App Store, GitHub, Telegram, Formspree ou d’autres sites externes mènent à des services tiers. Une fois ouverts, le traitement ultérieur est régi par les politiques du service concerné.",
+        "L’automatisation GitHub récupère les informations publiques sur les applications via l’interface publique de l’App Store et, lorsque l’intégration correspondante est activée, peut également utiliser un accès autorisé en lecture seule à App Store Connect pour obtenir les informations et images localisées de versions publiées vérifiées. Cette intégration ne modifie pas les données dans App Store Connect. Le site affiche des copies stockées localement ; la simple consultation des pages produit n’envoie pas de requêtes des visiteurs à l’API Apple. Cette automatisation n’envoie à Apple ni les données des utilisateurs des applications ni celles du formulaire de contact."
+      ]
+    },
+    "cookies-analytika": {
+      "title": "Cookies et analyse",
+      "paragraphs": [
+        "Le site IbaJuraj Apps n’utilise pas ses propres outils d’analyse publicitaire, traceurs publicitaires ou cookies publicitaires. Nous n’utilisons pas de technologies destinées à suivre les utilisateurs d’un site à l’autre. Le navigateur enregistre la langue choisie dans le stockage local (localStorage) ; nous ne l’utilisons pas pour le suivi publicitaire. La préférence d’apparence (claire, sombre ou automatique) est également stockée localement afin d’être conservée lors d’une visite ultérieure.",
+        "Lorsque le formulaire de contact est utilisé ou que des services externes sont ouverts, les tiers concernés peuvent traiter des données techniques ou utiliser leurs propres technologies conformément à leurs politiques de confidentialité."
+      ]
+    },
+    "kontakt-podpora": {
+      "title": "Contact et assistance",
+      "paragraphs": [
+        "Lors de l’envoi du formulaire, nous traitons l’application sélectionnée, le type de demande et le contenu du message (champs obligatoires). La version de l’application, les informations sur l’appareil et l’adresse e-mail sont facultatives. Indiquez une adresse e-mail si vous attendez une réponse ; sans elle, nous ne pouvons pas vous répondre. Nous utilisons les données pour traiter la demande et y répondre dans la mesure du possible.",
+        "La base juridique est l’intérêt légitime d’IbaJuraj Apps au sens de l’article 6, paragraphe 1, point f), du RGPD, à traiter les demandes des utilisateurs, fournir une assistance, résoudre les problèmes signalés et assurer la fiabilité du service. Vous pouvez vous opposer au traitement fondé sur les intérêts légitimes.",
+        "Formspree traite le formulaire. Les messages sont stockés dans ses archives et envoyés à la boîte e-mail du responsable du traitement (Gmail). Formshield filtre automatiquement les messages indésirables. Formspree peut également traiter des données techniques telles que l’adresse IP, le navigateur, l’heure ou la page de provenance. Formspree indique publiquement s’appuyer sur des clauses contractuelles types (CCT) pour le traitement aux États-Unis ; leur applicabilité à notre compte et les garanties pertinentes du transfert ne sont pas encore confirmées. L’objectif est de conserver les messages uniquement pendant le traitement de la demande et les échanges ultérieurs nécessaires. L’offre gratuite Formspree affiche les 30 derniers jours ; les envois plus anciens ne sont pas automatiquement supprimés du seul fait de leur ancienneté.",
+        "Les signalements traités directement via Reports API n’utilisent pas le formulaire web Formspree. Cloudflare traite les requêtes réseau et peut évaluer temporairement les adresses IP et les données techniques associées pour prévenir les abus ; le système de signalement ne stocke pas intentionnellement ces informations dans sa propre base de signalements. Telegram traite le contenu des messages livrés selon ses propres conditions. L’utilisation de ces services peut impliquer des traitements ou des transferts hors de l’EEE, conformément aux politiques respectives des fournisseurs.",
+        "Les signalements ainsi traités servent à l’assistance et à la fiabilité des applications, non au suivi publicitaire. La disponibilité de l’envoi direct dépend de la version et de l’état opérationnel ; le partage manuel est une fonction distincte. Les demandes d’accès aux données d’assistance ou de suppression peuvent être envoyées via le formulaire de contact ; l’identifiant de signalement facilite la localisation du signalement concerné. La suppression d’un message Telegram dépend des possibilités de ce service et des obligations de conservation applicables."
+      ],
+      "items": [
+        "Informations sur le traitement et les garanties de transfert : <a class=\"text-link\" href=\"https://formspree.io/legal/privacy-policy/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Politique de confidentialité</a> · <a class=\"text-link\" href=\"https://formspree.io/security/\" target=\"_blank\" rel=\"noopener noreferrer\">Formspree – Sécurité</a> · <a class=\"text-link\" href=\"https://policies.google.com/privacy\" target=\"_blank\" rel=\"noopener noreferrer\">Google – Politique de confidentialité</a>.",
+        "Telegram est un service de communication distinct ; l’utilisation de la communauté est facultative.",
+        "N’envoyez pas de mots de passe, de photos de pièces d’identité, de numéros complets de cartes, de codes-barres, de codes QR ou d’autres données inutiles à la résolution de la demande."
+      ]
+    },
+    "prava": {
+      "title": "Vos choix et vos droits",
+      "paragraphs": [
+        "Les données stockées directement dans une application peuvent être modifiées ou supprimées à l’aide des fonctionnalités disponibles. Les données stockées ou synchronisées via les services Apple sont également régies par les réglages et règles de ces services. La désinstallation d’une application ne supprime pas nécessairement les données synchronisées séparément sur iCloud.",
+        "Sous réserve des conditions du RGPD, vous disposez de droits d’accès, de rectification, d’effacement et de limitation du traitement. Vous pouvez vous opposer au traitement fondé sur les intérêts légitimes. Lorsque les conditions légales sont remplies, vous disposez également du droit à la portabilité des données. Si le traitement repose sur le consentement, vous pouvez le retirer à tout moment sans affecter la licéité du traitement antérieur."
+      ],
+      "items": [
+        "Envoyez votre demande via le <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formulaire de contact IbaJuraj Apps</a>.",
+        "Vous avez le droit d’introduire une réclamation auprès d’une autorité de contrôle compétente, par exemple l’<a class=\"text-link\" href=\"https://dataprotection.gov.sk/sk/dotknute-osoby/prava-dotknutych-osob-slovensko/\" target=\"_blank\" rel=\"noopener noreferrer\">Office de protection des données personnelles de la République slovaque</a>."
+      ]
+    },
+    "prevadzkovatel": {
+      "title": "Responsable du traitement et modifications de la politique",
+      "paragraphs": [
+        "Le responsable du traitement des applications et de ce site est Juraj Spevár, sous la marque IbaJuraj Apps. Le point de contact pour les questions de confidentialité est le <a class=\"text-link\" href=\"/support.html?app=general&amp;type=privacy#support\">formulaire de contact IbaJuraj Apps</a>. Nous pouvons mettre à jour cette politique lorsque les fonctionnalités des applications, le site ou les services utilisés évoluent ; la date de la dernière mise à jour est indiquée en bas de cette page."
+      ]
+    }
+  },
+  "review": {
+    "status": "draft",
+    "sourceBlob": "d24f30c415010c4e55e34f8c444a583f616104cc",
+    "translationApproved": false,
+    "privacyApproved": false
+  }
+}

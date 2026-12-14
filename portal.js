@@ -52,7 +52,7 @@
     candidate.onload=()=>{if(renderGeneration===generation&&candidate.naturalWidth===item.width&&candidate.naturalHeight===item.height)icon.src="/"+item.path;};
     candidate.src="/"+item.path;
   }
-  const date = value => {const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang()==="pt"?"pt-BR":lang(),{dateStyle:"medium",timeZone:"UTC"}).format(d):"";};
+  const date = value => {const d=new Date(value);if(!Number.isFinite(d.getTime()))return "";return window.IbaJurajI18n?.formatDate?.(d)||new Intl.DateTimeFormat("sk",{dateStyle:"medium",timeZone:"UTC"}).format(d);};
   const label = r => [tr("Verzia")+" "+r.data.version,date(r.data.date),r.actual!==lang()?tr("Údaje z iného obchodu App Store")+" ("+storefrontFor(r.actual)+")":""].filter(Boolean).join(" · ");
   function render(){
     if(!catalog)return;
@@ -140,7 +140,7 @@
         const slug=Object.keys(allowed).find(k=>allowed[k]===id),r=slug&&record(slug);
         if(!r)return;
         const p=u.pathname.split("/");p[1]=storefrontFor(r.actual).toLowerCase();
-        u.pathname=p.join("/");u.searchParams.set("l",r.actual);a.href=u.toString();
+        u.pathname=p.join("/");u.searchParams.set("l",window.IbaJurajI18n?.appleLanguages?.[r.actual]||"sk");a.href=u.toString();
       }catch(_){/* Preserve the static link. */}
     });
     document.querySelectorAll("[data-news]").forEach(list=>{
