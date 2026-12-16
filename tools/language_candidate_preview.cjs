@@ -45,6 +45,17 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
         const url=new URL(route.request().url());
         if(url.origin!==root)return route.abort();
         if(url.pathname==="/privacy.html"&&Object.hasOwn(aux,url.searchParams.get("lang")))return route.fulfill({contentType:"text/html; charset=utf-8",body:pendingPrivacyTemplate});
+        // Only the isolated preview may project draft content into the rendering schema.
+        // The real runtime deliberately rejects any privacy dictionary with review metadata.
+        const match=url.pathname.match(/^\/locales\/privacy-([a-z]+)\.json$/);
+        if(match&&Object.hasOwn(aux,match[1])){
+          const draft=JSON.parse(read("locales/privacy-"+match[1]+".json"));
+          assert.equal(draft.review.status,"draft");
+          assert.equal(draft.review.translationApproved,false);
+          assert.equal(draft.review.privacyApproved,false);
+          const {review,...renderOnly}=draft;
+          return route.fulfill({json:renderOnly});
+        }
         if(url.pathname==="/i18n.js")return route.fulfill({contentType:"application/javascript",body:main});
         if(url.pathname==="/link-i18n.js")return route.fulfill({contentType:"application/javascript",body:link});
         if(url.pathname==="/assets/appstore/catalog.json")return route.fulfill({json:catalog});
@@ -58,7 +69,12 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
         await p.setViewportSize({width,height:844});
         for(const route of width===390?paths:["/","/support.html","/privacy.html"]){
           await p.goto(root+route+"?lang="+l);
-          await p.waitForFunction(t=>document.documentElement.lang===t&&document.querySelector("#site-language"),tag(l));
+          try {
+            await p.waitForFunction(t=>document.documentElement.lang===t&&document.querySelector("#site-language"),tag(l));
+          } catch(e) {
+            const state=await p.evaluate(()=>({lang:document.documentElement.lang,module:window.IbaJurajI18n?.language,selector:document.querySelector("#site-language")?.value}));
+            throw new Error("Candidate language failure: "+l+" "+route+" "+width+" "+JSON.stringify(state),{cause:e});
+          }
           assert.equal(await p.locator("#site-language").inputValue(),l);
           assert.equal(await p.locator("#site-language option").count(),15);
           if(route==="/privacy.html"){
