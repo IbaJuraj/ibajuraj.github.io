@@ -229,7 +229,7 @@ class Tests(unittest.TestCase):
             return {"data":rows}
         out,counts=preview(cache,"mock",request)
         self.assertEqual(len(counts),4)
-        self.assertEqual(sum(len(x["verified"]) for x in counts.values()),24)
+        self.assertEqual(sum(len(x["verified"]) for x in counts.values()),4 * len(LANGUAGES))
         self.assertNotIn("verifiedLocalizations",cache["apps"]["jurajcalc"])
         self.assertEqual(out["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"]["1.0"]["notes"],"Notes sk")
         cache["apps"]["strazca-terminov"]["locales"]["sk"]["history"]=[{"version":"0.9","date":"2025-12-01T00:00:00Z","notes":"unverified archive"}]
@@ -239,7 +239,7 @@ class Tests(unittest.TestCase):
             return request(host,path,query,token)
         historic, history_counts=preview(cache,"mock",historic_request,include_history=True)
         self.assertEqual(historic["apps"]["strazca-terminov"]["verifiedLocalizations"]["sk"]["0.9"]["notes"],"Notes sk")
-        self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),6)
+        self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),len(LANGUAGES))
         def same_resource_request(host,path,query,token=None):
             if path.endswith("/appStoreVersions") and query["filter[versionString]"]=="0.9":
                 return {"data":[{**older_ready,"id":"v1"}]}
@@ -274,7 +274,7 @@ class Tests(unittest.TestCase):
                 refresh(p,"mock",stale)
             self.assertEqual(p.read_text(),original)
             counts3=refresh(p,"mock",request)
-            self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),24)
+            self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),4 * len(LANGUAGES))
             self.assertEqual(json.loads(p.read_text()),out)
     def test_published_app_info_names(self):
         from asc_localization_preview import published_app_info, select_app_info_localizations, read_app_info, app_info_text
