@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Publish a verified Slovak App Store release, with a durable pre-send reservation."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -14,6 +15,9 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / ".github/telegram-release-state.json"
 CATALOG = ROOT / "assets/appstore/catalog.json"
+PRODUCTION_USERNAME = "ibajurajappsnews"
+PUBLIC_CATALOG_URL = "https://ibajuraj.github.io/assets/appstore/catalog.json"
+MAX_PUBLIC_CATALOG_BYTES = 8 * 1024 * 1024
 # Explicit public app allowlist. Baselines suppress historical releases, not receipts.
 APPS = {
     "strazca-terminov": (6779741336, "Strážca Termínov"),
@@ -70,7 +74,9 @@ def candidate(catalog, state, slug):
         raise ValueError("Missing release notes; no notification sent")
     # Keep the published text verbatim; do not translate, truncate or summarize.
     # Compact bullet format is an editorial policy, not a delivery prerequisite.
-    text = f"{name} {version}\n\n{notes}"
+    text = (f"{name} {version}\n\n{notes}\n\n"
+            f"App Store: https://apps.apple.com/sk/app/id{app_id}\n"
+            f"Web: https://ibajuraj.github.io/apps/{slug}/")
     if len(text.encode("utf-16-le")) // 2 > 4096:
         raise ValueError("Release notes exceed Telegram message limit")
     return {"version": version, "date": date}, text
@@ -99,11 +105,62 @@ def api(token, method, payload):
         # Exceptions can contain a URL with the bot token. Never log them.
         raise RuntimeError("Telegram request failed or delivery is uncertain") from None
 
+def positive_id(value):
+    return type(value) is int and value > 0
+
+def production_destination(token, configured_chat):
+    """Read-only identity and posting permission check; send only to resolved ID."""
+    info = api(token, "getChat", {"chat_id": configured_chat})
+    chat_id = info.get("id")
+    username = info.get("username")
+    if (info.get("type") != "channel" or type(chat_id) is not int or chat_id >= 0
+            or not isinstance(username, str) or username.casefold() != PRODUCTION_USERNAME):
+        raise ValueError("Unexpected production channel")
+    if configured_chat.startswith("@"):
+        if configured_chat[1:].casefold() != PRODUCTION_USERNAME:
+            raise ValueError("Unexpected configured channel username")
+    elif not re.fullmatch(r"-[0-9]+", configured_chat) or int(configured_chat) != chat_id:
+        raise ValueError("Configured channel ID mismatch")
+    bot = api(token, "getMe", {})
+    if bot.get("is_bot") is not True or not positive_id(bot.get("id")):
+        raise ValueError("Bot identity unavailable")
+    member = api(token, "getChatMember", {"chat_id": chat_id, "user_id": bot["id"]})
+    user = member.get("user")
+    if (not isinstance(user, dict) or type(user.get("id")) is not int
+            or user["id"] != bot["id"] or member.get("status") != "administrator"
+            or member.get("can_post_messages") is not True):
+        raise ValueError("Bot posting permission unavailable")
+    return chat_id
+
+def verify_public_catalog(expected, opener=None):
+    """Compare actual public Pages bytes with the reviewed committed catalog."""
+    if not isinstance(expected, bytes) or not 0 < len(expected) <= MAX_PUBLIC_CATALOG_BYTES:
+        raise ValueError("Invalid expected public catalog")
+    digest = hashlib.sha256(expected).hexdigest()
+    request = Request(PUBLIC_CATALOG_URL + "?revision=" + digest,
+                      headers={"Cache-Control": "no-cache", "Accept-Encoding": "identity"})
+    try:
+        transport = opener if opener is not None else build_opener(NoRedirect())
+        with transport.open(request, timeout=25) as response:
+            if response.status != 200 or response.geturl() != request.full_url:
+                raise ValueError("Unexpected public catalog response")
+            actual = response.read(MAX_PUBLIC_CATALOG_BYTES + 1)
+        if actual != expected:
+            raise ValueError("Public catalog does not match deployed revision")
+    except Exception:
+        raise RuntimeError("Public catalog readback not confirmed; no notification sent") from None
+
 def send(token, chat, text):
+    # The caller resolves the channel before reservation. Never send by alias.
+    if type(chat) is not int or chat == 0:
+        raise ValueError("Numeric Telegram destination required")
     result = api(token, "sendMessage", {"chat_id": chat, "text": text,
                  "link_preview_options": {"is_disabled": True}})
-    if not isinstance(result.get("message_id"), int):
-        raise RuntimeError("Telegram delivery confirmation missing")
+    target = result.get("chat")
+    if (not positive_id(result.get("message_id")) or not isinstance(target, dict)
+            or type(target.get("id")) is not int or target["id"] != chat
+            or result.get("text") != text):
+        raise RuntimeError("Telegram delivery confirmation missing or mismatched")
     return result["message_id"]
 
 def git(*args):
@@ -122,15 +179,22 @@ def deliver(state, slug, release, text, persist_fn, send_fn):
     record = state["apps"][slug]
     record["pending"] = release.copy()
     persist_fn(state, "Reserve Telegram release notification")
-    send_fn(text)
+    if not positive_id(send_fn(text)):
+        raise RuntimeError("Telegram delivery confirmation missing")
     record["last"] = release.copy()
     record["pending"] = None
     persist_fn(state, "Confirm Telegram release notification")
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["preview", "publish", "private-test"], default="preview")
+    parser.add_argument("--mode", choices=["preview", "publish", "private-test", "channel-check"], default="preview")
     args = parser.parse_args()
+    if args.mode == "channel-check":
+        token, chat = credentials("TELEGRAM_RELEASE_CHAT_ID")
+        production_destination(token, chat)
+        verify_public_catalog(CATALOG.read_bytes())
+        print("Production channel identity, bot posting rights and public catalog: PASS; no message sent")
+        return
     if args.mode == "private-test":
         token, chat = credentials("TELEGRAM_TEST_CHAT_ID")
         if not re.fullmatch(r"-?\d+", chat):
@@ -138,7 +202,9 @@ def main():
         info = api(token, "getChat", {"chat_id": chat})
         if info.get("type") != "private" and not (info.get("type") == "channel" and not info.get("username") and not info.get("active_usernames")):
             raise ValueError("Test destination must be a private chat or non-public channel")
-        send(token, chat, "Strážca Termínov TEST\n\n• Skúšobná správa – nejde o vydanie aplikácie.")
+        if type(info.get("id")) is not int or info["id"] != int(chat):
+            raise ValueError("Test destination ID mismatch")
+        send(token, info["id"], "Strážca Termínov TEST\n\n• Skúšobná správa – nejde o vydanie aplikácie.")
         print("Private test delivered")
         return
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
@@ -146,6 +212,7 @@ def main():
     if set(state["apps"]) != set(APPS):
         raise ValueError("Unexpected release state inventory")
     blocked = False
+    public_catalog_verified = False
     for slug in APPS:
         try:
             selected = candidate(catalog, state, slug)
@@ -174,10 +241,11 @@ def main():
             blocked = True
             continue
         token, chat = credentials("TELEGRAM_RELEASE_CHAT_ID")
-        info = api(token, "getChat", {"chat_id": chat})
-        if info.get("type") != "channel":
-            raise ValueError("Production destination must be a channel")
-        deliver(state, slug, release, text, persist, lambda message: send(token, chat, message))
+        if not public_catalog_verified:
+            verify_public_catalog(CATALOG.read_bytes())
+            public_catalog_verified = True
+        destination = production_destination(token, chat)
+        deliver(state, slug, release, text, persist, lambda message: send(token, destination, message))
         print(f"{slug}: delivery confirmed")
     if blocked:
         raise ValueError("One or more app releases held")

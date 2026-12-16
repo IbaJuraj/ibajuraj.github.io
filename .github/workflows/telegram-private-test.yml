@@ -1,14 +1,45 @@
 name: Telegram private test
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Read-only production channel check or marked private test
+        type: choice
+        options:
+          - channel-check
+          - private-test
+        default: channel-check
+        required: true
+      confirm:
+        description: Confirm selected operation
+        type: boolean
+        default: false
+        required: true
 permissions:
   contents: read
+concurrency:
+  group: portal-pages
+  cancel-in-progress: false
 jobs:
-  private-test:
-    if: github.ref == 'refs/heads/main' && vars.ENABLE_TELEGRAM_PRIVATE_TEST == 'true'
+  channel-check:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == true && inputs.mode == 'channel-check' && vars.ENABLE_TELEGRAM_RELEASES == 'false'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check production channel identity, bot posting rights and public catalog without sending
+        env:
+          TELEGRAM_RELEASE_BOT_TOKEN: ${{ secrets.TELEGRAM_RELEASE_BOT_TOKEN }}
+          TELEGRAM_RELEASE_CHAT_ID: ${{ secrets.TELEGRAM_RELEASE_CHAT_ID }}
+        run: python3 tools/telegram_release.py --mode channel-check
+  private-test:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == true && inputs.mode == 'private-test' && vars.ENABLE_TELEGRAM_PRIVATE_TEST == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Send marked test to private destination
         env:
           TELEGRAM_RELEASE_BOT_TOKEN: ${{ secrets.TELEGRAM_RELEASE_BOT_TOKEN }}
