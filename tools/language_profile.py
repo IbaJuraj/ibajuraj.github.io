@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Language configuration and readiness; no network, writes, translation or activation."""
 import json
+import hashlib
 import re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,9 @@ def load_profile(root=ROOT):
         raise ValueError("Slovak release source must remain explicit")
     if cfg["storefronts"]!={k:v["storefront"] for k,v in active.items()}:
         raise ValueError("Storefront projection differs from language profile")
+    fallback=cfg.get("privacyFallbacks",{})
+    if not isinstance(fallback,dict) or not set(fallback)<=set(active) or any(k in ("sk","en") or v!="en" for k,v in fallback.items()):
+        raise ValueError("Invalid privacy fallback configuration")
     for app in cfg["apps"]:
         ev=app.get("uiLanguageEvidence",{})
         if ev.get("status")=="source-inventory":
@@ -76,6 +80,10 @@ def web_readiness(root=ROOT):
     cfg=load_profile(root)
     en=json.loads((root/"locales/en.json").read_text(encoding="utf-8"))
     privacy_en=json.loads((root/"locales/privacy-en.json").read_text(encoding="utf-8"))
+    pending_reference=root/"tools/language-review/privacy-en.json"
+    pending_raw=pending_reference.read_bytes() if pending_reference.is_file() else None
+    pending_en=json.loads(pending_raw) if pending_raw is not None else privacy_en
+    pending_blob=(hashlib.sha1(b"blob "+str(len(pending_raw)).encode("ascii")+b"\0"+pending_raw).hexdigest() if pending_raw is not None else None)
     match=re.search(r"const data=(\{[^\n]*\});",(root/"link-i18n.js").read_text(encoding="utf-8"))
     if not match:raise ValueError("Auxiliary localization inventory unavailable")
     aux=json.loads(match.group(1))
@@ -98,12 +106,23 @@ def web_readiness(root=ROOT):
                     if set(data.get(section,{}))!=set(en[section]) or any(not isinstance(v,str) or not v.strip() for v in data.get(section,{}).values()):
                         missing.append("incomplete-"+section)
             else:missing.append("web-dictionary")
-            if privacy.is_file():
+            if lang in cfg.get("privacyFallbacks",{}):
+                # English public text is the approved operational fallback; a local
+                # draft must never be readable via the public locale filename.
+                if privacy.exists() or not (root/"locales/privacy-en.json").is_file() or "review" in privacy_en:
+                    missing.append("unsafe-privacy-fallback")
+            elif privacy.is_file():
                 data=json.loads(privacy.read_text(encoding="utf-8"))
-                if set(data.get("cards",{}))!=set(privacy_en["cards"]) or set(data.get("hero",{}))!=set(privacy_en["hero"]):
+                reference=pending_en if lang in pending else privacy_en
+                if lang in pending and pending_blob is not None:
+                    review=data.get("review",{})
+                    if (review.get("sourceBlob")!=pending_blob or review.get("status")!="draft" or
+                            review.get("translationApproved") is not False or review.get("privacyApproved") is not False):
+                        missing.append("privacy-draft-provenance")
+                if set(data.get("cards",{}))!=set(reference["cards"]) or set(data.get("hero",{}))!=set(reference["hero"]):
                     missing.append("privacy-structure")
                 else:
-                    for card,value in privacy_en["cards"].items():
+                    for card,value in reference["cards"].items():
                         actual=data["cards"][card]
                         if not actual.get("title") or any(len(actual.get(k,[]))!=len(value.get(k,[])) for k in ("paragraphs","items")):
                             missing.append("privacy-card-coverage");break
@@ -124,6 +143,9 @@ def validate(root=ROOT):
     match=re.search(r"^  const LANGUAGE_PROFILE = (\{[^\n]*\});$",(root/"i18n.js").read_text(encoding="utf-8"),re.M)
     if not match or json.loads(match.group(1))!=expected:
         raise ValueError("Browser language projection drift")
+    fallback=re.search(r"^  const PRIVACY_FALLBACK = (\{[^\n]*\});$",(root/"i18n.js").read_text(encoding="utf-8"),re.M)
+    if not fallback or set(json.loads(fallback.group(1)))!=set(cfg.get("privacyFallbacks",{})) or any(not v for v in json.loads(fallback.group(1)).values()):
+        raise ValueError("Privacy notice projection drift")
     readiness=web_readiness(root)
     for lang,r in readiness.items():
         if r["webStatus"]=="active" and r["missing"]:
@@ -138,4 +160,4 @@ def validate(root=ROOT):
 if __name__=="__main__":
     cfg=load_profile()
     print(json.dumps({"languages":validate(),"appUILanguageEvidence":{a["slug"]:a["uiLanguageEvidence"]["status"] for a in cfg["apps"]},
-                      "privacyApproved":False,"activationAuthorized":False},ensure_ascii=False,indent=2))
+                      "privacyApproved":False,"activationAuthorized":True},ensure_ascii=False,indent=2))

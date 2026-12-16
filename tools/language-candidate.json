@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "activationAuthorized": true,
+  "privacyApproved": false,
+  "storefronts": {
+    "es": "es",
+    "fr": "fr",
+    "hr": "hr",
+    "it": "it",
+    "nl": "nl",
+    "pt": "br",
+    "ro": "ro",
+    "ru": "ru"
+  },
+  "exactLocales": {
+    "sk": "sk",
+    "cs": "cs",
+    "en": "en-US",
+    "de": "de-DE",
+    "pl": "pl",
+    "hu": "hu",
+    "es": "es-ES",
+    "fr": "fr-FR",
+    "hr": "hr",
+    "it": "it",
+    "nl": "nl-NL",
+    "pt": "pt-BR",
+    "ro": "ro",
+    "ru": "ru"
+  },
+  "privacyFallback": "existing-public-en"
+}

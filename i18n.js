@@ -5,7 +5,8 @@
   const applyAppearance = () => {if(appearance==="auto")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=appearance;};
   applyAppearance();
   // Public projection of assets/appstore/config.json; validated by language_profile.py.
-  const LANGUAGE_PROFILE = {"sk":{"name":"Slovenčina","storefront":"sk","appleLanguage":"sk","autoLabel":"Automaticky"},"cs":{"name":"Čeština","storefront":"cz","appleLanguage":"cs","autoLabel":"Automaticky"},"en":{"name":"English","storefront":"us","appleLanguage":"en","autoLabel":"Automatic"},"de":{"name":"Deutsch","storefront":"de","appleLanguage":"de","autoLabel":"Automatisch"},"pl":{"name":"Polski","storefront":"pl","appleLanguage":"pl","autoLabel":"Automatycznie"},"hu":{"name":"Magyar","storefront":"hu","appleLanguage":"hu","autoLabel":"Automatikus"}};
+  const LANGUAGE_PROFILE = {"sk":{"name":"Slovenčina","storefront":"sk","appleLanguage":"sk","autoLabel":"Automaticky"},"cs":{"name":"Čeština","storefront":"cz","appleLanguage":"cs","autoLabel":"Automaticky"},"en":{"name":"English","storefront":"us","appleLanguage":"en","autoLabel":"Automatic"},"de":{"name":"Deutsch","storefront":"de","appleLanguage":"de","autoLabel":"Automatisch"},"pl":{"name":"Polski","storefront":"pl","appleLanguage":"pl","autoLabel":"Automatycznie"},"hu":{"name":"Magyar","storefront":"hu","appleLanguage":"hu","autoLabel":"Automatikus"},"es":{"name":"Español","storefront":"es","appleLanguage":"es","autoLabel":"Automático"},"fr":{"name":"Français","storefront":"fr","appleLanguage":"fr","autoLabel":"Automatique"},"hr":{"name":"Hrvatski","storefront":"hr","appleLanguage":"hr","autoLabel":"Automatski"},"it":{"name":"Italiano","storefront":"it","appleLanguage":"it","autoLabel":"Automatico"},"nl":{"name":"Nederlands","storefront":"nl","appleLanguage":"nl","autoLabel":"Automatisch"},"pt":{"name":"Português (Brasil)","storefront":"br","appleLanguage":"pt","autoLabel":"Automático"},"ro":{"name":"Română","storefront":"ro","appleLanguage":"ro","autoLabel":"Automat"},"ru":{"name":"Русский","storefront":"ru","appleLanguage":"ru","autoLabel":"Автоматически"}};
+  const PRIVACY_FALLBACK = {"es":"La política de privacidad aún no está disponible en español. A continuación puedes consultar la versión en inglés.","fr":"La politique de confidentialité n’est pas encore disponible en français. Vous pouvez consulter la version anglaise ci-dessous.","hr":"Pravila privatnosti još nisu dostupna na hrvatskom. U nastavku možete pročitati englesku verziju.","it":"L’informativa sulla privacy non è ancora disponibile in italiano. Puoi consultare la versione inglese qui sotto.","nl":"Het privacybeleid is nog niet beschikbaar in het Nederlands. Hieronder staat de Engelse versie.","pt":"A política de privacidade ainda não está disponível em português. Consulte a versão em inglês abaixo.","ro":"Politica de confidențialitate nu este încă disponibilă în limba română. Mai jos puteți consulta versiunea în engleză.","ru":"Политика конфиденциальности пока недоступна на русском языке. Ниже представлена английская версия."};
   const SUPPORTED = Object.fromEntries(Object.entries(LANGUAGE_PROFILE).map(([k,v])=>[k,v.name]));
   const SK_META = {
     siteTitle: "IbaJuraj Apps",
@@ -75,7 +76,7 @@
   const loadPrivacyLocale = async () => {
     if (!isPrivacyPage || currentLanguage === "sk") return;
     try {
-      const response = await fetch(`/locales/privacy-${currentLanguage}.json?v=portal3`, { cache: "no-store" });
+      const response = await fetch(`/locales/privacy-${Object.hasOwn(PRIVACY_FALLBACK,currentLanguage)?"en":currentLanguage}.json?v=portal3`, { cache: "no-store" });
       if (!response.ok) throw new Error("Privacy locale request failed");
       const loaded = await response.json();
       if (!loaded || typeof loaded !== "object" || !loaded.cards || typeof loaded.cards !== "object" || Object.prototype.hasOwnProperty.call(loaded,"review")) {
@@ -132,6 +133,18 @@
     const data = privacyLocale;
     if (!data) return;
 
+    if (Object.hasOwn(PRIVACY_FALLBACK,currentLanguage)) {
+      for (const selector of [".legal-hero", ".legal-grid", ".legal-updated"]) {
+        const part = document.querySelector(selector);
+        if (part) part.lang = "en";
+      }
+      const notice = document.createElement("p");
+      notice.id = "privacy-language-notice";
+      notice.className = "section legal-language-notice";
+      notice.lang = currentLanguage === "pt" ? "pt-BR" : currentLanguage;
+      notice.textContent = PRIVACY_FALLBACK[currentLanguage];
+      document.querySelector(".legal-hero")?.before(notice);
+    }
     const hero = data.hero || {};
     const eyebrow = document.querySelector(".legal-hero .eyebrow");
     const title = document.querySelector(".legal-hero h1");
@@ -187,7 +200,7 @@
 
   // Storefront links are selected from actual public catalog records by portal.js.
   // Without a catalog the original Slovak links remain; never infer app availability from UI language.
-  // The static notice is kept for no-JS and the current six-language public site.
+  // The static notice is kept for no-JS and no-JS access.
   // Remove only entries that have actually become part of this artifact's profile.
   const updatePendingSupport = () => {
     const details = document.getElementById("additional-support-languages");
@@ -232,8 +245,8 @@
       option.value = code;
       option.textContent = name;
       if(code==="auto"){
-        option.title=t("Automaticky (podľa zariadenia)");
-        option.setAttribute("aria-label",t("Automaticky (podľa zariadenia)"));
+        option.title=t("Automaticky (podľa jazyka zariadenia)");
+        option.setAttribute("aria-label",t("Automaticky (podľa jazyka zariadenia)"));
       }
       option.selected = code === preference;
       select.appendChild(option);
@@ -280,7 +293,7 @@
   const setCanonicalAlternates = () => {
     const basePath = location.pathname === "/index.html" ? "/" : location.pathname;
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
-    Object.keys(SUPPORTED).forEach((code) => {
+    Object.keys(SUPPORTED).filter(code => !isPrivacyPage || !Object.hasOwn(PRIVACY_FALLBACK,code)).forEach((code) => {
       const link = document.createElement("link");
       link.rel = "alternate";
       link.hreflang = code === "pt" ? "pt-BR" : code;
