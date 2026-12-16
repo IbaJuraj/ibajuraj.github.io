@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from urllib.error import HTTPError
 
 APPS = frozenset(("strazca-terminov","lexdrive","jurajcalc","penazenka-kariet"))
-LANGS = frozenset(("sk","cs","en","de","pl","hu"))
+LANGS = frozenset(("sk","cs","en","de","pl","hu","es","fr","hr","it","nl","pt","ro","ru"))
 STAGES = frozenset(("authorization","credential-config","credential-file","signer","catalog-read",
     "catalog-inventory","app-identity","public-release","version-list","version-selection",
     "localization-list","locale-inventory","locale-text","app-info","slovak-required","media-stage",

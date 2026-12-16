@@ -58,8 +58,8 @@ class Tests(unittest.TestCase):
             # Unapproved translations remain in the candidate source only.
             from language_profile import load_profile
             for lang,p in load_profile(ROOT)["languageProfile"].items():
-                if p["webStatus"]=="pending":
-                    self.assertFalse((out/f"locales/{lang}.json").exists())
+                if lang in load_profile(ROOT).get("privacyFallbacks",{}):
+                    self.assertTrue((out/f"locales/{lang}.json").exists())
                     self.assertFalse((out/f"locales/privacy-{lang}.json").exists())
             self.assertFalse((out/"locales/auxiliary-pending.json").exists())
     def test_freshness(self):

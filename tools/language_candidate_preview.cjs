@@ -1,4 +1,4 @@
-// Candidate-only browser projection: never writes runtime files, deploys or calls Apple/Telegram.
+// Production language browser test: synthetic catalog only; no external calls or deployment.
 const {chromium,webkit}=require("playwright");
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
@@ -7,22 +7,11 @@ const root="http://127.0.0.1:8765";
 const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
 const config=JSON.parse(read("assets/appstore/config.json"));
 const plan=JSON.parse(read("tools/language-candidate.json"));
-const aux=JSON.parse(read("locales/auxiliary-pending.json"));
-const pendingPrivacyTemplate=read("tools/language-review/privacy-source.html.txt");
-assert.equal(plan.activationAuthorized,false);
+const aux=JSON.parse(read("tools/language-review/auxiliary-pending.json"));
+assert.equal(plan.activationAuthorized,true);
 assert.equal(plan.privacyApproved,false);
 const languages=Object.keys(config.languageProfile);
 assert.equal(languages.length,14);
-const projection=Object.fromEntries(languages.map(l=>{
-  const p=config.languageProfile[l];
-  return [l,{name:p.name,storefront:p.storefront||plan.storefronts[l],appleLanguage:p.appleLanguage,autoLabel:p.autoLabel}];
-}));
-const override=s=>{
-  const re=/const LANGUAGE_PROFILE = (\{[^\n]*\});/;
-  assert(re.test(s));return s.replace(re,"const LANGUAGE_PROFILE = "+JSON.stringify(projection)+";");
-};
-const main=override(read("i18n.js"));
-const link=override(read("link-i18n.js")).replace(/const data=(\{[^\n]*\});/,(_,raw)=>"const data="+JSON.stringify({...JSON.parse(raw),...aux})+";");
 const catalog=JSON.parse(read("assets/appstore/catalog.json"));
 const calc=catalog.apps.jurajcalc,lex=catalog.apps.lexdrive;
 const fixture=(entry,langs)=>{
@@ -49,20 +38,11 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
       await ctx.route("**/*",route=>{
         const url=new URL(route.request().url());
         if(url.origin!==root)return route.abort();
-        if(url.pathname==="/privacy.html"&&Object.hasOwn(aux,url.searchParams.get("lang")))return route.fulfill({contentType:"text/html; charset=utf-8",body:pendingPrivacyTemplate});
-        // Only the isolated preview may project draft content into the rendering schema.
-        // The real runtime deliberately rejects any privacy dictionary with review metadata.
-        const match=url.pathname.match(/^\/locales\/privacy-([a-z]+)\.json$/);
-        if(match&&Object.hasOwn(aux,match[1])){
-          const draft=JSON.parse(read("locales/privacy-"+match[1]+".json"));
-          assert.equal(draft.review.status,"draft");
-          assert.equal(draft.review.translationApproved,false);
-          assert.equal(draft.review.privacyApproved,false);
-          const {review,...renderOnly}=draft;
-          return route.fulfill({json:renderOnly});
+        // Actual production UI and privacy assets are served without overrides.
+        if (/^\/locales\/privacy-([a-z]+)\.json$/.test(url.pathname)) {
+          const lang=url.pathname.match(/^\/locales\/privacy-([a-z]+)\.json$/)[1];
+          assert(!Object.hasOwn(config.privacyFallbacks,lang),"Draft privacy requested");
         }
-        if(url.pathname==="/i18n.js")return route.fulfill({contentType:"application/javascript",body:main});
-        if(url.pathname==="/link-i18n.js")return route.fulfill({contentType:"application/javascript",body:link});
         if(url.pathname==="/assets/appstore/catalog.json")return route.fulfill({json:catalog});
         return route.continue();
       });
@@ -85,7 +65,14 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
           if(route==="/privacy.html"){
             assert.equal(await p.locator(".legal-card").count(),9);
             if(l!=="sk"){
-              const expected=JSON.parse(read("locales/privacy-"+l+".json"));
+              const fallback=config.privacyFallbacks[l];
+              const expected=JSON.parse(read("locales/privacy-"+(fallback||l)+".json"));
+              assert.equal(await p.locator("#privacy-language-notice").count(),fallback?1:0);
+              if(fallback){
+                assert.equal(await p.locator(".legal-grid").getAttribute("lang"),"en");
+                assert.equal(await p.locator("#privacy-language-notice").getAttribute("lang"),tag(l));
+                assert((await p.locator("#privacy-language-notice").textContent()).length>25);
+              }
               assert.equal(await p.locator(".legal-hero h1").textContent(),expected.hero.title);
               const exact=await p.evaluate(cards=>Object.entries(cards).every(([id,c])=>{
                 const card=document.getElementById(id);
@@ -144,6 +131,6 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
       checks+=2;
       await ctx.close();
     }
-    console.log("14-language candidate browser checks passed: "+checks+" route checks; no production activation");
+    console.log("14-language release browser checks passed: "+checks+" route checks; production UI with synthetic metadata only");
   } finally {await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

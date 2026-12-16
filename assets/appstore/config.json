@@ -68,7 +68,15 @@
     "en": "us",
     "de": "de",
     "pl": "pl",
-    "hu": "hu"
+    "hu": "hu",
+    "es": "es",
+    "fr": "fr",
+    "hr": "hr",
+    "it": "it",
+    "nl": "nl",
+    "pt": "br",
+    "ro": "ro",
+    "ru": "ru"
   },
   "languageProfile": {
     "sk": {
@@ -128,74 +136,84 @@
     "es": {
       "name": "Español",
       "ascLocale": "es-ES",
-      "storefront": null,
+      "storefront": "es",
       "appleLanguage": "es",
       "autoLabel": "Automático",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     },
     "fr": {
       "name": "Français",
       "ascLocale": "fr-FR",
-      "storefront": null,
+      "storefront": "fr",
       "appleLanguage": "fr",
       "autoLabel": "Automatique",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     },
     "hr": {
       "name": "Hrvatski",
       "ascLocale": "hr",
-      "storefront": null,
+      "storefront": "hr",
       "appleLanguage": "hr",
       "autoLabel": "Automatski",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     },
     "it": {
       "name": "Italiano",
       "ascLocale": "it",
-      "storefront": null,
+      "storefront": "it",
       "appleLanguage": "it",
       "autoLabel": "Automatico",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     },
     "nl": {
       "name": "Nederlands",
       "ascLocale": "nl-NL",
-      "storefront": null,
+      "storefront": "nl",
       "appleLanguage": "nl",
       "autoLabel": "Automatisch",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     },
     "pt": {
       "name": "Português (Brasil)",
       "ascLocale": "pt-BR",
-      "storefront": null,
+      "storefront": "br",
       "appleLanguage": "pt",
       "autoLabel": "Automático",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     },
     "ro": {
       "name": "Română",
       "ascLocale": "ro",
-      "storefront": null,
+      "storefront": "ro",
       "appleLanguage": "ro",
       "autoLabel": "Automat",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     },
     "ru": {
       "name": "Русский",
       "ascLocale": "ru",
-      "storefront": null,
+      "storefront": "ru",
       "appleLanguage": "ru",
       "autoLabel": "Автоматически",
-      "webStatus": "pending",
-      "mappingEvidence": "calc-b66-pilot"
+      "webStatus": "active",
+      "mappingEvidence": "owner-approved-web-exact-asc-inventory"
     }
+  },
+  "privacyFallbacks": {
+    "es": "en",
+    "fr": "en",
+    "hr": "en",
+    "it": "en",
+    "nl": "en",
+    "pt": "en",
+    "ro": "en",
+    "ru": "en"
   }
 }

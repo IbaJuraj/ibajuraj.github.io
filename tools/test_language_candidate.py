@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the 14-language candidate without activating public locales or contacting Apple."""
+"""Check authorized web locales and unpublished privacy drafts without contacting Apple."""
 import json
 import re
 import unittest
@@ -17,14 +17,14 @@ class CandidateTests(unittest.TestCase):
     def setUp(self):
         self.config = load_profile(ROOT)
         self.plan = read("tools/language-candidate.json")
-        self.pending = {l for l,p in self.config["languageProfile"].items() if p["webStatus"] == "pending"}
+        self.pending = set(self.config["privacyFallbacks"])
 
-    def test_candidate_does_not_activate_public_surface(self):
-        self.assertIs(self.plan["activationAuthorized"], False)
+    def test_authorized_ui_activation_excludes_legal_drafts(self):
+        self.assertIs(self.plan["activationAuthorized"], True)
         self.assertIs(self.plan["privacyApproved"], False)
         self.assertEqual(len(self.config["languageProfile"]), 14)
         self.assertEqual(set(self.plan["storefronts"]), self.pending)
-        self.assertEqual(set(active_asc_languages(self.config)), {"sk","cs","en","de","pl","hu"})
+        self.assertEqual(set(active_asc_languages(self.config)), set(self.config["languageProfile"]))
         self.assertEqual(self.plan["exactLocales"], {k:v["ascLocale"] for k,v in self.config["languageProfile"].items()})
         self.assertEqual(self.plan["storefronts"]["pt"], "br")
         self.assertEqual(self.plan["exactLocales"]["pt"], "pt-BR")
@@ -32,7 +32,7 @@ class CandidateTests(unittest.TestCase):
         self.assertFalse(allowed("tools/language-review/privacy-en.json"))
         self.assertFalse(allowed("tools/language-review/privacy-source.html.txt"))
         for lang in self.pending:
-            self.assertFalse(allowed(f"locales/{lang}.json"))
+            self.assertTrue(allowed(f"locales/{lang}.json"))
             self.assertFalse(allowed(f"locales/privacy-{lang}.json"))
 
     def test_complete_dictionaries_and_unapproved_privacy(self):
@@ -44,7 +44,7 @@ class CandidateTests(unittest.TestCase):
             self.assertIn("Svoje údaje máte pod kontrolou.", d["strings"])
             self.assertNotIn("Vaše údaje. Vaša kontrola.", d["strings"])
             if lang in self.pending:
-                p=read(f"locales/privacy-{lang}.json")
+                p=read(f"tools/language-review/privacy-{lang}.json")
                 self.assertEqual(p["review"]["status"], "draft")
                 self.assertIs(p["review"]["privacyApproved"], False)
                 self.assertIs(p["review"]["translationApproved"], False)

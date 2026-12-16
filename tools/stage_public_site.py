@@ -26,6 +26,7 @@ STATIC = {
 STATIC.update(f"apps/{slug}/index.html" for slug in APPS)
 STATIC.update(f"locales/{prefix}{lang}.json" for prefix in ("", "privacy-")
               for lang in ("cs", "de", "en", "hu", "pl"))
+STATIC.update(f"locales/{lang}.json" for lang in ("es","fr","hr","it","nl","pt","ro","ru"))
 STATIC.update(f"assets/screenshots/{slug}-{i}.webp" for slug in APPS for i in (1, 2))
 APP_PATTERN = "(?:" + "|".join(APPS) + ")"
 
@@ -34,7 +35,7 @@ def allowed(path):
         return True
     if re.fullmatch(r"assets/appstore/verified-media/" + APP_PATTERN + r"/[0-9a-f]{64}\.(?:png|jpg|webp)", path):
         return True
-    if re.fullmatch(r"assets/appstore/media/" + APP_PATTERN + r"/(?:sk|cs|en|de|pl|hu)-[0-7]-[0-9a-f]{12}\.(?:jpg|png|webp)", path):
+    if re.fullmatch(r"assets/appstore/media/" + APP_PATTERN + r"/(?:sk|cs|en|de|pl|hu|es|fr|hr|it|nl|pt|ro|ru)-[0-7]-[0-9a-f]{12}\.(?:jpg|png|webp)", path):
         return True
     # Preserve the existing public legal endpoints, including staging and old
     # packages, without including upload instructions or unrelated project files.

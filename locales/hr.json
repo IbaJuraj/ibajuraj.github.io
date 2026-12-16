@@ -12,7 +12,7 @@
     "error": "Poruku nije bilo moguće poslati. Pokušajte ponovno."
   },
   "strings": {
-    "Verziu sa nepodarilo overiť; aktuálnosť overte v repozitári": "Nije moguće provjeriti verziju; provjerite aktualnu verziju u repozitoriju.",
+    "Verziu sa nepodarilo overiť; aktuálnosť overte v repozitári": "Verziju nije bilo moguće potvrditi. Najnoviju verziju provjerite u repozitoriju.",
     "Preskočiť na obsah": "Preskoči na sadržaj",
     "Hlavná navigácia": "Glavna navigacija",
     "IbaJuraj Apps – úvod": "IbaJuraj Apps – početna",
@@ -41,7 +41,7 @@
     "Spoločné princípy": "Zajednička načela",
     "Praktickosť bez zbytočnej zložitosti.": "Praktične funkcije bez nepotrebnih komplikacija.",
     "Praktickosť": "Praktičnost",
-    "Dôležité funkcie nájdete bez zbytočného hľadania.": "Važne funkcije pronađite bez nepotrebnog traženja.",
+    "Dôležité funkcie nájdete bez zbytočného hľadania.": "Brzo pronađite funkcije koje su vam važne.",
     "Zrozumiteľnosť": "Jasnoća",
     "Jasné texty, zrozumiteľné stavy a prehľadné ovládanie.": "Jasni tekstovi, razumljiva stanja i jednostavno upravljanje.",
     "Aplikácie sú navrhnuté tak, aby údaje zostávali podľa možnosti v zariadení alebo v používateľových službách Apple.": "Aplikacije su osmišljene tako da podaci, kad god je moguće, ostanu na uređaju ili u korisnikovim Appleovim uslugama.",
@@ -154,7 +154,7 @@
     "Kde nájdem históriu najazdených kilometrov?": "Gdje mogu pronaći povijest prijeđenih kilometara?",
     "Otvorte detail vozidla a časť tachometra.": "Otvorite detalje vozila i odjeljak brojača kilometara.",
     "Ako nahlásim nesprávny právny údaj?": "Kako prijaviti netočne pravne informacije?",
-    "Vo formulári vyberte Lex Drive a nesprávny údaj alebo obsah. Uveďte ustanovenie bez osobných údajov.": "U obrascu odaberite Lex Drive i netočan podatak ili sadržaj. Navedite pravnu odredbu bez osobnih podataka.",
+    "Vo formulári vyberte Lex Drive a nesprávny údaj alebo obsah. Uveďte ustanovenie bez osobných údajov.": "U obrascu odaberite Lex Drive, zatim „Netočan podatak ili sadržaj”. Navedite pravnu odredbu bez osobnih podataka.",
     "Kde nájdem výpočty percent?": "Gdje su izračuni postotaka?",
     "Kalkulačka 2v1 má samostatnú časť na výpočty percent a zliav.": "Kalkulačka 2v1 ima zaseban odjeljak za postotke i popuste.",
     "Ako zdieľam vernostnú kartu?": "Kako podijeliti karticu vjernosti?",

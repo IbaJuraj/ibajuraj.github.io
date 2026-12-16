@@ -12,7 +12,7 @@
     "error": "Mesajul nu a putut fi trimis. Încercați din nou."
   },
   "strings": {
-    "Verziu sa nepodarilo overiť; aktuálnosť overte v repozitári": "Versiunea nu a putut fi verificată; consultați depozitul pentru versiunea actuală.",
+    "Verziu sa nepodarilo overiť; aktuálnosť overte v repozitári": "Versiunea nu a putut fi verificată. Consultați depozitul GitHub pentru cea mai recentă versiune.",
     "Preskočiť na obsah": "Salt la conținut",
     "Hlavná navigácia": "Navigare principală",
     "IbaJuraj Apps – úvod": "IbaJuraj Apps – acasă",
@@ -43,7 +43,7 @@
     "Praktickosť": "Utilitate",
     "Dôležité funkcie nájdete bez zbytočného hľadania.": "Găsiți funcțiile importante fără căutări inutile.",
     "Zrozumiteľnosť": "Claritate",
-    "Jasné texty, zrozumiteľné stavy a prehľadné ovládanie.": "Texte clare, stări ușor de înțeles și comenzi simple.",
+    "Jasné texty, zrozumiteľné stavy a prehľadné ovládanie.": "Texte clare, informații ușor de înțeles și comenzi intuitive.",
     "Aplikácie sú navrhnuté tak, aby údaje zostávali podľa možnosti v zariadení alebo v používateľových službách Apple.": "Aplicațiile sunt concepute astfel încât datele să rămână, pe cât posibil, pe dispozitiv sau în serviciile Apple ale utilizatorului.",
     "Spoľahlivosť": "Fiabilitate",
     "Aplikácie vyvíjame postupne a každú verziu pred vydaním kontrolujeme.": "Dezvoltăm aplicațiile treptat și verificăm fiecare versiune înainte de publicare.",
@@ -154,7 +154,7 @@
     "Kde nájdem históriu najazdených kilometrov?": "Unde găsesc istoricul kilometrajului?",
     "Otvorte detail vozidla a časť tachometra.": "Deschideți detaliile vehiculului și secțiunea odometrului.",
     "Ako nahlásim nesprávny právny údaj?": "Cum raportez informații juridice incorecte?",
-    "Vo formulári vyberte Lex Drive a nesprávny údaj alebo obsah. Uveďte ustanovenie bez osobných údajov.": "Selectați Lex Drive și informație sau conținut incorect în formular. Indicați prevederea legală fără date personale.",
+    "Vo formulári vyberte Lex Drive a nesprávny údaj alebo obsah. Uveďte ustanovenie bez osobných údajov.": "În formular, alegeți Lex Drive, apoi opțiunea „Informație sau conținut incorect”. Indicați prevederea legală, fără date personale.",
     "Kde nájdem výpočty percent?": "Unde găsesc calculele procentuale?",
     "Kalkulačka 2v1 má samostatnú časť na výpočty percent a zliav.": "Kalkulačka 2v1 are o secțiune separată pentru procente și reduceri.",
     "Ako zdieľam vernostnú kartu?": "Cum partajez un card de fidelitate?",

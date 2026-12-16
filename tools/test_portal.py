@@ -40,7 +40,7 @@ class Tests(unittest.TestCase):
     def test_catalog(self):
         cfg=json.loads((ROOT/"assets/appstore/config.json").read_text())
         self.assertEqual({a["id"] for a in cfg["apps"]},{6779741336,6794546464,6777232702,6779166726})
-        self.assertEqual(set(cfg["storefronts"]),{"sk","cs","en","de","pl","hu"})
+        self.assertEqual(set(cfg["storefronts"]),set(cfg["languageProfile"]))
         home=(ROOT/"index.html").read_text()
         self.assertNotIn('data-gallery=',home)
         for app in cfg["apps"]:
@@ -514,17 +514,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(set(report),set(cfg["languageProfile"]))
         self.assertEqual(len(report),14)
         self.assertEqual(active_asc_languages(cfg),LANGUAGES)
-        pending={lang for lang,r in report.items() if r["webStatus"]=="pending"}
-        self.assertEqual(pending,{"es","fr","hr","it","nl","pt","ro","ru"})
-        self.assertTrue(all(not report[lang]["missing"] for lang in pending))
-        for lang in pending:
-            draft=json.loads((ROOT/f"locales/privacy-{lang}.json").read_text(encoding="utf-8"))
+        self.assertTrue(all(r["webStatus"]=="active" and not r["missing"] for r in report.values()))
+        self.assertEqual(set(cfg["privacyFallbacks"]),{"es","fr","hr","it","nl","pt","ro","ru"})
+        for lang,target in cfg["privacyFallbacks"].items():
+            self.assertEqual(target,"en")
+            self.assertFalse((ROOT/f"locales/privacy-{lang}.json").exists())
+            draft=json.loads((ROOT/f"tools/language-review/privacy-{lang}.json").read_text(encoding="utf-8"))
             self.assertEqual(draft["review"]["status"],"draft")
             self.assertIs(draft["review"]["privacyApproved"],False)
             self.assertIs(draft["review"]["translationApproved"],False)
-        self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
         self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
-        self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
+        self.assertEqual(cfg["languageProfile"]["pt"]["storefront"],"br")
         for a in cfg["apps"]:
             if a["slug"]=="jurajcalc":
                 self.assertEqual(set(a["uiLanguageEvidence"]["languages"]),set(report))
@@ -533,10 +533,10 @@ class Tests(unittest.TestCase):
         from language_profile import observed_locale_inventory
         def row(code):return {"type":"appStoreVersionLocalizations","attributes":{"locale":code}}
         result=observed_locale_inventory([row(x) for x in ("sk","en-US","pt-BR","es-ES","ja","pt-PT")])
-        self.assertEqual(result["observedActive"],["en","sk"])
-        self.assertEqual(result["observedPendingWeb"],["es","pt"])
+        self.assertEqual(result["observedActive"],["en","es","pt","sk"])
+        self.assertEqual(result["observedPendingWeb"],[])
         self.assertEqual(result["unmappedASC"],["ja","pt-PT"])
-        self.assertNotIn("pt",LANGUAGES)
+        self.assertEqual(LANGUAGES["pt"],"pt-BR")
         for codes in (["sk","sk"],["es-ES","es-ES"],["<script>"],[None]):
             with self.assertRaises(ValueError):
                 observed_locale_inventory([row(x) for x in codes])
@@ -551,7 +551,7 @@ class Tests(unittest.TestCase):
         for page in (home,support):
             self.assertIn(POLICY_KEYS[1],page)
             self.assertIn(POLICY_KEYS[2],page)
-        pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
+        pending=set(cfg["privacyFallbacks"]) # no-JS support cards remain accessible
         import re
         self.assertEqual(set(re.findall(r'data-support-language="([a-z]+)"',support)),pending)
         self.assertIn('lang="pt-BR" data-fixed-language',support)
@@ -562,40 +562,34 @@ class Tests(unittest.TestCase):
             self.assertTrue(all(strings.get(key) and strings[key]!=key for key in POLICY_KEYS[:4]))
 
 
-    def test_pending_web_and_auxiliary_dictionaries_complete_but_inactive(self):
+    def test_active_web_and_auxiliary_dictionaries_with_private_legal_drafts(self):
         from language_profile import load_profile, active_asc_languages, POLICY_KEYS
         from stage_public_site import allowed
         import re
         cfg=load_profile(ROOT)
-        pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
         en=json.loads((ROOT/"locales/en.json").read_text(encoding="utf-8"))
-        aux=json.loads((ROOT/"locales/auxiliary-pending.json").read_text(encoding="utf-8"))
         runtime_text=(ROOT/"link-i18n.js").read_text(encoding="utf-8")
         runtime=json.loads(re.search(r"const data=(\{[^\n]*\});",runtime_text).group(1))
-        self.assertEqual(set(aux),pending)
-        self.assertFalse(set(runtime)&pending)
         self.assertEqual(set(runtime),set(active_asc_languages(cfg))-{"sk"})
         self.assertFalse(allowed("locales/auxiliary-pending.json"))
-        for lang in pending:
+        for lang in cfg["privacyFallbacks"]:
             with self.subTest(lang=lang):
                 d=json.loads((ROOT/f"locales/{lang}.json").read_text(encoding="utf-8"))
                 self.assertEqual(set(d),set(en))
                 for section in ("meta","strings"):
                     self.assertEqual(set(d[section]),set(en[section]))
                     self.assertTrue(all(isinstance(v,str) and v.strip() for v in d[section].values()))
-                self.assertEqual(d["meta"]["siteTitle"],"IbaJuraj Apps")
                 self.assertTrue(all(d["strings"][key]!=key for key in POLICY_KEYS))
-                for k,entry in aux[lang].items():
+                for k,entry in runtime[lang].items():
                     self.assertEqual(set(entry),set(runtime["en"][k]))
                     self.assertTrue(all(isinstance(v,str) and v.strip() for v in entry.values()))
-                self.assertFalse(allowed(f"locales/{lang}.json"))
+                self.assertTrue(allowed(f"locales/{lang}.json"))
                 self.assertFalse(allowed(f"locales/privacy-{lang}.json"))
-                self.assertIsNone(cfg["languageProfile"][lang]["storefront"])
+                self.assertFalse(allowed(f"tools/language-review/privacy-{lang}.json"))
         self.assertEqual(len(en["strings"]),158)
         self.assertEqual(len(en["meta"]),10)
         self.assertEqual(sum(len(x) for x in runtime["en"].values()),24)
         self.assertEqual(json.loads((ROOT/"locales/pt.json").read_text())["meta"]["ogLocale"],"pt_BR")
-
 
     def test_cloud_acceptance_evidence_is_current_and_redacted(self):
         import copy

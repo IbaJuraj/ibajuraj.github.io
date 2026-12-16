@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "activationAuthorized": false,
+  "activationAuthorized": true,
   "privacyApproved": false,
   "storefronts": {
     "es": "es",
@@ -27,5 +27,6 @@
     "pt": "pt-BR",
     "ro": "ro",
     "ru": "ru"
-  }
+  },
+  "privacyFallback": "existing-public-en"
 }
