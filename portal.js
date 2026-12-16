@@ -52,6 +52,36 @@
     candidate.onload=()=>{if(renderGeneration===generation&&candidate.naturalWidth===item.width&&candidate.naturalHeight===item.height)icon.src="/"+item.path;};
     candidate.src="/"+item.path;
   }
+  // Apple-reported app languages are distinct from web and ASC text locales.
+  const languageFlags={"sk":"🇸🇰","cs":"🇨🇿","en":"🇬🇧","de":"🇩🇪","pl":"🇵🇱","hu":"🇭🇺","es":"🇪🇸","fr":"🇫🇷","hr":"🇭🇷","it":"🇮🇹","nl":"🇳🇱","pt":"🇧🇷","ro":"🇷🇴","ru":"🇷🇺","pt-br":"🇧🇷","pt-pt":"🇵🇹","en-us":"🇺🇸","en-gb":"🇬🇧"};
+  function renderAppLanguages(root,r,heading){
+    if(!heading)return;
+    let box=root.querySelector("[data-app-languages]");
+    if(!box){box=el("div",undefined,"app-languages");box.dataset.appLanguages="";heading.insertAdjacentElement("afterend",box);}
+    box.replaceChildren();
+    const evidence=r.entry.reportedAppLanguages;
+    const valid=evidence?.source==="public-app-store"&&evidence.version===r.data.version&&evidence.date===r.data.date&&Array.isArray(evidence.codes)&&evidence.codes.length>0&&evidence.codes.length<=80&&evidence.codes.every(c=>typeof c==="string"&&/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/.test(c));
+    if(!valid){box.append(el("span",tr("Jazyky aplikácie: údaj nie je dostupný"),"app-language-unknown"));return;}
+    box.append(el("span",tr("Jazyky aplikácie (App Store)")+":","app-language-label"));
+    let names;
+    try{names=new Intl.DisplayNames([lang()==="pt"?"pt-BR":lang()],{type:"language"});}catch(_){}
+    const list=el("span",undefined,"app-language-flags");
+    const codes=[...new Set(evidence.codes)].sort((a,b)=>a==="sk"?-1:b==="sk"?1:a.localeCompare(b));
+    for(const code of codes){
+      let name=code;try{name=names?.of(code)||code;}catch(_){}
+      const flag=languageFlags[code];
+      const item=el("span",flag||code.toUpperCase(),"app-language-flag");
+      item.title=name;item.setAttribute("role","img");item.setAttribute("aria-label",name);
+      // The enclosing home card is a link; no nested interactive control.
+      list.append(item);
+    }
+    box.append(list);
+    if(root.matches("[data-product]")){
+      const detail=el("span",undefined,"app-language-names");
+      detail.textContent=codes.map(c=>{try{return names?.of(c)||c;}catch(_){return c;}}).join(" · ");
+      box.append(detail);
+    }
+  }
   const date = value => {const d=new Date(value);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat(lang()==="pt"?"pt-BR":lang(),{dateStyle:"medium",timeZone:"UTC"}).format(d):"";};
   const label = r => [tr("Verzia")+" "+r.data.version,date(r.data.date),r.actual!==lang()?tr("Údaje z iného obchodu App Store")+" ("+storefrontFor(r.actual)+")":""].filter(Boolean).join(" · ");
   function render(){
@@ -63,6 +93,7 @@
       if(r){
         updateIcon(root,slug,r,renderGeneration);
         const heading=root.querySelector("h3");if(heading)heading.textContent=nameFor(r.entry,r.data);
+        renderAppLanguages(root,r,heading);
       }
     });
     document.querySelectorAll("[data-product]").forEach(root=>{
@@ -70,6 +101,7 @@
       const {data}=r;
       const title=nameFor(r.entry,data),heading=root.querySelector("h1");
       if(heading)heading.textContent=title;
+      renderAppLanguages(root,r,heading);
       document.title=title+" – IbaJuraj Apps";
       const ogTitle=document.querySelector('meta[property="og:title"]');if(ogTitle)ogTitle.content=document.title;
       updateIcon(root,slug,r,renderGeneration);

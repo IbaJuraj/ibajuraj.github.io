@@ -3,7 +3,7 @@ import json, unittest, tempfile, hashlib
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from sync_appstore import entry_from, apple_image
+from sync_appstore import entry_from, apple_image, reported_languages
 from publication_guidelines import warnings_for, report_for, RULES
 from asc_catalog_sync import refresh
 from asc_localization_preview import published_version, select_localizations, current_public, preview, PUBLIC_IDS, LANGUAGES, scope_for, raw_es256
@@ -29,6 +29,14 @@ class Tests(unittest.TestCase):
             parser.feed((ROOT / filename).read_text(encoding="utf-8"))
             self.assertIn("https://t.me/IbaJurajAppsNews", parser.refs)
             self.assertNotIn("https://t.me/IbaJurajAppsNovinky", parser.refs)
+    def test_reported_app_languages(self):
+        stamp={"version":"1.0","date":"2026-12-01T00:00:00Z"}
+        self.assertEqual(reported_languages({"languageCodesISO2A":["SK","EN","PT_BR","SK"]},stamp),
+                         {"source":"public-app-store",**stamp,"codes":["en","pt-br","sk"]})
+        for invalid in (None,[],["<script>"],["SK",None],"SK",["x"]):
+            self.assertIsNone(reported_languages({"languageCodesISO2A":invalid},stamp))
+        self.assertIsNone(reported_languages({"locale":"sk"},stamp))
+
     def test_catalog(self):
         cfg=json.loads((ROOT/"assets/appstore/config.json").read_text())
         self.assertEqual({a["id"] for a in cfg["apps"]},{6779741336,6794546464,6777232702,6779166726})
@@ -578,7 +586,7 @@ class Tests(unittest.TestCase):
                 self.assertFalse(allowed(f"locales/{lang}.json"))
                 self.assertFalse(allowed(f"locales/privacy-{lang}.json"))
                 self.assertIsNone(cfg["languageProfile"][lang]["storefront"])
-        self.assertEqual(len(en["strings"]),156)
+        self.assertEqual(len(en["strings"]),158)
         self.assertEqual(len(en["meta"]),10)
         self.assertEqual(sum(len(x) for x in runtime["en"].values()),24)
         self.assertEqual(json.loads((ROOT/"locales/pt.json").read_text())["meta"]["ogLocale"],"pt_BR")
