@@ -72,7 +72,12 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
                   const actual=[...card.querySelectorAll(selector)];
                   return actual.length===values.length&&actual.every((n,i)=>{
                     const ref=document.createElement("div");ref.innerHTML=values[i];
-                    return n.textContent===ref.textContent&&JSON.stringify([...n.querySelectorAll("a")].map(a=>a.getAttribute("href")))===JSON.stringify([...ref.querySelectorAll("a")].map(a=>a.getAttribute("href")));
+                    const expectedLinks=[...ref.querySelectorAll("a")].map(a=>{
+                      const url=new URL(a.getAttribute("href"),location.href);
+                      if(url.origin===location.origin)url.searchParams.set("lang",new URL(location.href).searchParams.get("lang"));
+                      return url.href;
+                    });
+                    return n.textContent===ref.textContent&&JSON.stringify([...n.querySelectorAll("a")].map(a=>a.href))===JSON.stringify(expectedLinks);
                   });
                 };
                 return card&&same("p",c.paragraphs||[])&&same("li",c.items||[]);
