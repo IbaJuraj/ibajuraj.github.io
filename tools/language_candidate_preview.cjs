@@ -31,6 +31,11 @@ const fixture=(entry,langs)=>{
   entry.verifiedLocalizations=Object.fromEntries(langs.map(l=>[l,{[stamp.version]:{source:"app-store-connect",language:l,version:stamp.version,date:stamp.date,notes:"Candidate fixture "+l,description:"Candidate description "+l}}]));
 };
 fixture(calc,languages);fixture(lex,["sk"]);
+for(const entry of Object.values(catalog.apps))delete entry.reportedAppLanguages;
+const languageEvidence=(entry,codes)=>({source:"public-app-store",version:entry.locales.sk.version,date:entry.locales.sk.date,codes});
+calc.reportedAppLanguages=languageEvidence(calc,languages);
+lex.reportedAppLanguages=languageEvidence(lex,["sk"]);
+catalog.apps["strazca-terminov"].reportedAppLanguages={...languageEvidence(catalog.apps["strazca-terminov"],["sk","en"]),version:"stale"};
 const tag=l=>l==="pt"?"pt-BR":l;
 const engine=process.env.PORTAL_BROWSER==="webkit"?webkit:chromium;
 const paths=["/","/apps/strazca-terminov/","/apps/lexdrive/","/apps/jurajcalc/","/apps/penazenka-kariet/","/news.html","/support.html","/privacy.html","/404.html"];
@@ -100,6 +105,21 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
               }),expected.cards);
               assert(exact,"Privacy paragraphs or links missing: "+l);
             }
+          }
+          if(route==="/"){
+            await p.waitForFunction(()=>document.querySelectorAll(".catalog-card [data-app-languages]").length===4);
+            for(const [slug,count] of [["jurajcalc",14],["lexdrive",1],["strazca-terminov",0],["penazenka-kariet",0]]){
+              const card=p.locator(".catalog-card").filter({has:p.locator('[data-version="'+slug+'"]')});
+              assert.equal(await card.locator(".app-language-flag").count(),count);
+              if(!count)assert.equal(await card.locator(".app-language-unknown").count(),1);
+            }
+          }
+          if(route.startsWith("/apps/")){
+            await p.locator("[data-app-languages]").waitFor({state:"visible"});
+            const expected=route.includes("jurajcalc")?14:route.includes("lexdrive")?1:0;
+            assert.equal(await p.locator(".app-language-flag").count(),expected);
+            if(expected)assert((await p.locator(".app-language-names").textContent()).length>0);
+            else assert.equal(await p.locator(".app-language-unknown").count(),1);
           }
           if(route==="/apps/jurajcalc/"){
             await p.waitForFunction(s=>document.querySelector("[data-release-notes]")?.textContent===s,"Candidate fixture "+l);

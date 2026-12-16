@@ -167,6 +167,8 @@
     "Obsah je dostupný iba v slovenčine.": "Content available in Slovak only.",
     "Screenshoty z App Store": "App Store screenshots",
     "Screenshoty z App Store – slovenská lokalizácia": "App Store screenshots – Slovak localization",
-    "Ukážkové obrázky webu obsahujú ukážkové údaje; jazyk nemusí zodpovedať zvolenému jazyku.": "Website sample images contain demonstration data; their language may differ from the selected language."
+    "Ukážkové obrázky webu obsahujú ukážkové údaje; jazyk nemusí zodpovedať zvolenému jazyku.": "Website sample images contain demonstration data; their language may differ from the selected language.",
+    "Jazyky aplikácie (App Store)": "App languages (App Store)",
+    "Jazyky aplikácie: údaj nie je dostupný": "App languages: information unavailable"
   }
 }

@@ -27,6 +27,17 @@ def apple_image(p):
 def text_field(value, limit):
     return value[:limit] if isinstance(value,str) else ""
 
+# Public Apple lookup reports bundle language codes, not storefront copy.
+# Preserve unfamiliar valid codes, and never infer a language from a storefront.
+def reported_languages(row, release):
+    values=row.get("languageCodesISO2A")
+    if not isinstance(values,list) or not 1<=len(values)<=80:
+        return None
+    if any(not isinstance(v,str) or not re.fullmatch(r"[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8}){0,2}",v) for v in values):
+        return None
+    codes=sorted(set(v.replace("_","-").lower() for v in values))
+    return {"source":"public-app-store","version":release["version"],"date":release["date"],"codes":codes}
+
 def entry_from(row, previous, image_paths):
     version=text_field(row.get("version"),80).strip()
     date=text_field(row.get("currentVersionReleaseDate"),64)
@@ -101,6 +112,12 @@ def main():
                     if lang=="sk":
                         observed[slug]=stamp(app["id"],candidate)
                     entry["locales"][lang]=candidate
+                    if lang=="sk":
+                        language_record=reported_languages(row,candidate)
+                        if language_record is None:
+                            entry.pop("reportedAppLanguages",None)
+                        else:
+                            entry["reportedAppLanguages"]=language_record
                     seen+=1
                 except Exception as exc:
                     print("App entry unavailable; retaining cache:",slug,lang,type(exc).__name__,file=sys.stderr)
