@@ -125,6 +125,27 @@
         }
       },
       "name": "Kalkulačka 2v1",
+      "reportedAppLanguages": {
+        "codes": [
+          "cs",
+          "de",
+          "en",
+          "es",
+          "fr",
+          "hr",
+          "hu",
+          "it",
+          "nl",
+          "pl",
+          "pt",
+          "ro",
+          "ru",
+          "sk"
+        ],
+        "date": "2026-12-04T13:50:39Z",
+        "source": "public-app-store",
+        "version": "1.15.0"
+      },
       "verifiedLocalizations": {
         "cs": {
           "1.14.0": {
@@ -753,6 +774,19 @@
         }
       },
       "name": "Peňaženka Kariet",
+      "reportedAppLanguages": {
+        "codes": [
+          "cs",
+          "de",
+          "en",
+          "hu",
+          "pl",
+          "sk"
+        ],
+        "date": "2026-09-17T14:42:59Z",
+        "source": "public-app-store",
+        "version": "1.5.4"
+      },
       "verifiedLocalizations": {
         "cs": {
           "1.5.4": {
@@ -1092,6 +1126,16 @@
         }
       },
       "name": "Strážca Termínov",
+      "reportedAppLanguages": {
+        "codes": [
+          "cs",
+          "en",
+          "sk"
+        ],
+        "date": "2026-11-28T23:45:52Z",
+        "source": "public-app-store",
+        "version": "1.62.0"
+      },
       "verifiedLocalizations": {
         "sk": {
           "1.61.0": {
