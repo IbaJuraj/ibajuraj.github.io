@@ -29,6 +29,8 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(self.plan["storefronts"]["pt"], "br")
         self.assertEqual(self.plan["exactLocales"]["pt"], "pt-BR")
         self.assertFalse(allowed("tools/language-candidate.json"))
+        self.assertFalse(allowed("tools/language-review/privacy-en.json"))
+        self.assertFalse(allowed("tools/language-review/privacy-source.html.txt"))
         for lang in self.pending:
             self.assertFalse(allowed(f"locales/{lang}.json"))
             self.assertFalse(allowed(f"locales/privacy-{lang}.json"))

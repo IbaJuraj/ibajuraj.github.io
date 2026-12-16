@@ -8,6 +8,7 @@ const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
 const config=JSON.parse(read("assets/appstore/config.json"));
 const plan=JSON.parse(read("tools/language-candidate.json"));
 const aux=JSON.parse(read("locales/auxiliary-pending.json"));
+const pendingPrivacyTemplate=read("tools/language-review/privacy-source.html.txt");
 assert.equal(plan.activationAuthorized,false);
 assert.equal(plan.privacyApproved,false);
 const languages=Object.keys(config.languageProfile);
@@ -43,6 +44,7 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
       await ctx.route("**/*",route=>{
         const url=new URL(route.request().url());
         if(url.origin!==root)return route.abort();
+        if(url.pathname==="/privacy.html"&&Object.hasOwn(aux,url.searchParams.get("lang")))return route.fulfill({contentType:"text/html; charset=utf-8",body:pendingPrivacyTemplate});
         if(url.pathname==="/i18n.js")return route.fulfill({contentType:"application/javascript",body:main});
         if(url.pathname==="/link-i18n.js")return route.fulfill({contentType:"application/javascript",body:link});
         if(url.pathname==="/assets/appstore/catalog.json")return route.fulfill({json:catalog});
@@ -61,7 +63,22 @@ const fake=Buffer.from(JSON.stringify({v:1,s:"Demo",n:"Demo card",p:"00000000987
           assert.equal(await p.locator("#site-language option").count(),15);
           if(route==="/privacy.html"){
             assert.equal(await p.locator(".legal-card").count(),9);
-            if(l!=="sk")assert.equal(await p.locator(".legal-hero h1").textContent(),JSON.parse(read("locales/privacy-"+l+".json")).hero.title);
+            if(l!=="sk"){
+              const expected=JSON.parse(read("locales/privacy-"+l+".json"));
+              assert.equal(await p.locator(".legal-hero h1").textContent(),expected.hero.title);
+              const exact=await p.evaluate(cards=>Object.entries(cards).every(([id,c])=>{
+                const card=document.getElementById(id);
+                const same=(selector,values)=>{
+                  const actual=[...card.querySelectorAll(selector)];
+                  return actual.length===values.length&&actual.every((n,i)=>{
+                    const ref=document.createElement("div");ref.innerHTML=values[i];
+                    return n.textContent===ref.textContent&&JSON.stringify([...n.querySelectorAll("a")].map(a=>a.getAttribute("href")))===JSON.stringify([...ref.querySelectorAll("a")].map(a=>a.getAttribute("href")));
+                  });
+                };
+                return card&&same("p",c.paragraphs||[])&&same("li",c.items||[]);
+              }),expected.cards);
+              assert(exact,"Privacy paragraphs or links missing: "+l);
+            }
           }
           if(route==="/apps/jurajcalc/"){
             await p.waitForFunction(s=>document.querySelector("[data-release-notes]")?.textContent===s,"Candidate fixture "+l);

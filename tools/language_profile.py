@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Language configuration and readiness; no network, writes, translation or activation."""
 import json
+import hashlib
 import re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,6 +77,10 @@ def web_readiness(root=ROOT):
     cfg=load_profile(root)
     en=json.loads((root/"locales/en.json").read_text(encoding="utf-8"))
     privacy_en=json.loads((root/"locales/privacy-en.json").read_text(encoding="utf-8"))
+    pending_reference=root/"tools/language-review/privacy-en.json"
+    pending_raw=pending_reference.read_bytes() if pending_reference.is_file() else None
+    pending_en=json.loads(pending_raw) if pending_raw is not None else privacy_en
+    pending_blob=(hashlib.sha1(b"blob "+str(len(pending_raw)).encode("ascii")+b"\0"+pending_raw).hexdigest() if pending_raw is not None else None)
     match=re.search(r"const data=(\{[^\n]*\});",(root/"link-i18n.js").read_text(encoding="utf-8"))
     if not match:raise ValueError("Auxiliary localization inventory unavailable")
     aux=json.loads(match.group(1))
@@ -100,10 +105,16 @@ def web_readiness(root=ROOT):
             else:missing.append("web-dictionary")
             if privacy.is_file():
                 data=json.loads(privacy.read_text(encoding="utf-8"))
-                if set(data.get("cards",{}))!=set(privacy_en["cards"]) or set(data.get("hero",{}))!=set(privacy_en["hero"]):
+                reference=pending_en if lang in pending else privacy_en
+                if lang in pending and pending_blob is not None:
+                    review=data.get("review",{})
+                    if (review.get("sourceBlob")!=pending_blob or review.get("status")!="draft" or
+                            review.get("translationApproved") is not False or review.get("privacyApproved") is not False):
+                        missing.append("privacy-draft-provenance")
+                if set(data.get("cards",{}))!=set(reference["cards"]) or set(data.get("hero",{}))!=set(reference["hero"]):
                     missing.append("privacy-structure")
                 else:
-                    for card,value in privacy_en["cards"].items():
+                    for card,value in reference["cards"].items():
                         actual=data["cards"][card]
                         if not actual.get("title") or any(len(actual.get(k,[]))!=len(value.get(k,[])) for k in ("paragraphs","items")):
                             missing.append("privacy-card-coverage");break
