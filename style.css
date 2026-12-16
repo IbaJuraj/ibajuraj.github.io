@@ -797,3 +797,6 @@ p { line-height: 1.54; }
 
 /* Deep links: keep support headings clear of the sticky header, including Safari initial fragment navigation. */
 .portal-page #support,.portal-page #support-form-section{scroll-margin-top:calc(var(--header-height) + 12px)}
+
+/* Apple-reported application language indicators; wrap on narrow screens. */
+.app-languages{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0;min-width:0;color:var(--muted);font-size:12px;line-height:1.5}.app-language-flags{display:flex;flex-wrap:wrap;gap:3px 7px;min-width:0}.app-language-flag{font-size:19px;line-height:1.35;white-space:nowrap;cursor:default}.app-language-label,.app-language-unknown,.app-language-names{font-size:12px;color:var(--muted)}.app-language-names{flex-basis:100%;overflow-wrap:anywhere}.product-head>div{min-width:0}
