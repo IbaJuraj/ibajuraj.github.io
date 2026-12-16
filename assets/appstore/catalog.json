@@ -63,6 +63,51 @@
           "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
           "version": "1.15.0"
         },
+        "es": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Realiza cálculos cotidianos y calcula descuentos en una sola app.\n\n• Calcula con porcentajes, paréntesis y funciones de memoria.\n• Descubre el precio rebajado y cuánto ahorras.\n• Personaliza el teclado y seis valores de descuento rápido.\n• Consulta el historial de cálculos y copia resultados.\n• Elige el tema, el icono, la moneda y el idioma.\n\nUn manejo sencillo para las compras y el día a día.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Ajustes y opciones de aspecto más claros.\n• Personaliza todos los botones de la calculadora.\n• Mejoras en porcentajes y paréntesis.\n• Nuevos temas y colores de botones.\n• Búsqueda manual y automática de actualizaciones.\n• Compatibilidad con 14 idiomas.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Ajustes y opciones de aspecto más claros.\n• Personaliza todos los botones de la calculadora.\n• Mejoras en porcentajes y paréntesis.\n• Nuevos temas y colores de botones.\n• Búsqueda manual y automática de actualizaciones.\n• Compatibilidad con 14 idiomas.",
+          "version": "1.15.0"
+        },
+        "fr": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Effectuez vos calculs du quotidien et calculez vos remises dans une seule app.\n\n• Utilisez les pourcentages, les parenthèses et les fonctions de mémoire.\n• Trouvez le prix remisé et le montant économisé.\n• Personnalisez les touches et six valeurs de remise rapide.\n• Consultez l’historique des calculs et copiez les résultats.\n• Choisissez le thème, l’icône, la devise et la langue.\n\nUne utilisation simple pour vos achats et vos calculs quotidiens.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Réglages et options d’apparence plus clairs.\n• Personnalisation de toutes les touches.\n• Calculs de pourcentages et parenthèses améliorés.\n• Nouveaux thèmes et couleurs de touches.\n• Vérification manuelle et automatique des mises à jour.\n• Prise en charge de 14 langues.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Réglages et options d’apparence plus clairs.\n• Personnalisation de toutes les touches.\n• Calculs de pourcentages et parenthèses améliorés.\n• Nouveaux thèmes et couleurs de touches.\n• Vérification manuelle et automatique des mises à jour.\n• Prise en charge de 14 langues.",
+          "version": "1.15.0"
+        },
+        "hr": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
+        },
         "hu": {
           "date": "2026-12-04T13:50:39Z",
           "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
@@ -83,6 +128,36 @@
           "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
           "version": "1.15.0"
         },
+        "it": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Esegui i calcoli quotidiani e calcola gli sconti in un’unica app.\n\n• Calcola con percentuali, parentesi e funzioni di memoria.\n• Scopri il prezzo scontato e quanto risparmi.\n• Personalizza i tasti e sei valori di sconto rapido.\n• Consulta la cronologia dei calcoli e copia i risultati.\n• Scegli tema, icona, valuta e lingua dell’interfaccia.\n\nSemplice da usare per gli acquisti e i calcoli di ogni giorno.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Impostazioni e opzioni di aspetto più chiare.\n• Personalizzazione di tutti i tasti.\n• Calcoli con percentuali e parentesi migliorati.\n• Nuovi temi e colori dei tasti.\n• Controllo manuale e automatico degli aggiornamenti.\n• Supporto per 14 lingue.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Impostazioni e opzioni di aspetto più chiare.\n• Personalizzazione di tutti i tasti.\n• Calcoli con percentuali e parentesi migliorati.\n• Nuovi temi e colori dei tasti.\n• Controllo manuale e automatico degli aggiornamenti.\n• Supporto per 14 lingue.",
+          "version": "1.15.0"
+        },
+        "nl": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Dagelijkse berekeningen en kortingen in één app.\n\n• Reken met percentages, haakjes en geheugenfuncties.\n• Bereken de kortingsprijs en hoeveel je bespaart.\n• Pas de toetsen en zes snelle kortingswaarden aan.\n• Bekijk de rekengeschiedenis en kopieer resultaten.\n• Kies het thema, app-icoon, de valuta en interfacetaal.\n\nEenvoudig in gebruik tijdens het winkelen en in het dagelijks leven.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Overzichtelijkere instellingen en weergaveopties.\n• Pas alle rekenmachineknoppen aan.\n• Verbeterde procent- en haakjesberekeningen.\n• Nieuwe kleurthema’s en knopkleuren.\n• Handmatige en automatische updatecontrole.\n• Ondersteuning voor 14 talen.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Overzichtelijkere instellingen en weergaveopties.\n• Pas alle rekenmachineknoppen aan.\n• Verbeterde procent- en haakjesberekeningen.\n• Nieuwe kleurthema’s en knopkleuren.\n• Handmatige en automatische updatecontrole.\n• Ondersteuning voor 14 talen.",
+          "version": "1.15.0"
+        },
         "pl": {
           "date": "2026-12-04T13:50:39Z",
           "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
@@ -101,6 +176,51 @@
           "images": [],
           "minOS": "17.0",
           "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
+        },
+        "pt": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Faça cálculos do dia a dia e calcule descontos em um só aplicativo.\n\n• Calcule com porcentagens, parênteses e funções de memória.\n• Descubra o preço com desconto e quanto você economiza.\n• Personalize as teclas e seis valores de desconto rápido.\n• Consulte o histórico de cálculos e copie os resultados.\n• Escolha o tema, o ícone, a moeda e o idioma da interface.\n\nFácil de usar nas compras e nos cálculos do dia a dia.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Configurações e opções de aparência mais claras.\n• Personalização de todos os botões.\n• Cálculos com porcentagens e parênteses aprimorados.\n• Novos temas e cores dos botões.\n• Verificação manual e automática de atualizações.\n• Suporte a 14 idiomas.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Configurações e opções de aparência mais claras.\n• Personalização de todos os botões.\n• Cálculos com porcentagens e parênteses aprimorados.\n• Novos temas e cores dos botões.\n• Verificação manual e automática de atualizações.\n• Suporte a 14 idiomas.",
+          "version": "1.15.0"
+        },
+        "ro": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Calculator 2v1 combines everyday calculations and discount calculations in one app.\n\n• Calculate with percentages, parentheses, and memory functions.\n• Find discounted prices and see how much you save.\n• Customize calculator buttons and six quick discount values.\n• Access calculation history and copy results.\n• Choose your color theme, app icon, currency, and language.\n\nSimple and convenient for shopping and everyday calculations.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Redesigned settings and appearance options.\n• Fully customizable calculator buttons.\n• Improved percentage and parentheses calculations.\n• New color themes and button colors.\n• Manual and automatic update checks.\n• Support for 14 languages.",
+          "version": "1.15.0"
+        },
+        "ru": {
+          "date": "2026-12-04T13:50:39Z",
+          "description": "Выполняйте повседневные вычисления и рассчитывайте скидки в одном приложении.\n\n• Считайте с процентами, скобками и функциями памяти.\n• Узнавайте цену со скидкой и сумму экономии.\n• Настраивайте кнопки и шесть быстрых значений скидки.\n• Просматривайте историю вычислений и копируйте результаты.\n• Выбирайте тему, значок, валюту и язык интерфейса.\n\nПростое управление для покупок и повседневных расчётов.",
+          "history": [
+            {
+              "date": "2026-12-04T13:50:39Z",
+              "notes": "• Более понятные настройки и выбор оформления.\n• Настройка всех кнопок калькулятора.\n• Улучшены вычисления с процентами и скобками.\n• Новые темы оформления и цвета кнопок.\n• Ручная и автоматическая проверка обновлений.\n• Поддержка 14 языков.",
+              "version": "1.15.0"
+            }
+          ],
+          "images": [],
+          "minOS": "17.0",
+          "notes": "• Более понятные настройки и выбор оформления.\n• Настройка всех кнопок калькулятора.\n• Улучшены вычисления с процентами и скобками.\n• Новые темы оформления и цвета кнопок.\n• Ручная и автоматическая проверка обновлений.\n• Поддержка 14 языков.",
           "version": "1.15.0"
         },
         "sk": {
@@ -207,6 +327,39 @@
             "version": "1.15.0"
           }
         },
+        "es": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Realiza cálculos cotidianos y calcula descuentos en una sola app.\n\n• Calcula con porcentajes, paréntesis y funciones de memoria.\n• Descubre el precio rebajado y cuánto ahorras.\n• Personaliza el teclado y seis valores de descuento rápido.\n• Consulta el historial de cálculos y copia resultados.\n• Elige el tema, el icono, la moneda y el idioma.\n\nUn manejo sencillo para las compras y el día a día.",
+            "language": "es",
+            "name": "Calculadora 2 en 1",
+            "notes": "• Ajustes y opciones de aspecto más claros.\n• Personaliza todos los botones de la calculadora.\n• Mejoras en porcentajes y paréntesis.\n• Nuevos temas y colores de botones.\n• Búsqueda manual y automática de actualizaciones.\n• Compatibilidad con 14 idiomas.",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          }
+        },
+        "fr": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Effectuez vos calculs du quotidien et calculez vos remises dans une seule app.\n\n• Utilisez les pourcentages, les parenthèses et les fonctions de mémoire.\n• Trouvez le prix remisé et le montant économisé.\n• Personnalisez les touches et six valeurs de remise rapide.\n• Consultez l’historique des calculs et copiez les résultats.\n• Choisissez le thème, l’icône, la devise et la langue.\n\nUne utilisation simple pour vos achats et vos calculs quotidiens.",
+            "language": "fr",
+            "name": "Calculatrice 2 en 1",
+            "notes": "• Réglages et options d’apparence plus clairs.\n• Personnalisation de toutes les touches.\n• Calculs de pourcentages et parenthèses améliorés.\n• Nouveaux thèmes et couleurs de touches.\n• Vérification manuelle et automatique des mises à jour.\n• Prise en charge de 14 langues.",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          }
+        },
+        "hr": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Svakodnevni izračuni i popusti u jednoj aplikaciji.\n\n• Računaj s postocima, zagradama i memorijskim funkcijama.\n• Saznaj cijenu s popustom i iznos uštede.\n• Prilagodi tipke i šest vrijednosti brzih popusta.\n• Pregledaj povijest izračuna i kopiraj rezultate.\n• Odaberi temu, ikonu, valutu i jezik sučelja.\n\nJednostavno korištenje u kupnji i svakodnevnim izračunima.",
+            "language": "hr",
+            "name": "Kalkulator 2 u 1",
+            "notes": "• Preglednije postavke i odabir izgleda.\n• Prilagodba svih tipki kalkulatora.\n• Poboljšani izračuni postotaka i zagrada.\n• Nove teme i boje tipki.\n• Ručna i automatska provjera ažuriranja.\n• Podrška za 14 jezika.",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          }
+        },
         "hu": {
           "1.14.0": {
             "date": "2026-09-05T01:33:49Z",
@@ -227,6 +380,28 @@
             "version": "1.15.0"
           }
         },
+        "it": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Esegui i calcoli quotidiani e calcola gli sconti in un’unica app.\n\n• Calcola con percentuali, parentesi e funzioni di memoria.\n• Scopri il prezzo scontato e quanto risparmi.\n• Personalizza i tasti e sei valori di sconto rapido.\n• Consulta la cronologia dei calcoli e copia i risultati.\n• Scegli tema, icona, valuta e lingua dell’interfaccia.\n\nSemplice da usare per gli acquisti e i calcoli di ogni giorno.",
+            "language": "it",
+            "name": "Calcolatrice 2 in 1",
+            "notes": "• Impostazioni e opzioni di aspetto più chiare.\n• Personalizzazione di tutti i tasti.\n• Calcoli con percentuali e parentesi migliorati.\n• Nuovi temi e colori dei tasti.\n• Controllo manuale e automatico degli aggiornamenti.\n• Supporto per 14 lingue.",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          }
+        },
+        "nl": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Dagelijkse berekeningen en kortingen in één app.\n\n• Reken met percentages, haakjes en geheugenfuncties.\n• Bereken de kortingsprijs en hoeveel je bespaart.\n• Pas de toetsen en zes snelle kortingswaarden aan.\n• Bekijk de rekengeschiedenis en kopieer resultaten.\n• Kies het thema, app-icoon, de valuta en interfacetaal.\n\nEenvoudig in gebruik tijdens het winkelen en in het dagelijks leven.",
+            "language": "nl",
+            "name": "Rekenmachine 2-in-1",
+            "notes": "• Overzichtelijkere instellingen en weergaveopties.\n• Pas alle rekenmachineknoppen aan.\n• Verbeterde procent- en haakjesberekeningen.\n• Nieuwe kleurthema’s en knopkleuren.\n• Handmatige en automatische updatecontrole.\n• Ondersteuning voor 14 talen.",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          }
+        },
         "pl": {
           "1.14.0": {
             "date": "2026-09-05T01:33:49Z",
@@ -244,6 +419,39 @@
             "notes": "• Przejrzystsze ustawienia i wybór wyglądu.\n• Personalizacja wszystkich przycisków kalkulatora.\n• Dokładniejsze obliczenia procentów i wyrażeń z nawiasami.\n• Nowe motywy kolorystyczne i kolory przycisków.\n• Ręczne i automatyczne sprawdzanie aktualizacji.\n• Obsługa 14 języków.",
             "source": "app-store-connect",
             "subtitle": "Obliczenia i procenty łatwo",
+            "version": "1.15.0"
+          }
+        },
+        "pt": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Faça cálculos do dia a dia e calcule descontos em um só aplicativo.\n\n• Calcule com porcentagens, parênteses e funções de memória.\n• Descubra o preço com desconto e quanto você economiza.\n• Personalize as teclas e seis valores de desconto rápido.\n• Consulte o histórico de cálculos e copie os resultados.\n• Escolha o tema, o ícone, a moeda e o idioma da interface.\n\nFácil de usar nas compras e nos cálculos do dia a dia.",
+            "language": "pt",
+            "name": "Calculadora 2 em 1",
+            "notes": "• Configurações e opções de aparência mais claras.\n• Personalização de todos os botões.\n• Cálculos com porcentagens e parênteses aprimorados.\n• Novos temas e cores dos botões.\n• Verificação manual e automática de atualizações.\n• Suporte a 14 idiomas.",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          }
+        },
+        "ro": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Calcule de zi cu zi și reduceri într-o singură aplicație.\n\n• Calculează cu procente, paranteze și funcții de memorie.\n• Află prețul redus și suma economisită.\n• Personalizează tastele și șase valori pentru reduceri rapide.\n• Consultă istoricul calculelor și copiază rezultatele.\n• Alege tema, pictograma, moneda și limba interfeței.\n\nUșor de folosit la cumpărături și pentru calculele zilnice.",
+            "language": "ro",
+            "name": "Calculator 2 în 1",
+            "notes": "• Setări și opțiuni de aspect mai clare.\n• Personalizarea tuturor butoanelor calculatorului.\n• Calcule îmbunătățite cu procente și paranteze.\n• Teme și culori noi pentru butoane.\n• Verificare manuală și automată a actualizărilor.\n• Suport pentru 14 limbi.",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          }
+        },
+        "ru": {
+          "1.15.0": {
+            "date": "2026-12-04T13:50:39Z",
+            "description": "Выполняйте повседневные вычисления и рассчитывайте скидки в одном приложении.\n\n• Считайте с процентами, скобками и функциями памяти.\n• Узнавайте цену со скидкой и сумму экономии.\n• Настраивайте кнопки и шесть быстрых значений скидки.\n• Просматривайте историю вычислений и копируйте результаты.\n• Выбирайте тему, значок, валюту и язык интерфейса.\n\nПростое управление для покупок и повседневных расчётов.",
+            "language": "ru",
+            "name": "Калькулятор 2 в 1",
+            "notes": "• Более понятные настройки и выбор оформления.\n• Настройка всех кнопок калькулятора.\n• Улучшены вычисления с процентами и скобками.\n• Новые темы оформления и цвета кнопок.\n• Ручная и автоматическая проверка обновлений.\n• Поддержка 14 языков.",
+            "source": "app-store-connect",
             "version": "1.15.0"
           }
         },
@@ -444,6 +652,180 @@
             "source": "app-store-connect",
             "version": "1.15.0"
           },
+          "es": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/b9695e45e233ac17a22b770b91735b721548bf05c0c2a129ef79789b1bdff723.webp",
+                "sha256": "b9695e45e233ac17a22b770b91735b721548bf05c0c2a129ef79789b1bdff723",
+                "sourceSha256": "17659fd204fa1f48ad596bc934b157556a4f556bcc0e1364e329a4883a1d3ea9",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/0d8fa5237e7435162a696fbb7bf4353053348b0da9f654622611c4ce07b1fafd.webp",
+                "sha256": "0d8fa5237e7435162a696fbb7bf4353053348b0da9f654622611c4ce07b1fafd",
+                "sourceSha256": "2bd3393e40f20a68b9390b1eb38fd8a1de208289feea6aebb3e79281fce4e0ef",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/26ea282362cee74a5e012d2c03e7119f83506cefdd1a301aa4defcef76cf446b.webp",
+                "sha256": "26ea282362cee74a5e012d2c03e7119f83506cefdd1a301aa4defcef76cf446b",
+                "sourceSha256": "8c6a13f5c3c769cf89ebdaf66f6a3417047952dcd8d86dc17269f6bfb3546199",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/af3230479c2e5165a8c9c91a527aa03ce42819d11a02d56174f2fd30d0222944.webp",
+                "sha256": "af3230479c2e5165a8c9c91a527aa03ce42819d11a02d56174f2fd30d0222944",
+                "sourceSha256": "1151bc9204567755ae7c98ed3d492fca46f0b1e9bcf63e5d56918e193927485f",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/b167b62046c01ead9f1a2dd5d362c7713d496351dc9fdc06f6abdc757d72cf88.webp",
+                "sha256": "b167b62046c01ead9f1a2dd5d362c7713d496351dc9fdc06f6abdc757d72cf88",
+                "sourceSha256": "505f92d566522390b8c524aa4aca4b362ab99b22fa71f45c395506457e539a7e",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/d0246f5e566202e9893e1d8394722760de65001f1bcc089dfd9ea731bc1f0878.webp",
+                "sha256": "d0246f5e566202e9893e1d8394722760de65001f1bcc089dfd9ea731bc1f0878",
+                "sourceSha256": "956ec946f7488ffe89e9f5e982f31eea0df192cd31968efbac3ea258c493ee09",
+                "width": 820
+              }
+            ],
+            "language": "es",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
+          "fr": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/af546ddf9b39245b8a3b91fd889c36164b0681d60376a33e931ad616a160720b.webp",
+                "sha256": "af546ddf9b39245b8a3b91fd889c36164b0681d60376a33e931ad616a160720b",
+                "sourceSha256": "52bae58287fc58e4c3c7ac4ab37281bd0b8930de761fb228dd4ba558cf3e2cbf",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/03db65b2d54a46b00d4588245724cf7676d0253bf8de2a85a1bb53477a31bcbe.webp",
+                "sha256": "03db65b2d54a46b00d4588245724cf7676d0253bf8de2a85a1bb53477a31bcbe",
+                "sourceSha256": "c5fecafb7cadc63939eddcad928a1d70531b7bf8fa171f36f0de5d1c616a7c10",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/bd0c16288407091942e6e89f4e86c3d4000aa1f3a169cdf62c16ea863591c3ff.webp",
+                "sha256": "bd0c16288407091942e6e89f4e86c3d4000aa1f3a169cdf62c16ea863591c3ff",
+                "sourceSha256": "b9b6d893ba48d578d1412bea6ac4713748478cfbbc01367e12dbc6243bf19a3a",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/1bf1fd041d09b68a79ceceac59d8602efd86201584677ebb205f1100b3bc4bbc.webp",
+                "sha256": "1bf1fd041d09b68a79ceceac59d8602efd86201584677ebb205f1100b3bc4bbc",
+                "sourceSha256": "93390ca43fbd5330a533b6b480a6895b42b230a2120e0911c4de2de9ec86862f",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/0d14070aabdaf2c4a5d3d9b29cb413f52aaa328af562f156174db265f49a2d3b.webp",
+                "sha256": "0d14070aabdaf2c4a5d3d9b29cb413f52aaa328af562f156174db265f49a2d3b",
+                "sourceSha256": "ea875d4ce1a8b532456223237c70928c3bffaf7dd7366fbec3606f4d60a628e7",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/a8de23756a7858a6035bd9aa7a89b420f055532f23b007e9209b3bdeef8734e2.webp",
+                "sha256": "a8de23756a7858a6035bd9aa7a89b420f055532f23b007e9209b3bdeef8734e2",
+                "sourceSha256": "0ea84ad0fcc6a8b33e91c4b70db3a9c5d044ea9cd0b3f4d1273f7f792d1bbfe3",
+                "width": 820
+              }
+            ],
+            "language": "fr",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
+          "hr": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/a7f4fa67404124623485482cb6e3a9d4d3d6e9fb3b61eedbda16b40f96ed2029.webp",
+                "sha256": "a7f4fa67404124623485482cb6e3a9d4d3d6e9fb3b61eedbda16b40f96ed2029",
+                "sourceSha256": "a7d3c85d7d6acb69ce5c2e81a63d9ee5851726104d0c9d834626555c686b06c6",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/c8d32c2a35a5177bdc8ca63caa6ffb22a0f61f81b747c703dba27f188b82330e.webp",
+                "sha256": "c8d32c2a35a5177bdc8ca63caa6ffb22a0f61f81b747c703dba27f188b82330e",
+                "sourceSha256": "85426cf57737e59f7bb707b4353bb2c536726b9a5019f60b57e47f4060ee3dfd",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/54518883413590288ae8c3405f9419d993734cff3b9e01b0f0da9c2375b4c1f2.webp",
+                "sha256": "54518883413590288ae8c3405f9419d993734cff3b9e01b0f0da9c2375b4c1f2",
+                "sourceSha256": "6bf26e83b060fa83070b7434d9913914d601fd8e6f37d47bbf76061c5a30b99b",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/cec022aace025444de814d919842695602d44ba41f080a61cfb15bd101e58b22.webp",
+                "sha256": "cec022aace025444de814d919842695602d44ba41f080a61cfb15bd101e58b22",
+                "sourceSha256": "93f41893ad703016c0ba04d9a8d25b897e38ab3d2321df0bba6ea843903adc94",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/d143fd7ab08932ac28efd6b6da0917654dc7a4ea9869b80b5cc0740f0fca0f11.webp",
+                "sha256": "d143fd7ab08932ac28efd6b6da0917654dc7a4ea9869b80b5cc0740f0fca0f11",
+                "sourceSha256": "504cee6e662b1887fce964fb2ce48292036e8818934e8c7e1348f293c6314b1d",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/b93bb70d69a0e22d14129f5dfa2fdf504bba1d153de47a0d222bbf1aeabc8ca5.webp",
+                "sha256": "b93bb70d69a0e22d14129f5dfa2fdf504bba1d153de47a0d222bbf1aeabc8ca5",
+                "sourceSha256": "5269731fb617c2c4197af2644b4e615c2dcefd994281a8c2c119ee10524f9f83",
+                "width": 820
+              }
+            ],
+            "language": "hr",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
           "hu": {
             "date": "2026-12-04T13:50:39Z",
             "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
@@ -502,6 +884,122 @@
             "source": "app-store-connect",
             "version": "1.15.0"
           },
+          "it": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/ac91c06eb759b086d257d5881eb2a983849a5ad2dba9f2e57c68754e422abb9f.webp",
+                "sha256": "ac91c06eb759b086d257d5881eb2a983849a5ad2dba9f2e57c68754e422abb9f",
+                "sourceSha256": "6c5eee7d77a2bd5b2799031fcfa45a7f4cba0a3910ed3f1f9ff35cc352b53a89",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/6b03723a500fe45bff7afc5bf41248151db10f677e793d141fa9d392ffa10246.webp",
+                "sha256": "6b03723a500fe45bff7afc5bf41248151db10f677e793d141fa9d392ffa10246",
+                "sourceSha256": "cada37f7460c48601d234d4f4a84a01109e43bbe17df118f58b6977c8c0fb67a",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/e90a16ecbcbf4e79790c59c6ba9fd6803d11b0e3f221231dd467a575d27bc990.webp",
+                "sha256": "e90a16ecbcbf4e79790c59c6ba9fd6803d11b0e3f221231dd467a575d27bc990",
+                "sourceSha256": "467936831f87235403c7806e28d047964f298fd7bfb0a25c4f92de1ac2b26c04",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/53912fd567852d8468c2f3d34303d4b937bca60e90be880321346c336dee10ca.webp",
+                "sha256": "53912fd567852d8468c2f3d34303d4b937bca60e90be880321346c336dee10ca",
+                "sourceSha256": "fe711573ec8ff2a609e1c971d44bed6d3d1a085d86687e26c32f11b175d943a6",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/a07de7c9ecdd798a51c50df4e41162db3d11687f25cd3f834bd8d87e76f3d47e.webp",
+                "sha256": "a07de7c9ecdd798a51c50df4e41162db3d11687f25cd3f834bd8d87e76f3d47e",
+                "sourceSha256": "15c78d912a4e1246a1cd3691356a52740163898e9a54c3895d742a52ed04e67d",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/2647f8976f6e515e6b26f4af03ad0082a4fa8bf62d40f288828955867c555bf4.webp",
+                "sha256": "2647f8976f6e515e6b26f4af03ad0082a4fa8bf62d40f288828955867c555bf4",
+                "sourceSha256": "9b5422ea51d73e3b978562b85b66b2a6482491d60e3201960301e11383a9ffe1",
+                "width": 820
+              }
+            ],
+            "language": "it",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
+          "nl": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/e7c71afb8758e3af0a19a5fcb9bcd4785cfb69fa97e968b4b0f5602b30d07ae0.webp",
+                "sha256": "e7c71afb8758e3af0a19a5fcb9bcd4785cfb69fa97e968b4b0f5602b30d07ae0",
+                "sourceSha256": "5a4fb5efe68cff7c9a0627a6d517dc737ba2489ee856383b783844dddf0aaecd",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/af9ce9eed851c9c73b2710a56e73eb7386dbaa3c95368b8f3295bead45650518.webp",
+                "sha256": "af9ce9eed851c9c73b2710a56e73eb7386dbaa3c95368b8f3295bead45650518",
+                "sourceSha256": "5ab12e30aeecfb2ebe4515ba25dedaf0a6498303284524238b14e018b7060333",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/a1208e53f0500fb2c303c94c68b63c984e80f49bc8e443491d86400c4cbf753c.webp",
+                "sha256": "a1208e53f0500fb2c303c94c68b63c984e80f49bc8e443491d86400c4cbf753c",
+                "sourceSha256": "d0a4106606fcd375cb30f8cfbc461c5f72afd41d2305f3b3ce9c24beb30b93ff",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/5f3dedc7820466774a15169b8eadfc3eee50bb559c2a3d70e351547efc2d9433.webp",
+                "sha256": "5f3dedc7820466774a15169b8eadfc3eee50bb559c2a3d70e351547efc2d9433",
+                "sourceSha256": "bb2ea9dbb553b15770d9c3a55ff98d0f42b1146316c0e34b4455656e4d3b0c26",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/3dc7b57481f5bcfb9ab509f2ccb7633c7a4ff948173599ba87a0c56d4366b820.webp",
+                "sha256": "3dc7b57481f5bcfb9ab509f2ccb7633c7a4ff948173599ba87a0c56d4366b820",
+                "sourceSha256": "c81590555b605f5b7637d68fc8c70475c6fcc2a97378b8db2193ef69504e7bb7",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/272604b1393858c84f294aa71a489c7d0d377b46f821bdae206d73b8145ea798.webp",
+                "sha256": "272604b1393858c84f294aa71a489c7d0d377b46f821bdae206d73b8145ea798",
+                "sourceSha256": "a0ff8dfcd7414848bb73c209c67801ad8f4ba3ec00045e4267dbbfa39e22f8f0",
+                "width": 820
+              }
+            ],
+            "language": "nl",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
           "pl": {
             "date": "2026-12-04T13:50:39Z",
             "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
@@ -556,6 +1054,180 @@
               }
             ],
             "language": "pl",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
+          "pt": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/9b19c7a6dbdd30c240a2155c2981bc0cf14be2f4202f0e52ae3c1e192bddaefc.webp",
+                "sha256": "9b19c7a6dbdd30c240a2155c2981bc0cf14be2f4202f0e52ae3c1e192bddaefc",
+                "sourceSha256": "45f645491d7cb905269b6a4353f9ba05b13415c4b3f13f2100831c2f0ecf0aba",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/7e6121f31af08b8c10c75420f81855b26d0b7a593d15a57aed1081e4ef457ca4.webp",
+                "sha256": "7e6121f31af08b8c10c75420f81855b26d0b7a593d15a57aed1081e4ef457ca4",
+                "sourceSha256": "50a5b871fce1391da637bdb9f5cfdcc52bf9eaf2b499e1b714fded98382f66c9",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/c186dbfd6f2256f659ae623ff9ba9a8896ef64154641d29cb3370eae88dafc4e.webp",
+                "sha256": "c186dbfd6f2256f659ae623ff9ba9a8896ef64154641d29cb3370eae88dafc4e",
+                "sourceSha256": "bfe9b294c953d6cfe49d2f43091a56a3ea1f59e45b25cc2732fbdfb4a251b107",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/32a42e0d8999e9da736b80f4530cec16548100e9b7eb45583130cf43adb7cc8b.webp",
+                "sha256": "32a42e0d8999e9da736b80f4530cec16548100e9b7eb45583130cf43adb7cc8b",
+                "sourceSha256": "ddc57ea10294450cf52bb362423610f753792437dc7e97295db1c011474f3dd1",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/a036c0ddb82664eac56d7dcbd7896835f26be7f6728e96e1346507868d8f8fe7.webp",
+                "sha256": "a036c0ddb82664eac56d7dcbd7896835f26be7f6728e96e1346507868d8f8fe7",
+                "sourceSha256": "1485789436b0af50b2b41f8f833bdac0407a15d29c9e211fca2cfc737a9f3429",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/a30f7e633b9533a686e4fda0274f3b861828612cb9d0a06bf64c05ac99a425e8.webp",
+                "sha256": "a30f7e633b9533a686e4fda0274f3b861828612cb9d0a06bf64c05ac99a425e8",
+                "sourceSha256": "5d21d1d9c6dff27ba82b4a191db94666ed2c64b94fa6cb1f7f134576233a1ac7",
+                "width": 820
+              }
+            ],
+            "language": "pt",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
+          "ro": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/e94d4bb3e4ee0a32045913c4424e7703eb23e5d0293b28c1b4974b323d8d3b59.webp",
+                "sha256": "e94d4bb3e4ee0a32045913c4424e7703eb23e5d0293b28c1b4974b323d8d3b59",
+                "sourceSha256": "36d7cd4157d3f17d2ebf4e050634608c122f71e196100de845754e1cb2d80af6",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/8315c547c11cd79436f097366c5489d5e039f9803e9d2182153ece7a2c345dc7.webp",
+                "sha256": "8315c547c11cd79436f097366c5489d5e039f9803e9d2182153ece7a2c345dc7",
+                "sourceSha256": "f5462253cdd2db7ca18aa144993347c426950ca63a3041142e4e093928fa762b",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/4ea43f8664b4dc367c6f1efa87a3ec33e99ee5df203e1e75b9bfc1d2ab68e2d9.webp",
+                "sha256": "4ea43f8664b4dc367c6f1efa87a3ec33e99ee5df203e1e75b9bfc1d2ab68e2d9",
+                "sourceSha256": "8e5393827d8451ca704be427a2688b56341252a8efa2a7fc5cd2b1657d37f69d",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/3609921097ac3066692424f53def20f62c6786b96ce5ff2b128fbf20031190b6.webp",
+                "sha256": "3609921097ac3066692424f53def20f62c6786b96ce5ff2b128fbf20031190b6",
+                "sourceSha256": "9dce780986642884d268ca3139e53d4a6faf455ef2830484cd7d9592cada0891",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/fe67049ea52cf1d5804c047cd26fa2cba97a45afb2ca71c85f228de806232697.webp",
+                "sha256": "fe67049ea52cf1d5804c047cd26fa2cba97a45afb2ca71c85f228de806232697",
+                "sourceSha256": "a189acb057301ab8a4b84e10ea0239745f895453f1450b9f04fd56397b7c0616",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/65a171592823bc68a0987e0c112374eb92eff3d362237eef63ff95b532c4b3c6.webp",
+                "sha256": "65a171592823bc68a0987e0c112374eb92eff3d362237eef63ff95b532c4b3c6",
+                "sourceSha256": "bf9a2403724e9c6b43f41a9e366717c2931fdb5c17de2eb8e9b4c20f94d7e8cf",
+                "width": 820
+              }
+            ],
+            "language": "ro",
+            "method": "asset-library",
+            "source": "app-store-connect",
+            "version": "1.15.0"
+          },
+          "ru": {
+            "date": "2026-12-04T13:50:39Z",
+            "displayGroup": "IPHONE_DYNAMIC_ISLAND_MEDIUM_PROFILE",
+            "images": [
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/36dc8dfd2cdfa4b029fa27a09b36c1017eb2e2c41ad6687987a4355c5aaef904.webp",
+                "sha256": "36dc8dfd2cdfa4b029fa27a09b36c1017eb2e2c41ad6687987a4355c5aaef904",
+                "sourceSha256": "f9c43947c31ea168ce6667f99fa2eab6bf352435e867ed7e04e55c32661dade9",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/fca5f766d54eddaff6d50c159d9aed63f3f498dc07ee17fcd620fc4eef6c78b9.webp",
+                "sha256": "fca5f766d54eddaff6d50c159d9aed63f3f498dc07ee17fcd620fc4eef6c78b9",
+                "sourceSha256": "2aa46a5174241793ecf74a9a925a4d7771149d2d44aeb36340a7f1c163f7ad29",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/998d821706669d5bad2c6436eefc21bb0d96f241bd919436903855d158f0eb92.webp",
+                "sha256": "998d821706669d5bad2c6436eefc21bb0d96f241bd919436903855d158f0eb92",
+                "sourceSha256": "2de18fd2e27e7905150e2b219ae7b7e2ed8aeaf17334db1d2f1f0dc5618b06c5",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/822507c84c9b063b8d6aa5c2416eeaca74f8566977423a866efbffdfcb487278.webp",
+                "sha256": "822507c84c9b063b8d6aa5c2416eeaca74f8566977423a866efbffdfcb487278",
+                "sourceSha256": "ed10de2daac8e435af67e228df89cbd553dc253ad039dc3f94c7464f360b4e6a",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/8b1940a443d51ef927b3dbdc6e5054133dbc16a563955c86a4f639c15132cf54.webp",
+                "sha256": "8b1940a443d51ef927b3dbdc6e5054133dbc16a563955c86a4f639c15132cf54",
+                "sourceSha256": "81a359c404ea46171a445913de8908f23569d1a782c103cbe5d7457dc1a63d64",
+                "width": 820
+              },
+              {
+                "encoding": "webp-lossless-v1",
+                "height": 1783,
+                "path": "assets/appstore/verified-media/jurajcalc/e52d68814229d1993c9a7930e835f5c75c7dcb413c3d25efcb636ec68acaca83.webp",
+                "sha256": "e52d68814229d1993c9a7930e835f5c75c7dcb413c3d25efcb636ec68acaca83",
+                "sourceSha256": "c8b61051f4aaa0248edda73d6265409ce76cbc14ba67f150a35ebe41c9e41033",
+                "width": 820
+              }
+            ],
+            "language": "ru",
             "method": "asset-library",
             "source": "app-store-connect",
             "version": "1.15.0"
