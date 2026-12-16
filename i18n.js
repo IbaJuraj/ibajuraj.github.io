@@ -232,8 +232,8 @@
       option.value = code;
       option.textContent = name;
       if(code==="auto"){
-        option.title=t("Automaticky (podľa zariadenia)");
-        option.setAttribute("aria-label",t("Automaticky (podľa zariadenia)"));
+        option.title=t("Automaticky (podľa jazyka zariadenia)");
+        option.setAttribute("aria-label",t("Automaticky (podľa jazyka zariadenia)"));
       }
       option.selected = code === preference;
       select.appendChild(option);

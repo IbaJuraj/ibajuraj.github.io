@@ -508,7 +508,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(active_asc_languages(cfg),LANGUAGES)
         pending={lang for lang,r in report.items() if r["webStatus"]=="pending"}
         self.assertEqual(pending,{"es","fr","hr","it","nl","pt","ro","ru"})
-        self.assertTrue(all(report[lang]["missing"]==["privacy-dictionary"] for lang in pending))
+        self.assertTrue(all(not report[lang]["missing"] for lang in pending))
+        for lang in pending:
+            draft=json.loads((ROOT/f"locales/privacy-{lang}.json").read_text(encoding="utf-8"))
+            self.assertEqual(draft["review"]["status"],"draft")
+            self.assertIs(draft["review"]["privacyApproved"],False)
+            self.assertIs(draft["review"]["translationApproved"],False)
         self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
         self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
         self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])

@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/test_portal.py
+      - name: Validate 14-language candidate without production activation
+        run: python3 tools/test_language_candidate.py
       - name: Test ASC candidate filesystem boundary (offline)
         run: python3 -B tools/test_asc_candidate_boundary.py
       - name: Validate committed public artifact and observation gates
@@ -39,6 +41,8 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/portal-server.log 2>&1 &
           node tools/portal_browser_test.cjs
           PORTAL_BROWSER=webkit node tools/portal_browser_test.cjs
+          node tools/language_candidate_preview.cjs
+          PORTAL_BROWSER=webkit node tools/language_candidate_preview.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
