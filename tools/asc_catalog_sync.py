@@ -8,11 +8,14 @@ from pathlib import Path
 from asc_localization_preview import BASE, ROOT, preview, scoped_signer
 from asc_diagnostics import diagnostic_stage, diagnostic_record
 
-def refresh(path, signer, request=None, include_media=False, media_output=None, include_app_info=False):
+def refresh(path, signer, request=None, include_media=False, media_output=None, include_app_info=False, public_retry_delays=(), sleep=None):
     """No mutation unless all apps have passed public release and ASC checks."""
     with diagnostic_stage("catalog-read", None, None):
         cache = json.loads(path.read_text(encoding="utf-8"))
-    out, counts = preview(cache, signer, include_app_info=include_app_info) if request is None else preview(cache, signer, request, include_app_info=include_app_info)
+    options = dict(include_app_info=include_app_info, public_retry_delays=public_retry_delays)
+    if sleep is not None:
+        options["sleep"] = sleep
+    out, counts = preview(cache, signer, **options) if request is None else preview(cache, signer, request, **options)
     for slug, app in counts.items():
         with diagnostic_stage("slovak-required",slug,"sk"):
             if "sk" not in app["verified"]:
@@ -69,7 +72,7 @@ def main():
             signer = scoped_signer(path,kid,issuer)
         include_media = os.environ.get("ENABLE_ASC_MEDIA_SYNC")=="true"
         stage = Path(os.environ["RUNNER_TEMP"])/"asc-media-candidate" if include_media else None
-        counts = refresh(BASE/"catalog.json",signer,include_media=include_media,media_output=stage,include_app_info=True)
+        counts = refresh(BASE/"catalog.json",signer,include_media=include_media,media_output=stage,include_app_info=True,public_retry_delays=(15,45,90))
     print(json.dumps({"appleWrites":0,"catalogUpdatedLocally":not include_media,"mediaCandidatePrepared":include_media,"apps":counts},ensure_ascii=False))
 
 if __name__ == "__main__":

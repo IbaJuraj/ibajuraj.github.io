@@ -276,6 +276,43 @@ class Tests(unittest.TestCase):
             counts3=refresh(p,"mock",request)
             self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),4 * len(LANGUAGES))
             self.assertEqual(json.loads(p.read_text()),out)
+    def test_single_sk_release_transition_and_exact_retry(self):
+        from sync_appstore import refresh_public_sk
+        from asc_localization_preview import verify_public_sk
+        from public_release_observation import require_current, observation
+        import copy
+        app_id = PUBLIC_IDS["jurajcalc"]
+        app = {"slug":"jurajcalc","id":app_id}
+        old = {"version":"1.15.0","date":"2026-12-04T13:50:39Z","history":[]}
+        new = {"trackId":app_id,"version":"1.15.1","currentVersionReleaseDate":"2026-12-05T17:00:00Z","languageCodesISO2A":["SK","EN"]}
+        cache = {"schemaVersion":1,"apps":{"jurajcalc":{"id":app_id,"locales":{"sk":old}}}}
+        calls, pauses = [], []
+        responses = iter([{"results":[]},{"results":[new]}])
+        def request(host,path,query,token=None):
+            self.assertEqual((host,path,query,token),("itunes.apple.com","/lookup",{"id":app_id,"country":"sk","entity":"software"},None))
+            calls.append(query)
+            return next(responses)
+        observed = refresh_public_sk(cache,[app],request,retry_delays=(10,),sleep=pauses.append)
+        release = cache["apps"]["jurajcalc"]["locales"]["sk"]
+        self.assertEqual(release["version"],"1.15.1")
+        self.assertEqual(pauses,[10])
+        self.assertEqual(len(calls),2)
+        require_current(observation("123","1",observed),"jurajcalc",app_id,release,"123","1")
+        stale = dict(new,version=old["version"],currentVersionReleaseDate=old["date"])
+        responses = iter([{"results":[stale]}, {"results":[new,new]}, {"results":[new]}])
+        pauses.clear()
+        verify_public_sk(app_id,release,request,(15,45),pauses.append)
+        self.assertEqual(pauses,[15,45])
+        # A persistent old release or ambiguous result cannot publish.
+        responses = iter([{"results":[stale]}, {"results":[stale]}])
+        with self.assertRaises(ValueError):
+            verify_public_sk(app_id,release,request,(15,),pauses.append)
+        before = copy.deepcopy(cache)
+        responses = iter([{"results":[stale]}, {"results":[new,new]}])
+        with self.assertRaises(ValueError):
+            refresh_public_sk(cache,[app],request,retry_delays=(10,),sleep=pauses.append)
+        self.assertEqual(cache,before)
+
     def test_published_app_info_names(self):
         from asc_localization_preview import published_app_info, select_app_info_localizations, read_app_info, app_info_text
         def row(rid,state=None,legacy=None):

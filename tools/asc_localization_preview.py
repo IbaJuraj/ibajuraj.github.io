@@ -137,6 +137,35 @@ def current_public(row, app_id, release):
     return (row.get("trackId") == app_id and row.get("version") == release["version"]
             and row.get("currentVersionReleaseDate") == release["date"])
 
+def unique_public_row(data, app_id):
+    """Require one exact app identity; never choose from ambiguous results."""
+    rows = data.get("results", [])
+    if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+        raise ValueError("Public release and catalog differ; refresh first")
+    matches = [r for r in rows if r.get("trackId") == app_id]
+    if len(matches) != 1:
+        raise ValueError("Public release and catalog differ; refresh first")
+    return matches[0]
+
+def read_public_sk(app_id, request=get_json):
+    # Identical individual lookup for discovery and independent verification.
+    return unique_public_row(request("itunes.apple.com", "/lookup",
+                            {"id":app_id,"country":"sk","entity":"software"}), app_id)
+
+def verify_public_sk(app_id, release, request=get_json, retry_delays=(), sleep=time.sleep):
+    """Retry only a public snapshot mismatch; never use an unverified release."""
+    for delay in (0, *retry_delays):
+        if delay:
+            sleep(delay)
+        try:
+            row = read_public_sk(app_id, request)
+            if current_public(row, app_id, release):
+                return
+        except ValueError as exc:
+            if str(exc) != "Public release and catalog differ; refresh first":
+                raise
+    raise ValueError("Public release and catalog differ; refresh first")
+
 def published_version(rows, version, historical=False):
     matches = []
     for row in rows:
@@ -248,7 +277,7 @@ def get_complete(doc):
         raise ValueError("Invalid Apple response")
     return rows
 
-def preview(cache, token, request=get_json, include_history=False, include_app_info=False):
+def preview(cache, token, request=get_json, include_history=False, include_app_info=False, public_retry_delays=(), sleep=time.sleep):
     out = copy.deepcopy(cache)
     with diagnostic_stage("catalog-inventory", None, None):
         if cache.get("schemaVersion") != 1 or set(cache["apps"]) != set(PUBLIC_IDS):
@@ -263,12 +292,7 @@ def preview(cache, token, request=get_json, include_history=False, include_app_i
             if not release:
                 raise ValueError("Missing Slovak public release")
         with diagnostic_stage("public-release", slug, None):
-            data = request("itunes.apple.com", "/lookup", {"id":app_id,"country":"sk","entity":"software"})
-            rows = data.get("results", [])
-            if (not isinstance(rows,list) or
-                    sum(isinstance(r,dict) and r.get("trackId")==app_id for r in rows)!=1 or
-                    len([r for r in rows if isinstance(r,dict) and current_public(r,app_id,release)]) != 1):
-                raise ValueError("Public release and catalog differ; refresh first")
+            verify_public_sk(app_id, release, request, public_retry_delays, sleep)
         with diagnostic_stage("version-list", slug, None):
             versions = request("api.appstoreconnect.apple.com", f"/v1/apps/{app_id}/appStoreVersions",
                                {"filter[platform]":"IOS","filter[versionString]":release["version"],
