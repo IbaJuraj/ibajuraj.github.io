@@ -83,6 +83,40 @@ def screenshots(row,slug,lang,previous):
             print("Screenshot unavailable",slug,lang,i,type(exc).__name__,file=sys.stderr)
     return result or previous.get("images",[])
 
+def refresh_public_sk(cache, apps, request=None, retry_delays=(10, 30), sleep=time.sleep):
+    """Discover the authoritative Slovak public release by individual app ID.
+    No publication observation may be manufactured from saved metadata.
+    """
+    from asc_localization_preview import get_json, read_public_sk
+    request = get_json if request is None else request
+    observed = {}
+    for app in apps:
+        slug, app_id = app["slug"], app["id"]
+        entry = cache["apps"][slug]
+        if entry["id"] != app_id:
+            raise ValueError("App ID mismatch")
+        previous = entry["locales"].get("sk", {})
+        for delay in (0, *retry_delays):
+            if delay:
+                sleep(delay)
+            try:
+                row = read_public_sk(app_id, request)
+                candidate = entry_from(row, previous, previous.get("images", []))
+                evidence = stamp(app_id, candidate)
+                languages = reported_languages(row, candidate)
+            except (ValueError, OSError):
+                continue
+            entry["locales"]["sk"] = candidate
+            observed[slug] = evidence
+            if languages is None:
+                entry.pop("reportedAppLanguages", None)
+            else:
+                entry["reportedAppLanguages"] = languages
+            break
+        else:
+            raise ValueError("Fresh individual Slovak public release unavailable: "+slug)
+    return observed
+
 def main():
     cfg=json.loads((BASE/"config.json").read_text())
     output=BASE/"catalog.json"
@@ -90,8 +124,9 @@ def main():
     assert cache["schemaVersion"]==1
     ids={a["id"]:a for a in cfg["apps"]}
     seen=0
-    observed={}
     for lang,country in cfg["storefronts"].items():
+        if lang == "sk":
+            continue
         try:
             url="https://itunes.apple.com/lookup?"+urlencode({"id":",".join(map(str,ids)),"country":country,"entity":"software"})
             data=json.loads(read(url,host=lambda p:p.scheme=="https" and p.hostname=="itunes.apple.com"))
@@ -109,21 +144,17 @@ def main():
                 try:
                     candidate=entry_from(row,previous,previous.get("images",[]))
                     # Storefront country is not localization provenance. Keep legacy cache only; exact media is collected by asc_media_sync.
-                    if lang=="sk":
-                        observed[slug]=stamp(app["id"],candidate)
                     entry["locales"][lang]=candidate
-                    if lang=="sk":
-                        language_record=reported_languages(row,candidate)
-                        if language_record is None:
-                            entry.pop("reportedAppLanguages",None)
-                        else:
-                            entry["reportedAppLanguages"]=language_record
                     seen+=1
                 except Exception as exc:
                     print("App entry unavailable; retaining cache:",slug,lang,type(exc).__name__,file=sys.stderr)
         except Exception as exc:
             print("Storefront unavailable; retaining cache:",country,type(exc).__name__,file=sys.stderr)
         time.sleep(3)
+    # Run individual SK reads last so the observation and subsequent ASC
+    # verification use the same endpoint, rather than a potentially stale batch.
+    observed = refresh_public_sk(cache, cfg["apps"])
+    seen += len(observed)
     if sys.argv[1:]==["--github-observation"]:
         result=observation(os.environ.get("GITHUB_RUN_ID",""),os.environ.get("GITHUB_RUN_ATTEMPT",""),observed)
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
