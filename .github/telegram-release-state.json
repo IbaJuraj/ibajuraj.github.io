@@ -27,7 +27,10 @@
         "version": "1.5.4",
         "date": "2026-09-17T14:42:59Z"
       },
-      "pending": null
+      "pending": {
+        "version": "1.6.0",
+        "date": "2026-12-18T18:26:01Z"
+      }
     }
   }
 }
