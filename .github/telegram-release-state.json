@@ -13,7 +13,10 @@
         "version": "1.25.0",
         "date": "2026-11-15T20:48:14Z"
       },
-      "pending": null
+      "pending": {
+        "version": "1.25.1",
+        "date": "2026-12-20T23:31:20Z"
+      }
     },
     "jurajcalc": {
       "last": {
