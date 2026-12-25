@@ -263,7 +263,7 @@ p { line-height: 1.54; }
 .support-heading > p:last-child { max-width: 960px; margin: 0; color: var(--muted); font-size: 16px; }
 .support-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .5fr); gap: 18px; align-items: start; }
 .support-form, .telegram-card { border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(255,255,255,.9); box-shadow: var(--shadow-sm); }
-.support-form { padding: 26px; }
+.support-form { position: relative; min-width: 0; padding: 26px; }
 .form-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-row { margin-bottom: 14px; }
 .form-row label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 780; }
@@ -287,7 +287,26 @@ p { line-height: 1.54; }
 .form-status { min-height: 20px; margin: 10px 0 0; font-size: 13px; font-weight: 650; }
 .form-status.success { color: #147b45; }
 .form-status.error { color: #b3261e; }
-.honeypot { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
+/* Keep the anti-spam field inside its form in both writing directions.
+   A negative physical left offset extends the scroll area in RTL. Preserve
+   the actual input, name and submission semantics; do not hide page overflow. */
+.honeypot {
+  position: absolute !important;
+  inset-block-start: 0 !important;
+  inset-inline-start: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
 .noscript-note { color: var(--muted); font-size: 13px; }
 .telegram-card { padding: 26px; display: flex; gap: 18px; align-items: flex-start; }
 .telegram-icon { width: 68px; height: 68px; flex: 0 0 auto; border-radius: 20px; box-shadow: 0 10px 22px rgba(17,53,104,.15); }
@@ -797,3 +816,14 @@ p { line-height: 1.54; }
 
 /* Deep links: keep support headings clear of the sticky header, including Safari initial fragment navigation. */
 .portal-page #support,.portal-page #support-form-section{scroll-margin-top:calc(var(--header-height) + 12px)}
+
+/* Registry-selected direction; logical alignment and isolated machine identifiers. */
+:root[dir="rtl"] .legal-card ul{padding-left:0;padding-inline-start:21px}
+:root[dir="rtl"] .legal-card li{padding-left:0;padding-inline-start:3px}
+:root[dir="rtl"] .footer-meta{text-align:end}
+:root[dir="rtl"] #message-count{text-align:end}
+:root[dir="rtl"] .catalog-chevron{transform:scaleX(-1)}
+:root[dir="rtl"] .portal-page select,:root[dir="rtl"] .portal-page .form-row select,:root[dir="rtl"] .portal-page #site-language{background-position:17px 50%,12px 50%;padding-left:36px;padding-right:12px}
+#invite-code,.aux-card .row:last-child .value,input[type="email"],input[type="url"]{direction:ltr;unicode-bidi:isolate}
+.aux-card .value{unicode-bidi:plaintext}
+.aux-card .row:last-child .value{unicode-bidi:isolate}

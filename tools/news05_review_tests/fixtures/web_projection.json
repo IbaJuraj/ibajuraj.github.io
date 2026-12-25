@@ -1,0 +1,10 @@
+{
+  "sourceCommit": "fe8c63ff4d8eca231dedd8b5bc945d09f25fc3cc",
+  "configBlob": "b49c0b741ce918ac5ee4884e3a68c835ea89a135",
+  "apps": {
+    "strazca-terminov": 6779741336,
+    "lexdrive": 6794546464,
+    "jurajcalc": 6777232702,
+    "penazenka-kariet": 6779166726
+  }
+}

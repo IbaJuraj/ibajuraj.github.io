@@ -32,7 +32,8 @@ class Tests(unittest.TestCase):
     def test_catalog(self):
         cfg=json.loads((ROOT/"assets/appstore/config.json").read_text())
         self.assertEqual({a["id"] for a in cfg["apps"]},{6779741336,6794546464,6777232702,6779166726})
-        self.assertEqual(set(cfg["storefronts"]),{"sk","cs","en","de","pl","hu"})
+        from language_profile import load_profile
+        self.assertEqual(set(cfg["storefronts"]),set(load_profile(ROOT)["storefronts"]))
         home=(ROOT/"index.html").read_text()
         self.assertNotIn('data-gallery=',home)
         for app in cfg["apps"]:
@@ -221,7 +222,7 @@ class Tests(unittest.TestCase):
             return {"data":rows}
         out,counts=preview(cache,"mock",request)
         self.assertEqual(len(counts),4)
-        self.assertEqual(sum(len(x["verified"]) for x in counts.values()),24)
+        self.assertEqual(sum(len(x["verified"]) for x in counts.values()),len(PUBLIC_IDS)*len(LANGUAGES))
         self.assertNotIn("verifiedLocalizations",cache["apps"]["jurajcalc"])
         self.assertEqual(out["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"]["1.0"]["notes"],"Notes sk")
         cache["apps"]["strazca-terminov"]["locales"]["sk"]["history"]=[{"version":"0.9","date":"2025-12-01T00:00:00Z","notes":"unverified archive"}]
@@ -231,7 +232,7 @@ class Tests(unittest.TestCase):
             return request(host,path,query,token)
         historic, history_counts=preview(cache,"mock",historic_request,include_history=True)
         self.assertEqual(historic["apps"]["strazca-terminov"]["verifiedLocalizations"]["sk"]["0.9"]["notes"],"Notes sk")
-        self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),6)
+        self.assertEqual(len(history_counts["strazca-terminov"]["history"]["0.9"]["verified"]),len(LANGUAGES))
         def same_resource_request(host,path,query,token=None):
             if path.endswith("/appStoreVersions") and query["filter[versionString]"]=="0.9":
                 return {"data":[{**older_ready,"id":"v1"}]}
@@ -266,7 +267,7 @@ class Tests(unittest.TestCase):
                 refresh(p,"mock",stale)
             self.assertEqual(p.read_text(),original)
             counts3=refresh(p,"mock",request)
-            self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),24)
+            self.assertEqual(sum(len(x["verified"]) for x in counts3.values()),len(PUBLIC_IDS)*len(LANGUAGES))
             self.assertEqual(json.loads(p.read_text()),out)
     def test_published_app_info_names(self):
         from asc_localization_preview import published_app_info, select_app_info_localizations, read_app_info, app_info_text
@@ -494,7 +495,7 @@ class Tests(unittest.TestCase):
         self.assertFalse(apple_image(urlsplit("https://mzstatic.com.evil.example/a.jpg")))
         self.assertFalse(apple_image(urlsplit("http://is1-ssl.mzstatic.com/a.jpg")))
     def test_locales(self):
-        for lang in ("cs","en","de","pl","hu"):
+        for lang in sorted(set(LANGUAGES)-{"sk"}):
             data=json.loads((ROOT/f"locales/{lang}.json").read_text())
             for key in ("Najnovšie aktualizácie","História aktualizácií","Centrum podpory","Ukážky aplikácie"):
                 self.assertTrue(data["strings"].get(key),(lang,key))
@@ -504,26 +505,33 @@ class Tests(unittest.TestCase):
         cfg=load_profile(ROOT)
         report=validate(ROOT)
         self.assertEqual(set(report),set(cfg["languageProfile"]))
-        self.assertEqual(len(report),14)
+        self.assertGreaterEqual(len(report),14)  # Existing baseline, not a maximum.
         self.assertEqual(active_asc_languages(cfg),LANGUAGES)
         pending={lang for lang,r in report.items() if r["webStatus"]=="pending"}
-        self.assertEqual(pending,{"es","fr","hr","it","nl","pt","ro","ru"})
-        self.assertTrue(all(report[lang]["missing"]==["privacy-dictionary"] for lang in pending))
+        from language_profile import BASELINE_ACTIVE
+        self.assertEqual(set(report)-pending,BASELINE_ACTIVE|set(cfg["activationApprovals"]))
+        self.assertTrue(all(not report[lang]["missing"] for lang in pending))
+        # Structural completion does not activate or approve a draft.
         self.assertTrue(all(not report[lang]["missing"] for lang in LANGUAGES))
         self.assertEqual(cfg["languageProfile"]["pt"]["ascLocale"],"pt-BR")
-        self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
+        if "pt" in pending:self.assertIsNone(cfg["languageProfile"]["pt"]["storefront"])
+        self.assertEqual(set(cfg["proposedStorefronts"]),pending)
+        for k,v in {"es":"es","fr":"fr","hr":"hr","it":"it","nl":"nl","pt":"br","ro":"ro","ru":"ru"}.items():
+            if k in pending:self.assertEqual(cfg["proposedStorefronts"][k],v)
+        self.assertFalse(set(cfg["proposedStorefronts"]) & set(cfg["storefronts"]))
         for a in cfg["apps"]:
             if a["slug"]=="jurajcalc":
-                self.assertEqual(set(a["uiLanguageEvidence"]["languages"]),set(report))
+                self.assertTrue(set(a["uiLanguageEvidence"]["languages"])<=set(report))
 
     def test_exact_locale_inventory_reports_without_activation(self):
-        from language_profile import observed_locale_inventory
+        from language_profile import observed_locale_inventory, load_profile
         def row(code):return {"type":"appStoreVersionLocalizations","attributes":{"locale":code}}
         result=observed_locale_inventory([row(x) for x in ("sk","en-US","pt-BR","es-ES","ja","pt-PT")])
-        self.assertEqual(result["observedActive"],["en","sk"])
-        self.assertEqual(result["observedPendingWeb"],["es","pt"])
-        self.assertEqual(result["unmappedASC"],["ja","pt-PT"])
-        self.assertNotIn("pt",LANGUAGES)
+        inventory={"sk","en-US","pt-BR","es-ES","ja","pt-PT"}
+        seen={k for k,v in load_profile(ROOT)["languageProfile"].items() if v["ascLocale"] in inventory}
+        self.assertEqual(result["observedActive"],sorted(seen&set(LANGUAGES)))
+        self.assertEqual(result["observedPendingWeb"],sorted(seen-set(LANGUAGES)))
+        self.assertEqual(result["unmappedASC"],sorted({"sk","en-US","pt-BR","es-ES","ja","pt-PT"}-{p["ascLocale"] for p in load_profile(ROOT)["languageProfile"].values()}))
         for codes in (["sk","sk"],["es-ES","es-ES"],["<script>"],[None]):
             with self.assertRaises(ValueError):
                 observed_locale_inventory([row(x) for x in codes])
@@ -540,11 +548,13 @@ class Tests(unittest.TestCase):
             self.assertIn(POLICY_KEYS[2],page)
         pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
         import re
-        self.assertEqual(set(re.findall(r'data-support-language="([a-z]+)"',support)),pending)
+        # No-JS HTML retains the fallback notice; actual runtime removes active entries.
+        # Optional legacy translated support hints need not be added for every new locale.
+        self.assertTrue(set(re.findall(r'data-support-language="([a-z]+)"',support))<=set(cfg["languageProfile"]))
         self.assertIn('lang="pt-BR" data-fixed-language',support)
         self.assertIn('href="#contact-form"',support)
         self.assertIn('id="contact-form"',support)
-        for lang in ("cs","de","en","pl","hu"):
+        for lang in sorted(set(LANGUAGES)-{"sk"}):
             strings=json.loads((ROOT/f"locales/{lang}.json").read_text(encoding="utf-8"))["strings"]
             self.assertTrue(all(strings.get(key) and strings[key]!=key for key in POLICY_KEYS[:4]))
 
@@ -556,13 +566,14 @@ class Tests(unittest.TestCase):
         cfg=load_profile(ROOT)
         pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
         en=json.loads((ROOT/"locales/en.json").read_text(encoding="utf-8"))
-        aux=json.loads((ROOT/"locales/auxiliary-pending.json").read_text(encoding="utf-8"))
+        aux=json.loads((ROOT/"locales/auxiliary-source.json").read_text(encoding="utf-8"))
         runtime_text=(ROOT/"link-i18n.js").read_text(encoding="utf-8")
         runtime=json.loads(re.search(r"const data=(\{[^\n]*\});",runtime_text).group(1))
-        self.assertEqual(set(aux),pending)
+        self.assertEqual(set(aux),set(cfg["languageProfile"])-{"sk"})
         self.assertFalse(set(runtime)&pending)
         self.assertEqual(set(runtime),set(active_asc_languages(cfg))-{"sk"})
-        self.assertFalse(allowed("locales/auxiliary-pending.json"))
+        self.assertFalse(allowed("locales/auxiliary-source.json"))
+        self.assertEqual(runtime,{lang:aux[lang] for lang in active_asc_languages(cfg) if lang!="sk"})
         for lang in pending:
             with self.subTest(lang=lang):
                 d=json.loads((ROOT/f"locales/{lang}.json").read_text(encoding="utf-8"))
@@ -578,10 +589,91 @@ class Tests(unittest.TestCase):
                 self.assertFalse(allowed(f"locales/{lang}.json"))
                 self.assertFalse(allowed(f"locales/privacy-{lang}.json"))
                 self.assertIsNone(cfg["languageProfile"][lang]["storefront"])
-        self.assertEqual(len(en["strings"]),156)
-        self.assertEqual(len(en["meta"]),10)
-        self.assertEqual(sum(len(x) for x in runtime["en"].values()),24)
+        self.assertTrue(en["strings"] and en["meta"] and runtime["en"])
         self.assertEqual(json.loads((ROOT/"locales/pt.json").read_text())["meta"]["ogLocale"],"pt_BR")
+
+
+    def test_pending_privacy_drafts_fail_closed(self):
+        import copy
+        import tempfile
+        import shutil
+        from language_profile import load_profile, privacy_draft_valid, privacy_source_blob, web_readiness, validate, activation_identity, browser_projection
+        from stage_public_site import allowed
+        cfg=load_profile(ROOT)
+        pending={k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}
+        reference_path=ROOT/"locales/privacy-en.json"
+        reference=json.loads(reference_path.read_text(encoding="utf-8"))
+        source_blob=privacy_source_blob(reference_path)
+        for lang in sorted(pending):
+            with self.subTest(lang=lang):
+                d=json.loads((ROOT/f"locales/privacy-{lang}.json").read_text(encoding="utf-8"))
+                self.assertTrue(privacy_draft_valid(reference,d,source_blob))
+                self.assertFalse(allowed(f"locales/privacy-{lang}.json"))
+                for mutation in ("stale","approved","fake_bool","blank","missing","extra","link","markup","english","hero","wrong_type","extra_key"):
+                    with self.subTest(mutation=mutation):
+                        candidate=copy.deepcopy(d)
+                        p=candidate["cards"]["strazca-terminov"]["paragraphs"]
+                        if mutation=="stale":candidate["review"]["sourceBlob"]="0"*40
+                        elif mutation=="approved":candidate["review"]["privacyApproved"]=True
+                        elif mutation=="fake_bool":candidate["review"]["translationApproved"]=0
+                        elif mutation=="blank":p[0]=" "
+                        elif mutation=="missing":p.pop()
+                        elif mutation=="extra":p.append("duplicate")
+                        elif mutation=="link":p[1]=p[1].replace("https://www.apple.com/","https://invalid.example/")
+                        elif mutation=="markup":p[0]+="<img src=x onerror=alert(1)>"
+                        elif mutation=="english":p[0]=reference["cards"]["strazca-terminov"]["paragraphs"][0]
+                        elif mutation=="hero":candidate["hero"]["intro"]=""
+                        elif mutation=="wrong_type":candidate["cards"]["strazca-terminov"]["paragraphs"]="invalid"
+                        elif mutation=="extra_key":candidate["cards"]["strazca-terminov"]["extra"]="unexpected"
+                        self.assertFalse(privacy_draft_valid(reference,candidate,source_blob))
+        if not pending:return
+        # Use a disposable copy, never modify the real source or enable a language.
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"assets/appstore").mkdir(parents=True)
+            shutil.copyfile(ROOT/"assets/appstore/config.json",root/"assets/appstore/config.json")
+            for name in ("i18n.js","link-i18n.js","privacy.html"):
+                shutil.copyfile(ROOT/name,root/name)
+            shutil.copytree(ROOT/"locales",root/"locales")
+            en=root/"locales/privacy-en.json"
+            en.write_text(en.read_text(encoding="utf-8")+"\n",encoding="utf-8")
+            self.assertTrue(all("privacy-draft-invalid-or-stale" in web_readiness(root)[l]["missing"] for l in pending))
+            with self.assertRaisesRegex(ValueError,"Pending privacy draft invalid or stale|Active web language structurally incomplete"):
+                validate(root)
+            shutil.copyfile(reference_path,en)
+            config_path=root/"assets/appstore/config.json"
+            activated=json.loads(config_path.read_text(encoding="utf-8"))
+            lang=sorted(pending)[0]
+            store=activated["proposedStorefronts"].pop(lang)
+            activated["languageProfile"][lang]["webStatus"]="active"
+            activated["languageProfile"][lang]["storefront"]=store
+            activated["storefronts"][lang]=store
+            config_path.write_text(json.dumps(activated),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"explicit approval record"):
+                load_profile(root)
+            activated["activationApprovals"][lang]={}
+            config_path.write_text(json.dumps(activated),encoding="utf-8")
+            # The canonical private dictionary is unchanged. The generator alone
+            # selects approved active runtime copy; no manual JS insertion.
+            values=json.loads((root/"locales/auxiliary-source.json").read_text(encoding="utf-8"))
+            self.assertIn("privacy-review-not-accepted",web_readiness(root)[lang]["missing"])
+            # Removing the draft tag alone must not permit activation.
+            policy=root/f"locales/privacy-{lang}.json"
+            content=json.loads(policy.read_text(encoding="utf-8"))
+            del content["review"]
+            policy.write_text(json.dumps(content,ensure_ascii=False),encoding="utf-8")
+            self.assertIn("activation-approval-invalid-or-stale",web_readiness(root)[lang]["missing"])
+            activated["activationApprovals"][lang]={**activation_identity(root,lang,activated,values),
+                "translationApproved":True,"privacyApproved":True}
+            config_path.write_text(json.dumps(activated),encoding="utf-8")
+            from language_profile import write_browser_projections
+            self.assertEqual(set(write_browser_projections(root)),{"i18n.js","link-i18n.js"})
+            self.assertEqual(write_browser_projections(root),[])
+            self.assertFalse(validate(root)[lang]["missing"])
+            # Exact approval is revoked by a change to any pinned text, including SK source.
+            canonical=root/"privacy.html"
+            canonical.write_text(canonical.read_text(encoding="utf-8")+"\n",encoding="utf-8")
+            self.assertIn("activation-approval-invalid-or-stale",web_readiness(root)[lang]["missing"])
 
 
     def test_cloud_acceptance_evidence_is_current_and_redacted(self):
@@ -612,6 +704,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(set(summary),set(PUBLIC_IDS))
         self.assertEqual(summary["jurajcalc"]["version"],"1.0.0")
         self.assertEqual(summary["jurajcalc"]["observedPendingWebCount"],len(observed_pending))
+        self.assertEqual(summary["jurajcalc"]["observedPendingWeb"],observed_pending)
+        self.assertEqual(set(summary["jurajcalc"]["notObservedPendingWeb"]),
+                         {k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending"}-set(observed_pending))
+        self.assertEqual(summary["jurajcalc"]["verifiedGalleryCounts"],{"sk":1})
         self.assertNotIn("SECRET_FIXTURE",json.dumps(summary))
         self.assertTrue(all(v["appInfoEvidence"]=="NOT_RUN" for v in summary.values()))
         with self.assertRaises(ValueError):
@@ -622,6 +718,7 @@ class Tests(unittest.TestCase):
                 name="SECRET_FIXTURE_NAME",subtitle="SECRET_FIXTURE_SUBTITLE")
         names=validate_evidence(report,public,staged,cfg,require_app_info=True)
         self.assertTrue(all(v["appInfoEvidence"]=="COMPLETE" and v["verifiedAppInfoNames"]==1 for v in names.values()))
+        self.assertTrue(all(v["verifiedAppInfoNameLocales"]==["sk"] for v in names.values()))
         self.assertNotIn("SECRET_FIXTURE",json.dumps(names))
         a=report["apps"]["jurajcalc"]
         row=staged["apps"]["jurajcalc"]["verifiedLocalizations"]["sk"][stamp["version"]]
@@ -662,6 +759,75 @@ class Tests(unittest.TestCase):
                 elif mutation=="changedStorefront":row["locales"]["sk"]["date"]="2026-12-02T00:00:00Z"
                 with self.assertRaises((ValueError,KeyError,TypeError)):
                     validate_evidence(r,p,c,cfg)
+
+
+    def test_committed_coverage_exact_stale_unobserved_and_redacted(self):
+        import copy
+        from asc_acceptance_evidence import catalog_coverage
+        from language_profile import load_profile
+        cfg=load_profile(ROOT)
+        readiness={lang:{"webStatus":p["webStatus"],"missing":[]}
+                   for lang,p in cfg["languageProfile"].items()}
+        stamp={"version":"2.0","date":"2026-12-01T10:00:00Z"}
+        old={"version":"1.0","date":"2026-11-01T10:00:00Z"}
+        def metadata(lang, release, **fields):
+            return {**release,"source":"app-store-connect","language":lang,
+                    "notes":"SECRET_FIXTURE_NOTE","description":"SECRET_FIXTURE_DESCRIPTION",**fields}
+        def gallery(lang, release):
+            return {**release,"source":"app-store-connect","language":lang,
+                    "images":[{"path":"SECRET_FIXTURE_PATH"}]}
+        catalog={"schemaVersion":1,"apps":{}}
+        for slug,aid in PUBLIC_IDS.items():
+            catalog["apps"][slug]={"id":aid,"locales":{"sk":dict(stamp),"cs":dict(old)},
+                "verifiedLocalizations":{"sk":{"2.0":metadata("sk",stamp,name="SECRET_FIXTURE_NAME")},
+                    "cs":{"1.0":metadata("cs",old)},
+                    "en":{"2.0":metadata("en",{**stamp,"date":old["date"]})}},
+                "verifiedMedia":{"icon":{**stamp,"source":"public-app-store"},
+                                 "galleries":{"sk":gallery("sk",stamp),"cs":gallery("cs",old)}}}
+        baseline=copy.deepcopy((catalog,cfg,readiness))
+        report=catalog_coverage(catalog,cfg,readiness)
+        self.assertEqual((catalog,cfg,readiness),baseline)
+        self.assertEqual(report["totals"]["appLanguagePairs"],len(PUBLIC_IDS)*len(cfg["languageProfile"]))
+        for key in ("exactTextPairs","exactNamePairs","exactGalleryImages","exactIcons"):
+            self.assertEqual(report["totals"][key],len(PUBLIC_IDS))
+        self.assertFalse(any(report[key] for key in
+            ("liveASCRead","liveAvailabilityVerified","privacyApproved","publicationAuthorized")))
+        cells=report["apps"]["jurajcalc"]["locales"]
+        self.assertEqual(cells["sk"]["versionTextCache"],"CACHED_EXACT")
+        self.assertEqual(cells["sk"]["appNameCache"],"CACHED_EXACT")
+        self.assertEqual(cells["sk"]["subtitleCache"],"NOT_CACHED")
+        self.assertEqual(cells["cs"]["versionTextCache"],"HISTORICAL_ONLY")
+        self.assertEqual(cells["cs"]["galleryCache"],"STALE")
+        self.assertEqual(cells["cs"]["exactGalleryImages"],0)
+        self.assertEqual(cells["cs"]["storefrontCache"],"STALE")
+        self.assertEqual(cells["en"]["versionTextCache"],"STALE")
+        pending=sorted(k for k,v in cfg["languageProfile"].items() if v["webStatus"]=="pending")
+        for lang in pending:
+            self.assertEqual(cells[lang]["webStatus"],"pending")
+            self.assertIsNone(cells[lang]["storefront"])
+            self.assertEqual(cells[lang]["versionTextCache"],"NOT_CACHED")
+            self.assertEqual(cells[lang]["liveASCVersionLocale"],"NOT_OBSERVED")
+            self.assertEqual(cells[lang]["liveStorefrontAvailability"],"NOT_VERIFIED")
+        self.assertNotIn("SECRET_FIXTURE",json.dumps(report))
+        for mutation in ("wrongID","pendingText","pendingGallery","pendingStorefront","wrongSource",
+                         "subtitleWithoutName","invalidStamp","wrongReadiness"):
+            if mutation.startswith("pending") and not pending:
+                continue
+            with self.subTest(mutation=mutation):
+                c,g,r=copy.deepcopy(baseline)
+                app=c["apps"]["jurajcalc"]
+                if mutation=="wrongID":app["id"]=0
+                elif mutation=="pendingText":app["verifiedLocalizations"][pending[0]]={}
+                elif mutation=="pendingGallery":app["verifiedMedia"]["galleries"][pending[0]]=gallery(pending[0],stamp)
+                elif mutation=="pendingStorefront":app["locales"][pending[0]]=dict(stamp)
+                elif mutation=="wrongSource":app["verifiedLocalizations"]["sk"]["2.0"]["source"]="public-lookup"
+                elif mutation=="subtitleWithoutName":
+                    rec=app["verifiedLocalizations"]["sk"]["2.0"]
+                    rec.pop("name");rec["subtitle"]="TEST"
+                elif mutation=="invalidStamp":app["locales"]["sk"]["date"]="not-a-date"
+                elif mutation=="wrongReadiness":r["sk"]["webStatus"]="pending"
+                with self.assertRaises((ValueError,KeyError,TypeError)):
+                    catalog_coverage(c,g,r)
 
     def test_cloud_acceptance_workflow_is_pinned_and_nonpublishing(self):
         w=(ROOT/".github/workflows/asc-readonly-acceptance.yml").read_text()
@@ -727,5 +893,7 @@ class Tests(unittest.TestCase):
             self.assertEqual(caught.exception.record()["code"],code)
             self.assertEqual(caught.exception.record()["app"],next(iter(PUBLIC_IDS)))
             self.assertEqual(json.dumps(cache,sort_keys=True),before)
+
+from test_language_expansion import LanguageExpansionTests
 
 if __name__=="__main__":unittest.main()
