@@ -4,7 +4,7 @@
     "title": "Datenschutzerklärung",
     "intro": "Wie Daten verarbeitet werden, hängt von der jeweiligen App und den aktivierten Funktionen ab. Viele Daten verbleiben ausschließlich auf dem Gerät des Nutzers oder werden bei aktivierter Synchronisierung über Apple-Dienste gespeichert. IbaJuraj Apps verwendet kein Werbetracking von Nutzern über Apps und Websites hinweg.",
     "gridLabel": "Datenschutz nach App",
-    "updated": "Letzte Aktualisierung: 2. Dezember 2026"
+    "updated": "Letzte Aktualisierung: 25. Dezember 2026"
   },
   "cards": {
     "strazca-terminov": {
@@ -29,6 +29,8 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "Kalkulačka 2v1 verwendet kein separates IbaJuraj-Apps-Benutzerkonto. Eingegebene Berechnungen und der Verlauf werden für App-Funktionen verwendet und verbleiben entsprechend den Einstellungen im Speicher der App.",
+        "Die App speichert in ihrem eigenen Speicher auf dem Gerät den Berechnungsverlauf (höchstens 100 Einträge), die laufende Berechnung, den Rechnerspeicher, den eingegebenen Preis und Rabatt, Schnellrabatte, die Tastenanordnung, Einstellungen und das Ergebnis der letzten Update-Prüfung. Den Verlauf können Sie direkt in der App löschen. Beim Deinstallieren wird der Speicher der App vom Gerät entfernt; eine Kopie kann in einem Geräte-Backup verbleiben, falls Sie eines verwenden.",
+        "Beim Öffnen prüft die App automatisch, ob im App Store eine neuere Version verfügbar ist. Nach einer erfolgreichen Prüfung erfolgt die nächste automatische Prüfung frühestens nach 24 Stunden. Schlägt die Prüfung fehl, kann die App es nach einer Stunde erneut versuchen. Dabei übermittelt sie Apple die App-Kennung und das App-Store-Land; Apple kann auch übliche technische Daten wie die IP-Adresse verarbeiten. Berechnungen, Verlauf und Rabatte werden nicht übermittelt. Die automatische Prüfung können Sie in den App-Einstellungen im Bereich für Updates ausschalten.",
         "Die Nutzung des Rechners selbst erfordert keine Übermittlung der Berechnungen an IbaJuraj Apps. Nutzt die App eine Systemfunktion oder einen Apple-Dienst, richtet sich die Verarbeitung nach den Geräteeinstellungen und der <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Datenschutzerklärung von Apple</a>."
       ]
     },
