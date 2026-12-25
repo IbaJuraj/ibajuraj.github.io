@@ -4,7 +4,7 @@
     "title": "Polityka prywatności",
     "intro": "Sposób przetwarzania danych zależy od konkretnej aplikacji i włączonych funkcji. Wiele danych pozostaje wyłącznie na urządzeniu użytkownika lub, po włączeniu synchronizacji, jest przechowywanych za pośrednictwem usług Apple. IbaJuraj Apps nie stosuje reklamowego śledzenia użytkowników pomiędzy aplikacjami i stronami internetowymi.",
     "gridLabel": "Prywatność według aplikacji",
-    "updated": "Ostatnia aktualizacja: 2 grudnia 2026"
+    "updated": "Ostatnia aktualizacja: 25 grudnia 2026"
   },
   "cards": {
     "strazca-terminov": {
@@ -30,8 +30,9 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "Kalkulačka 2v1 nie korzysta z osobnego konta użytkownika IbaJuraj Apps. Wprowadzone obliczenia i historia służą funkcjom aplikacji i pozostają w pamięci aplikacji zgodnie z jej ustawieniami.",
-        "Samo korzystanie z kalkulatora nie wymaga wysyłania obliczeń do IbaJuraj Apps. Jeśli aplikacja korzysta z funkcji systemowej lub usługi Apple, przetwarzanie podlega ustawieniom urządzenia i <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Polityce prywatności Apple</a>.",
-        "Podczas ręcznego lub włączonego automatycznego sprawdzania aktualizacji aplikacja pobiera publiczne informacje o swojej wersji z App Store. Automatyczne sprawdzanie można wyłączyć w ustawieniach. Żądanie zawiera identyfikator aplikacji i kraj App Store, a nie wprowadzone obliczenia ani historię. Apple może przetwarzać zwykłe dane techniczne podczas połączenia. Wynik i czas sprawdzenia są zapisywane na urządzeniu."
+        "Aplikacja zapisuje we własnej pamięci na urządzeniu historię obliczeń (maksymalnie 100 wpisów), bieżące obliczenie, pamięć kalkulatora, wprowadzoną cenę i rabat, szybkie rabaty, układ klawiszy, ustawienia oraz wynik ostatniego sprawdzenia aktualizacji. Historię można usunąć bezpośrednio w aplikacji. Odinstalowanie aplikacji usuwa jej dane z pamięci urządzenia; kopia może pozostać w kopii zapasowej urządzenia, jeśli jest używana.",
+        "Po otwarciu aplikacja automatycznie sprawdza, czy w App Store jest nowsza wersja. Po udanym sprawdzeniu kolejne automatyczne sprawdzenie może nastąpić najwcześniej po 24 godzinach. Jeśli sprawdzenie się nie powiedzie, aplikacja może spróbować ponownie po godzinie. Przesyła przy tym do Apple identyfikator aplikacji i kraj App Store; Apple może też przetwarzać standardowe dane techniczne, na przykład adres IP. Obliczenia, historia i rabaty nie są przesyłane. Automatyczne sprawdzanie można wyłączyć w ustawieniach aplikacji, w części dotyczącej aktualizacji.",
+        "Samo korzystanie z kalkulatora nie wymaga wysyłania obliczeń do IbaJuraj Apps. Jeśli aplikacja korzysta z funkcji systemowej lub usługi Apple, przetwarzanie podlega ustawieniom urządzenia i <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Polityce prywatności Apple</a>."
       ]
     },
     "penazenka-kariet": {

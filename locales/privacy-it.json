@@ -30,8 +30,9 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "Kalkulačka 2v1 non utilizza un account IbaJuraj Apps separato. I calcoli inseriti e la cronologia servono alle funzionalità dell’app e rimangono nella sua memoria in base alle impostazioni.",
-        "L’utilizzo della calcolatrice non richiede l’invio dei calcoli a IbaJuraj Apps. Se l’app utilizza una funzione di sistema o un servizio Apple, il trattamento è disciplinato dalle impostazioni del dispositivo e dall’<a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Informativa sulla privacy di Apple</a>.",
-        "Durante una verifica manuale degli aggiornamenti o quando sono attivate le verifiche automatiche, l’app recupera dall’App Store informazioni pubbliche sulla propria versione. Le verifiche automatiche possono essere disattivate nelle impostazioni. La richiesta contiene l’identificativo dell’app e il paese dell’App Store, non i calcoli inseriti o la cronologia. Apple può trattare comuni dati tecnici durante la connessione. Il risultato e l’ora della verifica sono memorizzati sul dispositivo."
+        "L’app conserva nel proprio spazio di archiviazione sul dispositivo la cronologia dei calcoli (fino a 100 voci), il calcolo in corso, la memoria della calcolatrice, il prezzo e lo sconto inseriti, gli sconti rapidi, la disposizione dei tasti, le impostazioni e l’esito dell’ultima verifica degli aggiornamenti. Puoi cancellare la cronologia direttamente nell’app. La disinstallazione rimuove lo spazio di archiviazione dell’app dal dispositivo. Se usi un backup del dispositivo, potrebbe restarne una copia.",
+        "All’apertura, l’app verifica automaticamente se sull’App Store è disponibile una versione più recente. Dopo una verifica riuscita, la successiva verifica automatica può avvenire dopo 24 ore. Se la verifica non riesce, l’app può riprovare dopo un’ora. Invia ad Apple l’identificativo dell’app e il paese dell’App Store. Apple può trattare anche dati tecnici comuni come l’indirizzo IP. I calcoli, la cronologia e gli sconti non vengono inviati. Puoi disattivare la verifica automatica nella sezione aggiornamenti delle impostazioni.",
+        "L’utilizzo della calcolatrice non richiede l’invio dei calcoli a IbaJuraj Apps. Se l’app utilizza una funzione di sistema o un servizio Apple, il trattamento è disciplinato dalle impostazioni del dispositivo e dall’<a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Informativa sulla privacy di Apple</a>."
       ]
     },
     "penazenka-kariet": {
@@ -94,7 +95,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "d24f30c415010c4e55e34f8c444a583f616104cc",
+    "sourceBlob": "38174809628b5c364458ea2016b133078473ffc1",
     "translationApproved": false,
     "privacyApproved": false
   }

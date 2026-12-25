@@ -30,8 +30,9 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "Kalkulačka 2v1 n’utilise pas de compte IbaJuraj Apps distinct. Les calculs saisis et l’historique servent aux fonctionnalités de l’application et restent dans son espace de stockage selon les réglages.",
-        "L’utilisation de la calculatrice ne nécessite pas l’envoi des calculs à IbaJuraj Apps. Si l’application utilise une fonction système ou un service Apple, le traitement est régi par les réglages de l’appareil et la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité d’Apple</a>.",
-        "Lors d’une vérification manuelle des mises à jour ou si les vérifications automatiques sont activées, l’application récupère des informations publiques sur sa version auprès de l’App Store. Les vérifications automatiques peuvent être désactivées dans les réglages. La requête contient l’identifiant de l’application et le pays de l’App Store, et non les calculs saisis ou l’historique. Apple peut traiter des données techniques courantes lors de la connexion. Le résultat et l’heure de la vérification sont stockés sur l’appareil."
+        "L’application enregistre dans son espace de stockage sur l’appareil l’historique des calculs (jusqu’à 100 entrées), le calcul en cours, la mémoire de la calculatrice, le prix et la remise saisis, les remises rapides, la disposition des touches, les réglages et le résultat de la dernière recherche de mise à jour. Vous pouvez effacer l’historique dans l’application. La désinstallation supprime cet espace de stockage de l’appareil. Une copie peut subsister si vous utilisez une sauvegarde de l’appareil.",
+        "À l’ouverture, l’application vérifie automatiquement si une version plus récente est disponible sur l’App Store. Après une vérification réussie, la suivante peut avoir lieu au bout de 24 heures. En cas d’échec, l’application peut réessayer au bout d’une heure. Elle transmet à Apple son identifiant et le pays de l’App Store. Apple peut aussi traiter des données techniques courantes, telles que l’adresse IP. Les calculs, l’historique et les remises ne sont pas transmis. Vous pouvez désactiver la vérification automatique dans la rubrique des mises à jour des réglages.",
+        "L’utilisation de la calculatrice ne nécessite pas l’envoi des calculs à IbaJuraj Apps. Si l’application utilise une fonction système ou un service Apple, le traitement est régi par les réglages de l’appareil et la <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Politique de confidentialité d’Apple</a>."
       ]
     },
     "penazenka-kariet": {
@@ -94,7 +95,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "d24f30c415010c4e55e34f8c444a583f616104cc",
+    "sourceBlob": "38174809628b5c364458ea2016b133078473ffc1",
     "translationApproved": false,
     "privacyApproved": false
   }

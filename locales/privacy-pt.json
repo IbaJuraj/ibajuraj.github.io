@@ -30,8 +30,9 @@
       "title": "Kalkulačka 2v1",
       "paragraphs": [
         "O Kalkulačka 2v1 não utiliza uma conta separada da IbaJuraj Apps. Os cálculos inseridos e o histórico são utilizados pelos recursos do aplicativo e permanecem em seu armazenamento de acordo com as configurações.",
-        "O uso da calculadora em si não exige o envio de cálculos à IbaJuraj Apps. Caso o aplicativo utilize um recurso do sistema ou serviço da Apple, o tratamento é regido pelas configurações do dispositivo e pela <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Política de Privacidade da Apple</a>.",
-        "Durante uma verificação manual de atualizações ou quando as verificações automáticas estão ativadas, o aplicativo obtém informações públicas sobre sua versão na App Store. As verificações automáticas podem ser desativadas nas configurações. A solicitação contém o identificador do aplicativo e o país da App Store, não os cálculos inseridos nem o histórico. A Apple pode tratar dados técnicos comuns durante a conexão. O resultado e o horário da verificação são armazenados no dispositivo."
+        "O aplicativo guarda no próprio armazenamento do dispositivo o histórico de cálculos (até 100 registros), o cálculo em andamento, a memória da calculadora, o preço e o desconto informados, os descontos rápidos, o layout das teclas, as configurações e o resultado da última verificação de atualizações. Você pode apagar o histórico no próprio aplicativo. A desinstalação remove o armazenamento do aplicativo do dispositivo. Se você usa um backup do dispositivo, uma cópia pode permanecer nele.",
+        "Ao ser aberto, o aplicativo verifica automaticamente se há uma versão mais recente na App Store. Depois de uma verificação bem-sucedida, a próxima verificação automática pode ocorrer após 24 horas. Se a verificação falhar, o aplicativo pode tentar novamente após uma hora. Ele envia à Apple o identificador do aplicativo e o país da App Store. A Apple também pode processar dados técnicos comuns, como o endereço IP. Cálculos, histórico e descontos não são enviados. Você pode desativar a verificação automática na seção de atualizações das configurações.",
+        "O uso da calculadora em si não exige o envio de cálculos à IbaJuraj Apps. Caso o aplicativo utilize um recurso do sistema ou serviço da Apple, o tratamento é regido pelas configurações do dispositivo e pela <a class=\"text-link\" href=\"https://www.apple.com/legal/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">Política de Privacidade da Apple</a>."
       ]
     },
     "penazenka-kariet": {
@@ -94,7 +95,7 @@
   },
   "review": {
     "status": "draft",
-    "sourceBlob": "d24f30c415010c4e55e34f8c444a583f616104cc",
+    "sourceBlob": "38174809628b5c364458ea2016b133078473ffc1",
     "translationApproved": false,
     "privacyApproved": false
   }
