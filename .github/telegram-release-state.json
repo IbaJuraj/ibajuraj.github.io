@@ -17,13 +17,10 @@
     },
     "jurajcalc": {
       "last": {
-        "version": "1.15.1",
-        "date": "2026-12-17T16:18:58Z"
-      },
-      "pending": {
         "version": "1.15.2",
         "date": "2026-12-26T16:20:28Z"
-      }
+      },
+      "pending": null
     },
     "penazenka-kariet": {
       "last": {
