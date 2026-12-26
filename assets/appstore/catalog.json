@@ -1732,9 +1732,14 @@
           "version": "1.25.1"
         },
         "sk": {
-          "date": "2026-12-20T23:31:20Z",
+          "date": "2026-12-26T21:49:52Z",
           "description": "Lex Drive je slovenský sprievodca pravidlami cestnej premávky. Pomôže vám zistiť, čo znamená dopravný priestupok, aké sankcie môžu prichádzať do úvahy a podľa ktorých ustanovení sa posudzuje.\n\n• Vyhľadávajte podľa bežných výrazov alebo čísla paragrafu.\n• V karte priestupku si pozrite prehľad možných sankcií a rozdiel medzi blokovým a riadnym konaním.\n• Pod položkou Právny základ nájdete príslušné ustanovenia, vysvetlenie ich súvislostí a odkazy na oficiálne znenie predpisov.\n• Pri dostupných zneniach si pozrite, v akom období boli účinné. Vybrané ustanovenia sú dostupné aj bez internetu.\n• Nájdite informácie o vodičských oprávneniach, PZP, technickej a emisnej kontrole, diaľničných známkach a mýte.\n\nLex Drive má informatívny charakter. Posúdenie konkrétneho prípadu závisí od jeho okolností a znenia predpisov účinného v rozhodujúci deň.",
           "history": [
+            {
+              "date": "2026-12-26T21:49:52Z",
+              "notes": "Lex Drive 1.25.1\n\n• Zákony aktualizované k 1. 12. 2026 a 1. 1. 2027\n• Jednotná karta pre všetky priestupky a správne delikty vrátane taxislužby a cestnej dopravy\n• Výška pokuty, porušená povinnosť a paragraf sankcie pri každom skutku\n• Informácia, či môže pokutu uložiť policajt na mieste\n• Obľúbené pri všetkých kartách, nové ikony a opravy",
+              "version": "1.25.2"
+            },
             {
               "date": "2026-12-20T23:31:20Z",
               "notes": "• Obnovené prehľadné karty dopravných priestupkov.\n• Prehľad možných sankcií podľa druhu konania v časti Čo hrozí?\n• Právny základ rozdelený na povinnosti, kvalifikáciu, sankcie a postup konania.\n• Pri staršom znení ustanovenia sa zobrazuje obdobie jeho účinnosti.\n• Doplnené vybrané ustanovenia zákona o cestnej premávke v znení od 1. januára 2027.",
@@ -1748,8 +1753,8 @@
           ],
           "images": [],
           "minOS": "16.6",
-          "notes": "• Obnovené prehľadné karty dopravných priestupkov.\n• Prehľad možných sankcií podľa druhu konania v časti Čo hrozí?\n• Právny základ rozdelený na povinnosti, kvalifikáciu, sankcie a postup konania.\n• Pri staršom znení ustanovenia sa zobrazuje obdobie jeho účinnosti.\n• Doplnené vybrané ustanovenia zákona o cestnej premávke v znení od 1. januára 2027.",
-          "version": "1.25.1"
+          "notes": "Lex Drive 1.25.1\n\n• Zákony aktualizované k 1. 12. 2026 a 1. 1. 2027\n• Jednotná karta pre všetky priestupky a správne delikty vrátane taxislužby a cestnej dopravy\n• Výška pokuty, porušená povinnosť a paragraf sankcie pri každom skutku\n• Informácia, či môže pokutu uložiť policajt na mieste\n• Obľúbené pri všetkých kartách, nové ikony a opravy",
+          "version": "1.25.2"
         }
       },
       "name": "Lex Drive",
@@ -1774,13 +1779,23 @@
             "source": "app-store-connect",
             "subtitle": "Premávka, priestupky a právo",
             "version": "1.25.1"
+          },
+          "1.25.2": {
+            "date": "2026-12-26T21:49:52Z",
+            "description": "Lex Drive je slovenský sprievodca pravidlami cestnej premávky. Pomôže vám zistiť, čo znamená dopravný priestupok, aké sankcie môžu prichádzať do úvahy a podľa ktorých ustanovení sa posudzuje.\n\n• Vyhľadávajte podľa bežných výrazov alebo čísla paragrafu.\n• V karte priestupku si pozrite prehľad možných sankcií a rozdiel medzi blokovým a riadnym konaním.\n• Pod položkou Právny základ nájdete príslušné ustanovenia, vysvetlenie ich súvislostí a odkazy na oficiálne znenie predpisov.\n• Pri dostupných zneniach si pozrite, v akom období boli účinné. Vybrané ustanovenia sú dostupné aj bez internetu.\n• Nájdite informácie o vodičských oprávneniach, PZP, technickej a emisnej kontrole, diaľničných známkach a mýte.\n\nLex Drive má informatívny charakter. Posúdenie konkrétneho prípadu závisí od jeho okolností a znenia predpisov účinného v rozhodujúci deň.",
+            "language": "sk",
+            "name": "Lex Drive",
+            "notes": "Lex Drive 1.25.1\n\n• Zákony aktualizované k 1. 12. 2026 a 1. 1. 2027\n• Jednotná karta pre všetky priestupky a správne delikty vrátane taxislužby a cestnej dopravy\n• Výška pokuty, porušená povinnosť a paragraf sankcie pri každom skutku\n• Informácia, či môže pokutu uložiť policajt na mieste\n• Obľúbené pri všetkých kartách, nové ikony a opravy",
+            "source": "app-store-connect",
+            "subtitle": "Premávka, priestupky a právo",
+            "version": "1.25.2"
           }
         }
       },
       "verifiedMedia": {
         "galleries": {
           "sk": {
-            "date": "2026-12-20T23:31:20Z",
+            "date": "2026-12-26T21:49:52Z",
             "displayGroup": "IPHONE_FACE_ID_LARGE_PROFILE",
             "images": [
               {
@@ -1819,19 +1834,19 @@
             "language": "sk",
             "method": "asset-library",
             "source": "app-store-connect",
-            "version": "1.25.1"
+            "version": "1.25.2"
           }
         },
         "icon": {
-          "date": "2026-12-20T23:31:20Z",
+          "date": "2026-12-26T21:49:52Z",
           "image": {
             "height": 512,
-            "path": "assets/appstore/verified-media/lexdrive/31f0a2fc43ff811920361db7a7b133d719292206036f03459013c4909b76d56e.jpg",
-            "sha256": "31f0a2fc43ff811920361db7a7b133d719292206036f03459013c4909b76d56e",
+            "path": "assets/appstore/verified-media/lexdrive/0855485caffb3744f465f201f3b4744ea922513366c4a90db063b467f0e410c3.jpg",
+            "sha256": "0855485caffb3744f465f201f3b4744ea922513366c4a90db063b467f0e410c3",
             "width": 512
           },
           "source": "public-app-store",
-          "version": "1.25.1"
+          "version": "1.25.2"
         }
       }
     },
