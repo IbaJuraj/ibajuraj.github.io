@@ -60,13 +60,20 @@
     if(!box){box=el("div",undefined,"app-languages");box.dataset.appLanguages="";heading.insertAdjacentElement("afterend",box);}
     box.replaceChildren();
     const evidence=r.entry.reportedAppLanguages;
-    const valid=evidence?.source==="public-app-store"&&evidence.version===r.data.version&&evidence.date===r.data.date&&Array.isArray(evidence.codes)&&evidence.codes.length>0&&evidence.codes.length<=80&&evidence.codes.every(c=>typeof c==="string"&&/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/.test(c));
-    if(!valid){box.append(el("span",tr("Jazyky aplikácie: údaj nie je dostupný"),"app-language-unknown"));return;}
+    const publicValid=evidence?.source==="public-app-store"&&evidence.version===r.data.version&&evidence.date===r.data.date&&Array.isArray(evidence.codes)&&evidence.codes.length>0&&evidence.codes.length<=80&&evidence.codes.every(c=>typeof c==="string"&&/^[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,2}$/.test(c));
+    // Lex Drive's public language-code response is intermittently absent.
+    // For this app only, use the exact current Slovak App Store Connect localization
+    // as a narrowly scoped fallback; do not infer app languages for other products.
+    const slug=root.querySelector("[data-version]")?.dataset.version||root.dataset.product;
+    const ascSk=r.entry.verifiedLocalizations?.sk?.[r.data.version];
+    const lexDriveSkFallback=slug==="lexdrive"&&ascSk?.source==="app-store-connect"&&ascSk.language==="sk"&&ascSk.version===r.data.version&&ascSk.date===r.data.date;
+    const codesSource=publicValid?evidence.codes:lexDriveSkFallback?["sk"]:null;
+    if(!codesSource){box.append(el("span",tr("Jazyky aplikácie: údaj nie je dostupný"),"app-language-unknown"));return;}
     box.append(el("span",tr("Jazyky aplikácie (App Store)")+":","app-language-label"));
     let names;
     try{names=new Intl.DisplayNames([lang()==="pt"?"pt-BR":lang()],{type:"language"});}catch(_){}
     const list=el("span",undefined,"app-language-flags");
-    const codes=[...new Set(evidence.codes)].sort((a,b)=>a==="sk"?-1:b==="sk"?1:a.localeCompare(b));
+    const codes=[...new Set(codesSource)].sort((a,b)=>a==="sk"?-1:b==="sk"?1:a.localeCompare(b));
     for(const code of codes){
       let name=code;try{name=names?.of(code)||code;}catch(_){}
       const flag=languageFlags[code];
