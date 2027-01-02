@@ -24,13 +24,10 @@
     },
     "penazenka-kariet": {
       "last": {
-        "version": "1.6.0",
-        "date": "2026-12-18T18:26:01Z"
-      },
-      "pending": {
         "version": "1.6.1",
         "date": "2027-01-02T02:57:42Z"
-      }
+      },
+      "pending": null
     }
   }
 }
